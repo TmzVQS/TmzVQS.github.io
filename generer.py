@@ -31,7 +31,7 @@ EN_PREMIER = ["Depot", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers",
               "Monivie", "Medifiche", "MesDroits", "DomoTech", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
     "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie",
-    "Medifiche": "Médifiche", "Nutrifood": "NutriFood", "Depot": "Dépôt",
+    "Medifiche": "Médifiche", "Podium": "Moni-vie Podium", "Nutrifood": "NutriFood", "Depot": "Dépôt",
     "HyperOuieCloudIIIBazzite": "HyperOuïe", "windows-sync-horloge": "Horloge Windows",
     "MacWiFiSigner": "Mac Wi-Fi Signer", "SansGoogle": "Sans Google", "TestEcran": "Test Écran",
     "BazziteAutoUpdater": "Bazzite Auto Updater", "MesDroits": "Mes Droits",

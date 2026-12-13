@@ -1,0 +1,80 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Podium</h1></div>
+<p dir="auto">Le <strong>classement public de <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Monivie">Moni-vie</a></strong> : un tout petit serveur (Rust, une seule base SQLite) qui compare les kilomètres, le dénivelé et le nombre de sorties de celles et ceux qui le veulent, sous un pseudo.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que le serveur reçoit, et rien d'autre</h2></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Reçu</th>
+<th>Jamais reçu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un pseudo (3 à 24 caractères)</td>
+<td>Nom, e-mail, mot de passe</td>
+</tr>
+<tr>
+<td>Un département, si la personne le choisit</td>
+<td>Position, traces GPS, heures des sorties</td>
+</tr>
+<tr>
+<td>Par jour et par sport : km, D+, nombre de sorties, temps en mouvement</td>
+<td>Données de santé (pouls, poids, sommeil…)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<ul dir="auto">
+<li>Inscription sans compte : l'appli reçoit un <strong>jeton</strong> aléatoire ; le serveur n'en garde que l'empreinte SHA-256.</li>
+<li><strong>Quitter</strong> efface le pseudo et tous les totaux (<code>DELETE /v1/compte</code>).</li>
+<li>Seules comptent les sorties <strong>enregistrées au GPS ou importées</strong> dans Moni-vie ; le serveur écarte les totaux impossibles (vitesse moyenne ou distance au-delà du plafond du sport, dates futures…).</li>
+<li>Limites par adresse : 5 inscriptions par heure, 30 envois par minute.</li>
+</ul>
+<p dir="auto">Sports : course, trail, rando, marche, vélo, VTT, roller, ski. Périodes : semaine (lundi → dimanche), mois, année. Classement national ou par département.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">API</h2></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Chemin</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/inscription</code></td>
+<td><code>{"pseudo", "zone"}</code> → <code>{"jeton"}</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/v1/profil</code></td>
+<td>changer pseudo et département</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/v1/jours</code></td>
+<td><code>{"depuis": "AAAA-MM-JJ", "jours": [{"jour", "sport", "km", "dplus", "sorties", "secondes"}]}</code> : remplace tout à partir de <code>depuis</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/v1/classement?sport=course&amp;periode=semaine&amp;mesure=km&amp;zone=74</code></td>
+<td>top 100, nombre de participants, et ma place si le jeton est donné</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/v1/compte</code></td>
+<td>tout effacer</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Authentification : <code>Authorization: Bearer &lt;jeton&gt;</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installer</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo build --release          # binaire : target/release/podium (quelques Mo)
+PODIUM_ADDR=127.0.0.1:8787 PODIUM_DB=podium.db ./target/release/podium"><pre>cargo build --release          <span class="pl-c"><span class="pl-c">#</span> binaire : target/release/podium (quelques Mo)</span>
+PODIUM_ADDR=127.0.0.1:8787 PODIUM_DB=podium.db ./target/release/podium</pre></div>
+<p dir="auto">Sur un serveur Linux : copier le binaire dans <code>/usr/local/bin/</code>, créer l'utilisateur <code>podium</code> et le dossier <code>/var/lib/podium</code>, puis installer <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Podium/blob/main/deploy/podium.service"><code>deploy/podium.service</code></a> (systemd) et un relais HTTPS, par exemple <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Podium/blob/main/deploy/Caddyfile">Caddy</a>. Sauvegarde : le seul fichier <code>podium.db</code>.</p>
+<p dir="auto">L'appli est construite avec l'adresse du serveur : <code>./gradlew assembleRelease -PmoniviePodiumUrl=https://classement.exemple.fr</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Tests</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo test"><pre>cargo <span class="pl-c1">test</span></pre></div>
+<p dir="auto">Licence GPL-3.0.</p>
+</article></div>

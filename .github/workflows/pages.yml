@@ -31,8 +31,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          sudo apt-get install -y -qq webp >/dev/null
           python3 generer.py
-          mkdir _site && cp index.html .nojekyll _site/
+          mkdir _site && cp -r index.html .nojekyll images _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deploiement

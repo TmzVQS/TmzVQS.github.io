@@ -26,7 +26,7 @@ from pathlib import Path
 COMPTE = "TmzVQS"
 ICI = Path(__file__).resolve().parent
 IMAGES = ICI / "images"
-EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS"}
+EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium"}
 EN_PREMIER = ["Depot", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
               "Monivie", "Medifiche", "MesDroits", "DomoTech", "MeloDyx-Desktop", "Carnet"]
 NOMS = {

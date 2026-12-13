@@ -78,6 +78,7 @@ background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 22%,var
 .visuel img{width:100%;height:100%;object-fit:cover;object-position:top}
 .visuel.portrait{padding-top:16px}
 .visuel.portrait img{width:46%;height:auto;align-self:flex-start;border-radius:12px 12px 0 0;border:3px solid #1e2742;border-bottom:0;box-shadow:0 10px 30px -10px rgb(0 0 0/.7)}
+.visuel.bandeau img,.banniere.bandeau img{object-position:left top}
 .visuel.vide{align-items:center;color:var(--c)}
 .visuel.vide svg{width:46px;height:46px;fill:currentColor;opacity:.8}
 .corps{padding:.85rem 1rem .4rem;flex:1}
@@ -261,7 +262,7 @@ function ouvrir(nom){
   const el=fiches.find(f=>f.dataset.nom===nom),img=el.querySelector('.visuel img');
   dlg.className='p-'+p.plats[0];
   const b=$('#p-banniere');
-  b.className='banniere'+(img?(el.querySelector('.portrait')?' portrait':''):' vide');
+  b.className='banniere'+(img?(el.querySelector('.portrait')?' portrait':el.querySelector('.bandeau')?' bandeau':''):' vide');
   b.innerHTML=img?`<img src="${img.getAttribute('src')}" alt="">`:el.querySelector('.visuel').innerHTML;
   $('#p-nom').textContent=p.nom;$('#p-texte').textContent=p.texte;
   let h='';

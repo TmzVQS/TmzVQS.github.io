@@ -302,7 +302,8 @@ def fiche(d: dict, infos: dict) -> str:
     img = capture(d)
     if img:
         src, w, h = img
-        visuel = (f'<div class="visuel{" portrait" if h > w else ""}"><img src="{src}" width="{w}" height="{h}" '
+        forme = " portrait" if h > w else (" bandeau" if w > 2.2 * h else "")
+        visuel = (f'<div class="visuel{forme}"><img src="{src}" width="{w}" height="{h}" '
                   f'alt="" loading="lazy" decoding="async"></div>')
     else:
         visuel = f'<div class="visuel vide">{ICONES[plats[0]]}</div>'

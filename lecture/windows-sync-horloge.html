@@ -1,0 +1,49 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Synchronisation auto de l'horloge Windows</h1></div>
+<p dir="auto">Petit script pour PC en <strong>dual boot Linux / Windows</strong>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Le problème</h2></div>
+<p dir="auto">Linux stocke l'heure de l'horloge matérielle (BIOS/RTC) en <strong>UTC</strong>, alors que Windows la considère comme de l'<strong>heure locale</strong>.
+Résultat : après avoir démarré sous Linux, Windows affiche une heure décalée (de 1 ou 2 h en France selon l'heure d'été/hiver) jusqu'à ce qu'il se resynchronise — ce qui peut prendre longtemps.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que fait le script</h2></div>
+<p dir="auto"><code>sync_horloge_demarrage.bat</code> crée une <strong>tâche planifiée Windows</strong> qui resynchronise l'horloge sur Internet à chaque démarrage :</p>
+<ol dir="auto">
+<li>Se relance automatiquement <strong>en administrateur</strong> si nécessaire (une fenêtre UAC s'affiche).</li>
+<li>Met le <strong>service de temps Windows</strong> (<code>w32time</code>) en démarrage automatique.</li>
+<li>Crée la tâche planifiée <strong><code>ResyncHorloge</code></strong> qui, <strong>1 minute après chaque démarrage</strong> (le temps que le réseau soit prêt), lance :
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="net start w32time &amp; w32tm /resync /force"><pre class="notranslate"><code>net start w32time &amp; w32tm /resync /force
+</code></pre></div>
+La tâche tourne sous le compte <code>SYSTEM</code>, sans fenêtre, sans avoir besoin d'être connecté.</li>
+</ol>
+<p dir="auto">Le script n'est à lancer <strong>qu'une seule fois</strong> : la tâche reste ensuite en place.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<ol dir="auto">
+<li>Copier <code>sync_horloge_demarrage.bat</code> sur le PC Windows.</li>
+<li>Double-cliquer dessus et accepter la demande d'élévation (UAC).</li>
+<li>Vérifier que la fenêtre indique que la tâche planifiée <code>ResyncHorloge</code> a bien été créée, puis appuyer sur une touche pour fermer.</li>
+</ol>
+<p dir="auto">Relancer le script plus tard ne pose pas de problème : la tâche existante est remplacée (<code>/F</code>).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Vérifier / tester</h2></div>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content=":: Voir la tâche
+schtasks /Query /TN &quot;ResyncHorloge&quot; /V /FO LIST
+
+:: La lancer tout de suite sans redémarrer
+schtasks /Run /TN &quot;ResyncHorloge&quot;
+
+:: Voir l'état de la synchronisation
+w32tm /query /status"><pre><span class="pl-c"><span class="pl-c">::</span> Voir la tâche</span>
+<span class="pl-k">schtasks</span> /Query /TN <span class="pl-s"><span class="pl-pds">"</span>ResyncHorloge<span class="pl-pds">"</span></span> /V /FO LIST
+
+<span class="pl-c"><span class="pl-c">::</span> La lancer tout de suite sans redémarrer</span>
+<span class="pl-k">schtasks</span> /Run /TN <span class="pl-s"><span class="pl-pds">"</span>ResyncHorloge<span class="pl-pds">"</span></span>
+
+<span class="pl-c"><span class="pl-c">::</span> Voir l'état de la synchronisation</span>
+<span class="pl-k">w32tm</span> /query /status</pre></div>
+<p dir="auto">On peut aussi la retrouver dans le <strong>Planificateur de tâches</strong> (<code>taskschd.msc</code>).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Désinstaller</h2></div>
+<p dir="auto">Dans une invite de commandes <strong>administrateur</strong> :</p>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="schtasks /Delete /TN &quot;ResyncHorloge&quot; /F"><pre><span class="pl-k">schtasks</span> /Delete /TN <span class="pl-s"><span class="pl-pds">"</span>ResyncHorloge<span class="pl-pds">"</span></span> /F</pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Alternative</h2></div>
+<p dir="auto">Une autre approche consiste à dire à Windows que l'horloge matérielle est en UTC (comme Linux), via la clé de registre
+<code>HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation\RealTimeIsUniversal</code> (DWORD = 1),
+ou inversement à configurer Linux en heure locale (<code>timedatectl set-local-rtc 1</code>).
+Ce script choisit plutôt une resynchronisation réseau, qui ne touche ni au registre ni à la config Linux.</p>
+</article></div>

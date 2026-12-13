@@ -1,0 +1,68 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Carnet</h1></div>
+<p dir="auto"><strong>Les relevés de santé de vos patients ou de vos proches, rangés tout seuls sur votre ordinateur, avec leurs courbes.</strong></p>
+<p dir="auto">Carnet est une appli pour ordinateur (Mac, Windows, Linux). Elle reçoit, chiffrés, les relevés envoyés depuis le téléphone par trois applis libres :</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Appli</th>
+<th>Ce qui arrive dans Carnet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Nutrifood">Nutrifood</a></td>
+<td>relevé alimentaire PDF ; calories, protéines, glucides, lipides, fibres, sel, poids jour par jour</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Monivie">Moni-vie</a></td>
+<td>rapport de santé PDF ; sommeil, tension, fréquence cardiaque, poids, activité…</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Medifiche">Médifiche</a></td>
+<td>fiche de consultation PDF ; mesures (tension, glycémie, température…) et intensité des symptômes</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Pour un <strong>soignant</strong> (diététicien, médecin, kiné…) qui suit plusieurs patients, ou pour <strong>la famille</strong> (vous-même, un enfant, un parent âgé).</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Carnet/blob/main/docs/captures/courbes-nutrifood.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Carnet/main/docs/captures/courbes-nutrifood.png" width="100%" alt="Courbes Nutrifood d'une personne : calories et protéines jour par jour, avec l'objectif" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Carnet/blob/main/docs/captures/courbes-min.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Carnet/main/docs/captures/courbes-min.png" width="49%" alt="Courbes Moni-vie : sommeil et pas" style="max-width: 100%;"></a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Carnet/blob/main/docs/captures/documents.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Carnet/main/docs/captures/documents.png" width="49%" alt="Documents reçus, classés par appli et par date" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Carnet/blob/main/docs/captures/telephone.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Carnet/main/docs/captures/telephone.png" width="66%" alt="Sur le téléphone : relevé envoyé et rangé ; ordinateur injoignable, fichier chiffré à envoyer" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Comment ça marche</h2></div>
+<ol dir="auto">
+<li><strong>Ajoutez une personne</strong> dans Carnet (« Max », « Min »…). Chacune a son dossier : <code>Documents/Carnet/Max/Nutrifood/…</code>.</li>
+<li><strong>Reliez son téléphone, une fois</strong> : Carnet affiche un QR code, que la personne scanne avec l'appareil photo. Le téléphone propose de l'ouvrir avec Nutrifood, Moni-vie ou Médifiche, qui propose ensuite de relier les autres.</li>
+<li><strong>Dans l'appli, « Envoyer à Max · Cabinet »</strong> (depuis le relevé ou la fiche) :
+<ul dir="auto">
+<li>sur le même Wi-Fi que l'ordinateur, l'envoi arrive tout seul ;</li>
+<li>sinon, le téléphone prépare un fichier <code>.carnet</code> à envoyer par mail ou messagerie. Enregistré dans Téléchargements (ou glissé dans la fenêtre), il est rangé tout seul.</li>
+</ul>
+</li>
+<li>Dans Carnet, chaque personne a ses <strong>Courbes</strong> (30 jours, 3 mois, 1 an) et ses <strong>Documents</strong>, par appli et par date.</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Confidentialité</h2></div>
+<ul dir="auto">
+<li><strong>Chiffré de bout en bout</strong> : le téléphone chiffre pour cet ordinateur seulement (P-256 + AES-256-GCM). Ni le Wi-Fi, ni la messagerie, ni personne d'autre ne peut lire les envois.</li>
+<li><strong>Aucun serveur, aucun compte</strong> : rien ne transite par un service en ligne. Carnet ne se connecte à Internet que pour chercher ses mises à jour sur GitHub.</li>
+<li>Les documents rangés sont des fichiers ordinaires : protégez l'ordinateur par un mot de passe et le chiffrement du disque (FileVault, BitLocker).</li>
+<li>« Délier » invalide l'ancien QR code (téléphone perdu ou changé).</li>
+</ul>
+<p dir="auto">Format technique : <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Carnet/blob/main/docs/FORMAT.md">docs/FORMAT.md</a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installer</h2></div>
+<p dir="auto">Télécharger la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Carnet/releases/latest">dernière version</a> :</p>
+<ul dir="auto">
+<li><strong>Mac</strong> (Apple Silicon) : <code>Carnet-Mac.zip</code>, à décompresser, puis glisser <code>Carnet.app</code> dans Applications. Au premier lancement : clic droit › Ouvrir (appli non signée par Apple).</li>
+<li><strong>Windows</strong> : <code>Carnet.exe</code>.</li>
+<li><strong>Linux</strong> : <code>Carnet-x86_64.AppImage</code>.</li>
+</ul>
+<p dir="auto">Carnet se met à jour tout seul (Réglages › Mises à jour).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compiler</h2></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="cd bureau
+cargo test
+cargo run"><pre class="notranslate"><code>cd bureau
+cargo test
+cargo run
+</code></pre></div>
+<p dir="auto">Publier : <code>scripts/release.sh x.y.z "notes"</code> construit sur un Mac les paquets Mac, Windows (mingw) et Linux (zig + podman) et les joint à la release.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto">GPL-3.0</p>
+</article></div>

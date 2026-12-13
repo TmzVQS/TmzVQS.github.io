@@ -1,0 +1,38 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">ClairObscur</h1></div>
+<p dir="auto">Passe le Mac en mode clair ou sombre aux heures que vous choisissez, au lieu du
+coucher de soleil imposé par l'option « Auto » de macOS.</p>
+<p align="center" dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/ClairObscur/blob/main/docs/capture.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/ClairObscur/main/docs/capture.png" width="420" alt="Fenêtre de ClairObscur" style="max-width: 100%;"></a></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./install.sh        # compile et copie dans /Applications
+open /Applications/ClairObscur.app"><pre>./install.sh        <span class="pl-c"><span class="pl-c">#</span> compile et copie dans /Applications</span>
+open /Applications/ClairObscur.app</pre></div>
+<p dir="auto">Aucune dépendance externe : <code>swift build</code> suffit. macOS 14 minimum.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Utilisation</h2></div>
+<ol dir="auto">
+<li>Réglez <strong>Mode clair à</strong> et <strong>Mode sombre à</strong>.</li>
+<li>Activez <strong>Changer automatiquement</strong> : l'app installe un agent launchd.
+macOS demande alors une fois l'autorisation de piloter « System Events »,
+acceptez-la.</li>
+<li>Dans Réglages Système › Apparence, choisissez <strong>Clair</strong> ou <strong>Sombre</strong>,
+pas <strong>Auto</strong>, sinon macOS reprend la main au coucher du soleil.</li>
+</ol>
+<p dir="auto">Désactiver l'interrupteur supprime l'agent. L'app peut ensuite être jetée.</p>
+<p dir="auto">Installez l'app dans <code>/Applications</code> <strong>avant</strong> de l'activer : l'agent retient
+l'emplacement de l'exécutable. Si vous la déplacez, l'app le signale et propose
+de corriger.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Comment ça marche</h2></div>
+<p dir="auto">L'agent <code>~/Library/LaunchAgents/com.clairobscur.agent.plist</code> lance
+<code>ClairObscur --apply</code>, qui applique l'horaire sans ouvrir de fenêtre :</p>
+<ul dir="auto">
+<li><strong>à l'ouverture de session</strong> : éteint à 23 h en sombre, rallumé à 10 h avec
+le clair prévu à 9 h, le Mac repasse en clair dès la connexion ;</li>
+<li><strong>aux deux heures choisies</strong> : si le Mac dormait, launchd rattrape l'heure
+manquée au réveil.</li>
+</ul>
+<p dir="auto">L'app mémorise le dernier mode qu'elle a appliqué et n'agit que si une heure de
+bascule est passée depuis. Un changement manuel est donc respecté jusqu'à la
+bascule suivante.</p>
+<p dir="auto">Journal : <code>~/Library/Logs/ClairObscur.log</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Icône</h2></div>
+<p dir="auto"><code>Resources/AppIcon.icns</code> est générée par <code>swift tools/make-icon.swift</code>.</p>
+</article></div>

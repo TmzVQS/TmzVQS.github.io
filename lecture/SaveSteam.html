@@ -1,0 +1,87 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">SaveSteam</h1></div>
+<p dir="auto">Local web app to browse Steam/Proton save prefixes across drives and back up
+chosen folders into <code>SaveSteam/&lt;game&gt;/&lt;timestamp&gt;/</code>.</p>
+<p dir="auto">Built for Bazzite/SteamOS-style setups, where game saves end up buried in
+<code>steamapps/compatdata/&lt;appid&gt;/pfx/drive_c/users/steamuser/...</code> and the numeric
+appid tells you nothing about which game it belongs to. SaveSteam resolves
+those ids to real game names (Steam's own libraries + the Steam store API for
+cover art), lists them in one place, and snapshots the folders you pick onto
+an external drive.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Features</h2></div>
+<ul dir="auto">
+<li>Scans every Steam library / drive for Proton prefixes and non-Steam game
+folders, and resolves appids to game names and cover images.</li>
+<li>Manual and automatic backups (<code>SaveSteam/&lt;game&gt;/&lt;timestamp&gt;/</code>), with a
+rolling number of snapshots kept per game.</li>
+<li>Restore a snapshot back into the live prefix.</li>
+<li>Custom sources, for games whose saves live outside compatdata (Battle.net,
+Ubisoft Connect, standalone launchers).</li>
+<li>Desktop notification when the backup drive is running low on space.</li>
+<li>Native app window (GTK4/WebKitGTK 6, falling back to GTK3/WebKit2GTK 4.1,
+then to a Chromium app window) over the same local server, so auto-backup
+keeps running in the background whether the window is open or not.</li>
+</ul>
+<p dir="auto">Python standard library only - no pip dependencies. The server binds to
+<code>127.0.0.1</code>, so it is never reachable from the network.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Install</h2></div>
+<p dir="auto">Requires Python 3 and <code>systemd --user</code> (present on Bazzite/Fedora/most
+desktop Linux distros out of the box) - no other dependency.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/TmzVQS/SaveSteam.git ~/SaveSteam-app
+bash ~/SaveSteam-app/install.sh"><pre>git clone https://github.com/TmzVQS/SaveSteam.git <span class="pl-k">~</span>/SaveSteam-app
+bash <span class="pl-k">~</span>/SaveSteam-app/install.sh</pre></div>
+<p dir="auto">This copies the app into <code>~/.local/share/saveteam</code>, enables a
+<code>systemd --user</code> service (so it starts at login) and adds a "SaveSteam" entry
+to the app menu. Then open <a target="_blank" rel="noopener" href="http://127.0.0.1:8765/" rel="nofollow">http://127.0.0.1:8765/</a>, or launch SaveSteam from
+the app menu.</p>
+<p dir="auto">Re-running <code>install.sh</code> (e.g. after <code>git pull</code>) is safe and just updates the
+app files in place - your settings (<code>config.json</code>) and backups are untouched.</p>
+<p dir="auto">On a fresh machine, open the Settings tab and point <strong>"Où ranger les
+sauvegardes"</strong> at wherever backups should live here (an external drive,
+typically), and add any extra drives to watch under <em>Paramètres avancés →
+Emplacements surveillés</em>.</p>
+<p dir="auto">Backups are not touched by installing or reinstalling: they live under
+<code>backup_root</code> (set in the Settings tab, typically an external drive), so they
+survive an OS reinstall on their own.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Layout</h2></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.py</code></td>
+<td>HTTP server, REST API, backup/restore, auto-backup loop</td>
+</tr>
+<tr>
+<td><code>scanner.py</code></td>
+<td>Drive/library/prefix discovery, appid → game name resolution</td>
+</tr>
+<tr>
+<td><code>vdf.py</code></td>
+<td>Minimal Valve VDF parser (reads Steam's own library files)</td>
+</tr>
+<tr>
+<td><code>native_app.py</code></td>
+<td>Native GTK+WebKit window around the local UI</td>
+</tr>
+<tr>
+<td><code>open_app_window.sh</code></td>
+<td>Browser-based fallback window</td>
+</tr>
+<tr>
+<td><code>static/</code></td>
+<td>Front-end (<code>index.html</code>, <code>app.js</code>, <code>app.css</code>, icon)</td>
+</tr>
+<tr>
+<td><code>install.sh</code></td>
+<td>Installer: app dir + systemd user service + app-menu entry</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><code>config.json</code> holds machine-specific settings (paths, backup root, intervals)
+and is intentionally not tracked; <code>server.py</code> writes one with sane defaults on
+first run. <code>SAVETEAM_CONFIG_DIR</code> can point it elsewhere, for read-only installs.</p>
+</article></div>

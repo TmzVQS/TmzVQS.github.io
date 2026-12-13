@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq webp >/dev/null
           python3 generer.py
-          mkdir _site && cp -r index.html .nojekyll images _site/
+          mkdir _site && cp -r index.html .nojekyll images lecture _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deploiement

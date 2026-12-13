@@ -1,0 +1,146 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Steam Jaquettes</h1></div>
+<p dir="auto"><strong>Des couvertures, arrière-plans, logos et icônes pour les jeux non-Steam de ta bibliothèque Steam, sous Linux.</strong></p>
+<p dir="auto">Quand on ajoute un jeu non-Steam (un <code>.exe</code> lancé avec Proton, un launcher, une AppImage…), Steam l'affiche sans image : une case grise dans la bibliothèque, pas d'arrière-plan, pas d'icône. Steam Jaquettes va chercher les images du jeu sur <a target="_blank" rel="noopener" href="https://www.steamgriddb.com/" rel="nofollow">SteamGridDB</a> et les installe là où Steam les attend, en un clic ou pour tous les jeux d'un coup.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/SteamJaquettes/blob/main/docs/couverture.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/SteamJaquettes/main/docs/couverture.png" alt="Steam Jaquettes : couverture" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnalités</h2></div>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>Liste de tes jeux non-Steam</strong>, lue directement dans Steam. Pour chaque jeu, 5 pastilles montrent ce qui est déjà en place : <strong>C</strong> couverture, <strong>GC</strong> grande couverture, <strong>AP</strong> arrière-plan, <strong>L</strong> logo, <strong>I</strong> icône. Un jeu ajouté dans Steam apparaît tout seul.</p>
+</li>
+<li>
+<p dir="auto"><strong>Aperçu façon bibliothèque Steam</strong> : couverture, arrière-plan avec le logo par-dessus, grande couverture et icône.</p>
+</li>
+<li>
+<p dir="auto"><strong>Recherche automatique</strong> du jeu sur SteamGridDB à partir de son nom dans Steam. Les préfixes de tri comme « z » ou « zz » sont ignorés. Si le jeu trouvé n'est pas le bon, tape un autre nom et choisis dans la liste.</p>
+</li>
+<li>
+<p dir="auto"><strong>5 onglets</strong>, un par type d'image, avec toutes les images proposées sur SteamGridDB. <strong>Un clic</strong> sur une image l'applique.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Où Steam l'affiche</th>
+<th>Taille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Couverture</td>
+<td>Bibliothèque (grille)</td>
+<td>600×900</td>
+</tr>
+<tr>
+<td>Grande couverture</td>
+<td>« Jeux récents », Big Picture</td>
+<td>920×430</td>
+</tr>
+<tr>
+<td>Arrière-plan</td>
+<td>En haut de la page du jeu</td>
+<td>1920×620</td>
+</tr>
+<tr>
+<td>Logo</td>
+<td>Posé sur l'arrière-plan</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Icône</td>
+<td>Liste des jeux à gauche</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+</li>
+<li>
+<p dir="auto"><strong>« Remplir ce qui manque »</strong> pour un jeu, ou <strong>« Remplir tout ce qui manque »</strong> pour toute la bibliothèque : l'app prend l'image la mieux notée de chaque type. Elle ne remplace jamais une image déjà en place.</p>
+</li>
+<li>
+<p dir="auto"><strong>Images fixes seulement</strong>, sans contenu adulte ni humoristique.</p>
+</li>
+<li>
+<p dir="auto"><strong>Plusieurs comptes Steam</strong> sur le PC : un menu permet de choisir le compte.</p>
+</li>
+<li>
+<p dir="auto"><strong>Mises à jour intégrées</strong> (voir plus bas).</p>
+</li>
+</ul>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/SteamJaquettes/blob/main/docs/arriere-plan.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/SteamJaquettes/main/docs/arriere-plan.png" alt="Steam Jaquettes : arrière-plan" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/SteamJaquettes/blob/main/docs/logo.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/SteamJaquettes/main/docs/logo.png" alt="Steam Jaquettes : logo" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<ol dir="auto">
+<li>Télécharge <code>SteamJaquettes-x.y.z-linux-x86_64.AppImage</code> depuis les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/SteamJaquettes/releases/latest">Releases</a>.</li>
+<li>Rends-la exécutable (clic droit, Propriétés, « Exécutable », ou <code>chmod +x SteamJaquettes-*.AppImage</code>), puis lance-la.
+Sur Bazzite, tu peux aussi l'ouvrir avec <strong>Gear Lever</strong> pour l'ajouter au menu des applications.</li>
+<li>Au premier lancement, l'app demande une <strong>clé API SteamGridDB</strong>. Elle est gratuite :
+<ol dir="auto">
+<li>connecte-toi sur <a target="_blank" rel="noopener" href="https://www.steamgriddb.com/" rel="nofollow">steamgriddb.com</a> avec ton compte Steam ;</li>
+<li>ouvre <a target="_blank" rel="noopener" href="https://www.steamgriddb.com/profile/preferences/api" rel="nofollow">Préférences, onglet API</a> et génère une clé ;</li>
+<li>colle-la dans l'app.</li>
+</ol>
+</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Utilisation</h2></div>
+<ol dir="auto">
+<li>Choisis un jeu dans la liste. L'app le cherche sur SteamGridDB et montre les images disponibles.</li>
+<li>Clique sur les images que tu veux, onglet par onglet, ou utilise <strong>« Remplir tout ce qui manque »</strong>.</li>
+<li>Si Steam est ouvert, un bandeau propose <strong>« Redémarrer Steam »</strong> : Steam se ferme proprement, les icônes sont enregistrées, puis Steam se relance avec les nouvelles images.</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Mises à jour</h2></div>
+<p dir="auto">Au lancement, au plus une fois par jour, Steam Jaquettes regarde s'il existe une nouvelle version dans les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/SteamJaquettes/releases">Releases</a> et propose de l'installer. L'AppImage est téléchargée, vérifiée (empreinte SHA-256 publiée par GitHub), remplacée, et l'app se relance. Le bouton « Rechercher les mises à jour » est en bas de la fenêtre, et la recherche automatique peut être désactivée.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que l'app modifie</h2></div>
+<p dir="auto">Tout se passe dans le dossier de ton compte Steam (<code>~/.local/share/Steam/userdata/&lt;compte&gt;/config/</code>, ou l'équivalent de la version Flatpak de Steam) :</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid/&lt;id&gt;p.png</code></td>
+<td>Couverture</td>
+</tr>
+<tr>
+<td><code>grid/&lt;id&gt;.png</code></td>
+<td>Grande couverture</td>
+</tr>
+<tr>
+<td><code>grid/&lt;id&gt;_hero.png</code></td>
+<td>Arrière-plan</td>
+</tr>
+<tr>
+<td><code>grid/&lt;id&gt;_logo.png</code></td>
+<td>Logo</td>
+</tr>
+<tr>
+<td><code>grid/&lt;id&gt;_icon.png</code></td>
+<td>Icône</td>
+</tr>
+<tr>
+<td><code>shortcuts.vdf</code></td>
+<td>Le chemin de l'icône y est écrit (champ <code>icon</code> du raccourci)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><code>&lt;id&gt;</code> est l'identifiant que Steam donne au raccourci du jeu. Ce sont les mêmes fichiers que ceux créés par Steam quand on choisit une illustration personnalisée à la main.</p>
+<p dir="auto"><strong>Sécurité de <code>shortcuts.vdf</code></strong> : l'app ne le modifie que <strong>Steam fermé</strong> (sinon Steam écraserait la modification), fait une copie de sécurité avant la première modification (<code>shortcuts.vdf.jaquettes-sauvegarde</code>), et ne touche qu'au champ <code>icon</code>. Elle vérifie d'abord qu'elle sait relire et réécrire le fichier à l'identique ; sinon, elle refuse de le modifier.</p>
+<p dir="auto">Les réglages (clé API, jeu SteamGridDB choisi pour chaque raccourci) sont dans <code>~/.config/SteamJaquettes/config.json</code>.</p>
+<p dir="auto">Pour revenir en arrière : supprime les fichiers <code>grid/&lt;id&gt;*</code> du jeu (ou utilise « Retirer l'image actuelle » dans l'app), et remets <code>shortcuts.vdf.jaquettes-sauvegarde</code> à la place de <code>shortcuts.vdf</code>, Steam fermé.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Questions</h2></div>
+<p dir="auto"><strong>Les images n'apparaissent pas dans Steam ?</strong> Steam ne relit le dossier des images qu'au démarrage : utilise le bouton « Redémarrer Steam » de l'app, ou quitte Steam complètement (menu Steam, Quitter) puis relance-le.</p>
+<p dir="auto"><strong>Le mauvais jeu a été trouvé ?</strong> Tape un autre nom dans le champ de recherche (souvent le nom anglais exact) et clique sur « Chercher », puis choisis le bon jeu dans la liste.</p>
+<p dir="auto"><strong>Ça marche en mode Jeu (Game Mode) ?</strong> L'app s'utilise depuis le mode Bureau. Les images, elles, s'affichent partout : bureau, Big Picture et mode Jeu.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compiler</h2></div>
+<p dir="auto">Avec Rust stable :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo run --release          # lancer
+./build-appimage.sh          # construire dist/SteamJaquettes-&lt;version&gt;-linux-x86_64.AppImage"><pre>cargo run --release          <span class="pl-c"><span class="pl-c">#</span> lancer</span>
+./build-appimage.sh          <span class="pl-c"><span class="pl-c">#</span> construire dist/SteamJaquettes-&lt;version&gt;-linux-x86_64.AppImage</span></pre></div>
+<p dir="auto"><code>build-appimage.sh</code> a besoin de <code>mksquashfs</code> (squashfs-tools) et d'un runtime AppImage de type 2 (variable <code>APPIMAGE_RUNTIME</code>). Pour une AppImage compatible avec des systèmes plus anciens, compile dans un conteneur Fedora (distrobox) plutôt que sur un système très récent.</p>
+<p dir="auto">Pour publier une nouvelle version : augmente <code>version</code> dans <code>Cargo.toml</code> (1.0.3, puis 1.0.4…), construis l'AppImage, puis crée une release GitHub <code>vX.Y.Z</code> qui contient <code>SteamJaquettes-X.Y.Z-linux-x86_64.AppImage</code>. Les installations existantes la proposeront d'elles-mêmes.</p>
+<p dir="auto">L'interface utilise <a target="_blank" rel="noopener" href="https://github.com/emilk/egui">egui</a>. Les images viennent de <a target="_blank" rel="noopener" href="https://www.steamgriddb.com/" rel="nofollow">SteamGridDB</a> et de leurs auteurs : pense à voter pour celles que tu utilises sur le site.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/SteamJaquettes/blob/main/LICENSE">GPL-3.0</a> : tout le monde peut reprendre, modifier et améliorer Steam Jaquettes, à condition de partager ses versions modifiées sous la même licence, avec leur code source.</p>
+<p dir="auto">Steam Jaquettes n'est ni lié à Valve ni à SteamGridDB. Steam est une marque de Valve Corporation.</p>
+</article></div>

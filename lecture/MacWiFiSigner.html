@@ -1,0 +1,86 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div align="center" dir="auto">
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">✅ Mac Wi-Fi Signer</h1></div>
+<p dir="auto"><strong>Garde tes propres applis iPhone signées, toutes seules, par le Wi-Fi.</strong></p>
+<p dir="auto">
+
+</p>
+</div>
+<p dir="auto">Avec un <strong>compte Apple gratuit</strong>, une appli que tu installes toi-même sur ton iPhone (depuis Xcode) ne
+fonctionne que <strong>7 jours</strong>. Mac Wi-Fi Signer s'en occupe à ta place, comme AltStore, mais pour <strong>tes</strong>
+applis et avec <strong>ton</strong> Xcode : au 6e jour, dès que l'iPhone est sur le même Wi-Fi que le Mac, l'appli est
+reconstruite, signée de nouveau et réinstallée. Les données de l'appli sur l'iPhone sont gardées.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔨 <strong>Projets Xcode</strong></td>
+<td>Ajoute le <code>.xcodeproj</code> ou <code>.xcworkspace</code> de ton appli, choisis le schéma : c'est Xcode qui compile et renouvelle le profil (<code>-allowProvisioningUpdates</code>).</td>
+</tr>
+<tr>
+<td>📦 <strong>Fichiers .ipa</strong></td>
+<td>Re-signe un <code>.ipa</code> avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). Identifiant de bundle modifiable, extensions retirées.</td>
+</tr>
+<tr>
+<td>📶 <strong>Par le Wi-Fi</strong></td>
+<td>Installation avec <code>devicectl</code>, sans câble (après un premier jumelage par câble). Option « seulement par le Wi-Fi ».</td>
+</tr>
+<tr>
+<td>🆕 <strong>Mises à jour</strong></td>
+<td>Avec « git pull », chaque nouvelle version du code publiée sur GitHub est installée dans la demi-heure, sans attendre le renouvellement.</td>
+</tr>
+<tr>
+<td>⏰ <strong>Automatique</strong></td>
+<td>Un agent launchd vérifie toutes les 30 min et à l'ouverture de session. Réglable : re-signer quand il reste moins de 6 h à 6 jours (24 h par défaut).</td>
+</tr>
+<tr>
+<td>📱 <strong>Plusieurs appareils, plusieurs Mac</strong></td>
+<td>Tous tes iPhone et iPad, ou ceux que tu choisis par appli. Installe-la sur chaque Mac (Mac mini, MacBook…) : celui qui est allumé et sur le Wi-Fi s'en charge.</td>
+</tr>
+<tr>
+<td>🔔 <strong>Notifications</strong></td>
+<td>Quand une appli est signée de nouveau, ou en cas de problème (avec l'explication en clair).</td>
+</tr>
+<tr>
+<td>🔒 <strong>Rien à donner</strong></td>
+<td>Aucun identifiant Apple n'est demandé : l'appli utilise le compte déjà connecté dans Xcode.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installer</h2></div>
+<ol dir="auto">
+<li>Télécharge <code>MacWiFiSigner-x.y.z-macOS-arm64.zip</code> depuis la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MacWiFiSigner/releases/latest">dernière version</a>, ouvre-le et
+glisse <strong>Mac Wi-Fi Signer</strong> dans <strong>Applications</strong>.</li>
+<li>Au premier lancement, macOS bloque l'appli (pas notarisée) : <strong>Réglages Système → Confidentialité et sécurité →
+Ouvrir quand même</strong>.</li>
+</ol>
+<p dir="auto">Ensuite elle se met à jour toute seule (menu Mac Wi-Fi Signer → Rechercher les mises à jour…).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Premiers pas</h2></div>
+<ol dir="auto">
+<li><strong>Xcode</strong> installé, avec ton identifiant Apple dans <strong>Xcode › Réglages › Comptes</strong> (un compte gratuit suffit).</li>
+<li><strong>Branche l'iPhone une fois</strong> par câble : « Se fier à cet ordinateur », puis sur l'iPhone <strong>Réglages ›
+Confidentialité et sécurité › Mode développeur</strong>.</li>
+<li>Dans <strong>Xcode › Window › Devices and Simulators</strong>, choisis l'iPhone et coche <strong>Connect via network</strong>. Tu peux
+débrancher.</li>
+<li>Dans Mac Wi-Fi Signer : <strong>Ajouter un projet Xcode…</strong> (ou un .ipa), puis <strong>Signer maintenant</strong> pour la
+première installation.</li>
+<li>Active <strong>Signer automatiquement</strong>. C'est tout.</li>
+</ol>
+<blockquote>
+<p dir="auto">Limites d'Apple pour un compte gratuit : 3 applis installées à la fois par appareil, 10 identifiants
+d'applis par semaine. Un compte payant (99 €/an) signe pour un an : l'appli marche aussi, elle aura juste
+moins souvent à travailler.</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compiler</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./build.sh          # dist/Mac Wi-Fi Signer.app
+./install.sh        # et l'installe dans /Applications
+Tests/run-unit.sh   # tests"><pre>./build.sh          <span class="pl-c"><span class="pl-c">#</span> dist/Mac Wi-Fi Signer.app</span>
+./install.sh        <span class="pl-c"><span class="pl-c">#</span> et l'installe dans /Applications</span>
+Tests/run-unit.sh   <span class="pl-c"><span class="pl-c">#</span> tests</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MacWiFiSigner/blob/main/LICENSE">GPL-3.0-or-later</a>.</p>
+</article></div>

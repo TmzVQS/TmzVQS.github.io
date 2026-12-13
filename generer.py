@@ -70,6 +70,7 @@ SIMPLE = {
     "HyperOuieCloudIIIBazzite": "Réglez le casque HyperX Cloud III sous Linux : égaliseur, son 3D, micro.",
     "DoomLauncher": "Jouez à DOOM sous Linux : choisissez l'épisode et les mods dans une fenêtre simple.",
     "BazziteAutoUpdater": "Met à jour, redémarre et éteint votre PC Bazzite tout seul, aux heures choisies.",
+    "NASBox": "Transformez un Mac en serveur multimédia pour la maison (films, musique, sauvegardes) et gérez-le depuis un autre Mac.",
     "windows-sync-horloge": "Windows et Linux sur le même PC ? Remet Windows à l'heure juste à chaque démarrage.",
 }
 # Plateformes imposées quand la détection se trompe.
@@ -225,6 +226,7 @@ def fichiers(d: dict) -> list[tuple[str, str, int, bool]]:
 
 
 PLAT_DE_FICHIER = {"Android": "android", "Linux": "linux", "Windows": "windows", "Mac": "mac"}
+LECTURE = ICI / "lecture"
 
 
 def taille(o: int) -> str:
@@ -232,72 +234,121 @@ def taille(o: int) -> str:
     return f"{mo:.0f} Mo" if mo >= 1 else "< 1 Mo"
 
 
-def fiche(d: dict) -> str:
-    e = html.escape
+def plateformes(d: dict, dl: list) -> list[str]:
     nom = d["name"]
-    affiche = NOMS.get(nom, nom)
-    texte = SIMPLE.get(nom) or d["description"] or ""
-    sujets = [n["topic"]["name"] for n in d["repositoryTopics"]["nodes"]]
-    dl = fichiers(d)
     if nom in FORCEES:
         plats = list(FORCEES[nom])
     else:
+        sujets = [n["topic"]["name"] for n in d["repositoryTopics"]["nodes"]]
         mots = (" ".join(sujets) + " " + (d["description"] or "") + " ").lower()
         plats = [k for k, (_, m) in PLATEFORMES.items() if any(x in mots for x in m)]
     for lib, *_ in dl:
         p = PLAT_DE_FICHIER.get(lib.split(",")[0])
         if p and p not in plats:
             plats.append(p)
-    plats = [p for p in PLATEFORMES if p in plats]
+    return [p for p in PLATEFORMES if p in plats] or ["web"]
+
+
+# ---------- README ----------
+def lecture(d: dict) -> None:
+    """Écrit lecture/<dépôt>.html : le README rendu par GitHub, liens et images réparés, sans badges."""
+    branche = (d["defaultBranchRef"] or {}).get("name", "main")
+    req = urllib.request.Request(f"https://api.github.com/repos/{COMPTE}/{d['name']}/readme", headers={
+        "Authorization": f"bearer {jeton()}", "User-Agent": "vitrine-tmzvqs", "Accept": "application/vnd.github.html"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            h = r.read().decode("utf-8", "replace")
+    except Exception:
+        h = ""
+    depot = f"https://github.com/{COMPTE}/{d['name']}"
+    brut = f"https://raw.githubusercontent.com/{COMPTE}/{d['name']}/{branche}/"
+
+    def absolu(m: re.Match) -> str:
+        attr, url = m.group(1), html.unescape(m.group(2))
+        if re.match(r"^(https?:|mailto:|data:|#)", url):
+            pass
+        elif url.startswith("../../"):
+            url = depot + "/" + url[6:]
+        elif url.startswith("/"):
+            url = "https://github.com" + url
+        else:
+            url = (brut if attr == "src" else f"{depot}/blob/{branche}/") + url.lstrip("./")
+        return f'{attr}="{html.escape(url)}"'
+
+    h = re.sub(r'<a[^>]*>\s*<img[^>]*(shields\.io|/badge)[^>]*>\s*</a>', "", h)
+    h = re.sub(r'<img[^>]*data-canonical-src="[^"]*shields\.io[^"]*"[^>]*>', "", h)
+    h = re.sub(r'<a id="user-content-[^"]*" class="anchor".*?</a>', "", h, flags=re.S)
+    h = re.sub(r'\b(src|href)="([^"]*)"', absolu, h)
+    h = h.replace("<img ", '<img loading="lazy" ')
+    h = re.sub(r'<a href="(https?:[^"]*)"', r'<a target="_blank" rel="noopener" href="\1"', h)
+    LECTURE.mkdir(exist_ok=True)
+    (LECTURE / f"{d['name']}.html").write_text(h, encoding="utf-8")
+
+
+ICONES = {
+    "tout": '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
+    "android": '<svg viewBox="0 0 24 24"><path d="M3.5 18a8.5 8.5 0 0 1 17 0z"/><path d="M7 8.2 5.3 5.4M17 8.2l1.7-2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/><circle cx="8.8" cy="14" r="1.1" fill="#0b0f17"/><circle cx="15.2" cy="14" r="1.1" fill="#0b0f17"/></svg>',
+    "mac": '<svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg>',
+    "windows": '<svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.7 4.2 21 3v8.5h-9.3zM3 12.7h7.5v7.1L3 18.6zM11.7 12.7H21V21l-9.3-1.3z"/></svg>',
+    "linux": '<svg viewBox="0 0 24 24"><path d="M12 2.5c-2.6 0-3.8 2.2-3.8 4.6 0 1.3.3 2.2-.6 3.6C6.3 12.6 4.6 15 5.3 18c.3 1.3 1.4 2.2 2 2.6.9.6 2.2 1 4.7 1s3.8-.4 4.7-1c.6-.4 1.7-1.3 2-2.6.7-3-1-5.4-2.3-7.3-.9-1.4-.6-2.3-.6-3.6 0-2.4-1.2-4.6-3.8-4.6z"/><ellipse cx="12" cy="15.6" rx="3.5" ry="4.5" fill="#0b0f17" opacity=".55"/><circle cx="10.6" cy="7" r=".95" fill="#0b0f17"/><circle cx="13.4" cy="7" r=".95" fill="#0b0f17"/></svg>',
+    "web": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>',
+}
+
+
+def fiche(d: dict, infos: dict) -> str:
+    e = html.escape
+    nom, affiche, plats = d["name"], infos["nom"], infos["plats"]
     img = capture(d)
     if img:
         src, w, h = img
         visuel = (f'<div class="visuel{" portrait" if h > w else ""}"><img src="{src}" width="{w}" height="{h}" '
-                  f'alt="Capture d\'écran de {e(affiche)}" loading="lazy" decoding="async"></div>')
+                  f'alt="" loading="lazy" decoding="async"></div>')
     else:
-        visuel = f'<div class="visuel vide"><span>{e(affiche)}</span></div>'
-
-    boutons = [f'<a class="dl p-{PLAT_DE_FICHIER[l]}" href="{e(u)}" download>Télécharger pour {e(l)}<small>{taille(s)}</small></a>'
-               for l, u, s, principal in dl if principal]
-    autres = [f'<a href="{e(u)}" download>{e(l)} ({taille(s)})</a>' for l, u, s, principal in dl if not principal]
-    if d["homepageUrl"]:
-        boutons.insert(0, f'<a class="dl p-web" href="{e(d["homepageUrl"])}">Ouvrir dans le navigateur</a>')
-    if not boutons:
-        boutons.append(f'<a class="dl secondaire" href="{e(d["url"])}">Voir comment l\'installer</a>')
-    version = d["latestRelease"]["tagName"].lstrip("v") if d["latestRelease"] and dl else ""
-    bas = []
-    if version:
-        bas.append(f"Version {e(version)}")
-    bas.append(f'<a href="{e(d["url"])}">Code source</a>')
-    if autres:
-        bas.append("Autres : " + ", ".join(autres))
-    recherche = e(f"{affiche} {nom} {texte} {d['description'] or ''} {' '.join(sujets)}".lower())
-    principale = plats[0] if plats else "web"
-    return f'''<article class="fiche p-{principale}" data-p="{' '.join(plats)}" data-q="{recherche}">
-{visuel}
-<div class="corps">
-<ul class="plats">{''.join(f'<li class="p-{p}">{PLATEFORMES[p][0]}</li>' for p in plats)}</ul>
-<h3>{e(affiche)}</h3>
-<p class="texte">{e(texte)}</p>
-<div class="boutons">{''.join(boutons)}</div>
-<p class="infos">{' · '.join(bas)}</p>
-</div>
-</article>'''
+        visuel = f'<div class="visuel vide">{ICONES[plats[0]]}</div>'
+    puces = "".join(f'<li class="p-{p}" title="{PLATEFORMES[p][0]}">{ICONES[p]}</li>' for p in plats)
+    recherche = e(f"{affiche} {nom} {infos['texte']} {d['description'] or ''}".lower())
+    return (f'<article class="fiche p-{plats[0]}" data-nom="{e(nom)}" data-p="{" ".join(plats)}" data-q="{recherche}">\n'
+            f'<a class="ouvrir" href="#/{e(nom)}" aria-label="Voir {e(affiche)}">{visuel}</a>\n'
+            f'<div class="corps"><h3><a href="#/{e(nom)}">{e(affiche)}</a></h3><p>{e(infos["texte"])}</p></div>\n'
+            f'<div class="pied"><ul class="puces">{puces}</ul><span class="action"></span></div>\n</article>')
 
 
 def main() -> None:
     tous = depots()
     rang = {n: i for i, n in enumerate(EN_PREMIER)}
     tous.sort(key=lambda d: rang.get(d["name"], len(rang)))   # tri stable : le reste par date
-    filtres = [("tout", "Tout")] + [(k, v[0]) for k, v in PLATEFORMES.items()]
-    boutons = "".join(f'<button type="button" data-filtre="{k}" aria-pressed="{str(k == "tout").lower()}">{v}</button>'
-                      for k, v in filtres)
+    donnees, fiches = {}, []
+    for d in tous:
+        dl = fichiers(d)
+        infos = {
+            "nom": NOMS.get(d["name"], d["name"]),
+            "texte": SIMPLE.get(d["name"]) or d["description"] or "",
+            "plats": plateformes(d, dl),
+            "dl": [{"l": l, "u": u, "t": taille(s), "p": PLAT_DE_FICHIER.get(l.split(",")[0], ""), "principal": pr}
+                   for l, u, s, pr in dl],
+            "site": d["homepageUrl"] or "",
+            "version": d["latestRelease"]["tagName"].lstrip("v") if d["latestRelease"] and dl else "",
+            "code": d["url"],
+        }
+        donnees[d["name"]] = infos
+        fiches.append(fiche(d, infos))
+        lecture(d)
+    comptes = {k: sum(k in v["plats"] for v in donnees.values()) for k in PLATEFORMES}
+    choix = [("tout", "Tout", len(tous))] + [(k, v[0], comptes[k]) for k, v in PLATEFORMES.items()]
+    boutons = "".join(
+        f'<button type="button" class="choix p-{k}" data-filtre="{k}" aria-pressed="{str(k == "tout").lower()}">'
+        f'<span class="ico">{ICONES[k]}</span><span class="lib">{l}<small>{n} appli{"s" if n > 1 else ""}</small></span></button>'
+        for k, l, n in choix)
     page = ((ICI / "gabarit.html").read_text(encoding="utf-8")
-            .replace("{{PROJETS}}", "\n".join(fiche(d) for d in tous))
-            .replace("{{FILTRES}}", boutons)
+            .replace("{{PROJETS}}", "\n".join(fiches))
+            .replace("{{CHOIX}}", boutons)
+            .replace("{{DONNEES}}", json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"))
             .replace("{{NB}}", str(len(tous)))
             .replace("{{DATE}}", datetime.now(timezone.utc).strftime("%d/%m/%Y")))
     (ICI / "index.html").write_text(page, encoding="utf-8")
+    for f in LECTURE.glob("*.html"):
+        if f.stem not in donnees:
+            f.unlink()
     poids = sum(f.stat().st_size for f in IMAGES.glob("*.webp")) if IMAGES.exists() else 0
     print(f"index.html : {len(tous)} projets, {len(page) // 1024} Ko ; captures : {poids // 1024} Ko")
 

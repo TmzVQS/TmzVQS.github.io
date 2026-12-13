@@ -1,0 +1,99 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">NASBox</h1></div>
+<p dir="auto">Fait d'un Mac (Apple Silicon) un NAS multimédia, et le gère depuis n'importe quel autre Mac.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Côté serveur : le Mac mini</h2></div>
+<p dir="auto">Le Mac qui a les disques. NASBox y surveille les disques, la sauvegarde de chaque nuit, Jellyfin, Immich et la sécurité,
+et répond aux Mac appairés.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/NASBox/blob/main/docs/images/serveur-tableau-de-bord.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/NASBox/main/docs/images/serveur-tableau-de-bord.png" alt="Tableau de bord du serveur" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/NASBox/blob/main/docs/images/serveur-disques.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/NASBox/main/docs/images/serveur-disques.png" alt="Disques du serveur" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Côté client : le MacBook Air</h2></div>
+<p dir="auto">La même interface, à distance : état du NAS, films et séries, photos, et <strong>transferts de fichiers par le Wi-Fi</strong>,
+chiffrés de bout en bout. Le client se met aussi à jour tout seul depuis le Mac mini.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/NASBox/blob/main/docs/images/client-tableau-de-bord.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/NASBox/main/docs/images/client-tableau-de-bord.png" alt="Tableau de bord du client" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/NASBox/blob/main/docs/images/client-transferts.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/NASBox/main/docs/images/client-transferts.png" alt="Transferts depuis le client" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnement</h2></div>
+<ul dir="auto">
+<li><strong>Sur le Mac mini (serveur)</strong> — repéré par <code>~/NAS/nas.conf</code> : tableau de bord, disques, sauvegardes, services,
+sécurité ; écoute les Mac appairés sur le port 47800 (annoncé en Bonjour <code>_nasbox._tcp</code>).</li>
+<li><strong>Sur un autre Mac (client)</strong> : même interface, alimentée à distance. Appairage par un code à usage unique
+(8 caractères, 3 minutes, 5 essais) ; ensuite tout est chiffré en ChaCha20-Poly1305 avec une clé partagée
+de 256 bits, chaque requête est datée et à usage unique (pas de rejeu). « Retirer tous les appareils » change la clé.</li>
+<li><strong>Films et séries</strong> : médiathèque native sur l'API Jellyfin (affiches, fiches, épisodes, reprise, lecture
+AVPlayer — directe pour MP4/MOV, HLS convertie par Jellyfin pour le reste).</li>
+<li><strong>Photos</strong> : l'interface d'Immich intégrée.</li>
+<li><strong>Transferts</strong> : parcourir Médias, Données et <strong>Disques</strong> (chaque disque externe du Mac mini en entier, jamais
+son disque interne ; les sauvegardes en lecture seule), envoyer des fichiers ou des dossiers (bouton ou glisser-déposer),
+télécharger, créer des dossiers. Tout passe par la liaison chiffrée de NASBox (Wi-Fi à la maison, Tailscale
+ailleurs) : le contenu part en morceaux de 1 Mo, chacun scellé en ChaCha20-Poly1305 et lié à la requête et à sa
+position (ni échange, ni perte, ni rejeu possible). Le Mac mini refuse tout chemin hors de ces dossiers
+(<code>..</code>, liens symboliques), n'écrase jamais un fichier (« nom 2.ext ») et écrit dans un fichier temporaire
+renommé à la fin. Une app (<code>.app</code>) ou un dossier voyage zippé (ditto), dans les deux sens, et arrive dézippé avec ses liens et ses droits.</li>
+<li><strong>Mises à jour</strong> : comme les autres apps, NASBox regarde au lancement (une fois par jour au plus) s'il existe
+une nouvelle release sur GitHub et la propose (menu NASBox → Rechercher les mises à jour…, réglage dans
+Appareils). Un client peut aussi prendre la version installée sur le Mac mini, par la liaison chiffrée.
+Dans les deux cas, la nouvelle version n'est installée que si elle porte la même signature que l'app en place
+(<code>codesign -R</code>). Publier : <code>./release.sh X.Y.Z [notes.md]</code>.</li>
+<li><strong>Thème Jellyfin</strong> : <code>~/NAS/jellyfin/theme-nasbox.css</code>, installé par <code>~/NAS/scripts/theme-jellyfin.sh</code>
+(ou le bouton de la page Services).</li>
+</ul>
+<p dir="auto">Les secrets (clé partagée, jeton Jellyfin) sont dans <code>~/Library/Application Support/NASBox/secrets</code>
+(dossier 0700, fichiers 0600) : le trousseau macOS redemanderait le mot de passe après chaque mise à jour,
+l'app n'ayant pas d'identifiant d'équipe Apple.</p>
+<p dir="auto">Options de lancement pour les tests : <code>--client</code> / <code>--server</code>, <code>--pane media</code>, <code>--demo</code> (données
+d'exemple, sans réseau : ce sont les captures ci-dessus), <code>--folder MEDIAS/Films</code> (page Transferts), <code>--item &lt;id&gt;</code>, <code>--play &lt;id&gt;</code>,
+<code>--pair-code CODE</code> (client) et <code>NASBOX_OPEN_PAIRING=1</code> (serveur, affiche un code sur la sortie standard).</p>
+<p dir="auto">Chaque rôle est soit un disque entier, soit un dossier sur un volume partagé (une baie en RAID, un gros disque) :
+<code>~/NAS/nas.conf</code> le dit, et « Préparer les disques » propose les deux. On peut mélanger, par exemple tout sur la baie
+puis un disque à part pour la sauvegarde.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Disque entier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Médias</td>
+<td><code>NAS-Medias</code></td>
+<td>Films, Séries, Musique (Jellyfin)</td>
+</tr>
+<tr>
+<td>Données (chiffré)</td>
+<td><code>NAS-Donnees</code></td>
+<td>Photos (Immich), Vidéos perso, Documents</td>
+</tr>
+<tr>
+<td>Sauvegarde (chiffré)</td>
+<td><code>NAS-Sauvegarde</code></td>
+<td>Copies versionnées chaque nuit + Time Machine du MacBook Air</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">NASBox affiche l'état de tout cela et lance les actions ; le travail est fait par les scripts de <code>~/NAS</code>,
+dont une copie est dans <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/NASBox/blob/main/nas"><code>nas/</code></a> (<code>nas/immich/env.exemple</code> sans le mot de passe de la base) :</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="~/NAS/nas.conf                     rôles des disques, dossiers sauvegardés, rétention
+~/NAS/Préparer les disques.command un disque par rôle (formaté après confirmation) ou tout sur un volume, dossiers, partages
+~/NAS/Sécuriser le Mac.command     pare-feu, pas d'invités, signature SMB, mises à jour auto
+~/NAS/scripts/services.sh          démarre Immich/Jellyfin quand leurs disques sont là
+~/NAS/scripts/sauvegarde.sh        copie nocturne (rsync --link-dest), 14 j / 8 sem / 12 mois
+~/NAS/scripts/sante.sh             SMART, température, espace, disques absents → notification
+~/NAS/scripts/installer.sh         installe les LaunchAgents com.tmzvqs.nas.*
+~/NAS/immich/                      docker-compose d'Immich (OrbStack)"><pre class="notranslate"><code>~/NAS/nas.conf                     rôles des disques, dossiers sauvegardés, rétention
+~/NAS/Préparer les disques.command un disque par rôle (formaté après confirmation) ou tout sur un volume, dossiers, partages
+~/NAS/Sécuriser le Mac.command     pare-feu, pas d'invités, signature SMB, mises à jour auto
+~/NAS/scripts/services.sh          démarre Immich/Jellyfin quand leurs disques sont là
+~/NAS/scripts/sauvegarde.sh        copie nocturne (rsync --link-dest), 14 j / 8 sem / 12 mois
+~/NAS/scripts/sante.sh             SMART, température, espace, disques absents → notification
+~/NAS/scripts/installer.sh         installe les LaunchAgents com.tmzvqs.nas.*
+~/NAS/immich/                      docker-compose d'Immich (OrbStack)
+</code></pre></div>
+<p dir="auto">Dépendances : <code>brew install --cask jellyfin orbstack</code> et <code>brew install smartmontools rsync</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compilation</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./install.sh            # compile, signe et installe dans /Applications
+Tests/run-unit.sh       # tests unitaires
+swift tools/make-icon.swift   # régénère l'icône"><pre>./install.sh            <span class="pl-c"><span class="pl-c">#</span> compile, signe et installe dans /Applications</span>
+Tests/run-unit.sh       <span class="pl-c"><span class="pl-c">#</span> tests unitaires</span>
+swift tools/make-icon.swift   <span class="pl-c"><span class="pl-c">#</span> régénère l'icône</span></pre></div>
+<p dir="auto">macOS 15 ou plus récent.</p>
+</article></div>

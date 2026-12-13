@@ -1,0 +1,97 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">MacSleep</h1></div>
+<p dir="auto">Programme la mise en veille (ou l'extinction) du Mac le soir et son réveil
+(ou allumage) le matin, depuis une fenêtre, sans passer par le Terminal.</p>
+<p align="center" dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MacSleep/blob/main/docs/capture.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MacSleep/main/docs/capture.png" width="380" alt="Fenêtre de MacSleep" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<p dir="auto">Téléchargez <code>MacSleep-X.Y.Z-macOS-arm64.zip</code> depuis la
+<a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MacSleep/releases/latest">dernière release</a>,
+ouvrez-le et glissez <strong>MacSleep.app</strong> dans <strong>Applications</strong>. L'app n'est pas
+notarisée par Apple : au premier lancement, ouvrez <strong>Réglages Système →
+Confidentialité et sécurité</strong> et cliquez sur <strong>Ouvrir quand même</strong>, ou :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="xattr -dr com.apple.quarantine /Applications/MacSleep.app"><pre>xattr -dr com.apple.quarantine /Applications/MacSleep.app</pre></div>
+<p dir="auto">Ensuite, MacSleep vérifie au lancement (une fois par jour au plus) s'il
+existe une nouvelle version et propose de l'installer. Menu <strong>MacSleep →
+Rechercher les mises à jour…</strong> pour vérifier tout de suite. Après une mise à
+jour, cliquez <strong>Enregistrer</strong> pour que le service passe aussi à la nouvelle
+version.</p>
+<p dir="auto">macOS 14 ou plus récent, Mac Apple Silicon.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Depuis les sources</h3></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./install.sh        # compile et copie dans /Applications
+./Tests/run-unit.sh # tests"><pre>./install.sh        <span class="pl-c"><span class="pl-c">#</span> compile et copie dans /Applications</span>
+./Tests/run-unit.sh <span class="pl-c"><span class="pl-c">#</span> tests</span></pre></div>
+<p dir="auto">Aucune dépendance externe : <code>swift build</code> suffit.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Publier une version</h3></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./release.sh 1.2.0            # notes tirées des commits
+./release.sh 1.2.0 notes.md   # notes écrites à la main"><pre>./release.sh 1.2.0            <span class="pl-c"><span class="pl-c">#</span> notes tirées des commits</span>
+./release.sh 1.2.0 notes.md   <span class="pl-c"><span class="pl-c">#</span> notes écrites à la main</span></pre></div>
+<p dir="auto">Le script compile, teste, committe « Version X.Y.Z », pousse le tag et crée
+la release GitHub avec le zip. La mise à jour intégrée n'installe qu'une
+version signée avec le même certificat que l'app en place : « TmzVQS Local
+Signing », créé une fois par <code>./signing-cert.sh</code>. Sur un autre Mac de build,
+importez ce certificat plutôt que d'en créer un nouveau.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Utilisation</h2></div>
+<ol dir="auto">
+<li><strong>Ajouter une règle</strong> : une action (<em>Mettre en veille</em>, <em>Éteindre</em> ou
+<em>Réveiller ou allumer</em>), une heure et des jours. Autant de règles que
+voulu, par exemple « Éteindre à 2:00 le lundi » et « Réveiller ou allumer à
+9:00 le lundi », plus « Mettre en veille à 23:30 tous les jours ».</li>
+<li>Cliquez <strong>Enregistrer</strong>. macOS demande le mot de passe administrateur.</li>
+</ol>
+<p dir="auto">Le réveil sort le Mac de veille s'il dort, et l'allume s'il est éteint.</p>
+<p dir="auto"><strong>Rattraper la nuit si le Mac se rallume</strong> (activé par défaut) : les règles
+sont des événements à une heure précise, pas une plage. Sans cette option,
+un Mac rallumé à 0:45 après « Éteindre à 0:30 » et avant « Réveiller à
+8:30 » resterait allumé. Avec, le service le remet en veille ou l'éteint
+10 minutes plus tard, une seule fois par nuit ; une notification le signale
+et MacSleep s'ouvre avec un bouton <strong>Annuler</strong>. Il faut au moins une règle de
+réveil pour qu'il y ait une « nuit ».</p>
+<p dir="auto"><strong>Mettre une règle en pause</strong> : l'interrupteur devant chaque règle la garde
+dans la liste sans qu'elle agisse, jusqu'à ce qu'on la rallume.</p>
+<p dir="auto"><strong>Ce soir seulement</strong> : sous chaque règle, sa prochaine fois, avec
+<strong>Sauter</strong> (rien cette fois-ci) et <strong>Reporter…</strong> (une autre heure, cette
+fois-ci seulement, par exemple la veille à 2:00 au lieu de 0:30, ou le
+réveil de demain sauté). La règle reprend ensuite comme d'habitude ;
+<strong>Rétablir</strong> annule l'exception. Le rattrapage de la nuit en tient compte :
+une veille sautée n'est pas « manquée », une veille reportée est rattrapée
+après sa nouvelle heure.</p>
+<p dir="auto"><strong>Réveil ponctuel</strong> ajoute un réveil unique, en plus des règles.
+<strong>Prochains événements dans macOS</strong> montre ce que le système a réellement
+programmé. <strong>Tout désactiver</strong> retire les règles, leurs événements et le
+service.</p>
+<p dir="auto">Une fois enregistré, tout est géré par le système : l'app peut être fermée,
+déplacée ou jetée.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Comment ça marche</h2></div>
+<p dir="auto"><code>pmset repeat</code> n'accepte qu'un seul couple veille/réveil récurrent. MacSleep
+transforme donc ses règles en événements ponctuels <code>pmset schedule</code>, signés
+« MacSleep » :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="pmset schedule shutdown &quot;10/19/26 02:00:00&quot; MacSleep
+pmset schedule wakeorpoweron &quot;10/19/26 09:00:00&quot; MacSleep
+pmset -g sched      # lire ce qui est programmé, sans mot de passe"><pre>pmset schedule shutdown <span class="pl-s"><span class="pl-pds">"</span>10/19/26 02:00:00<span class="pl-pds">"</span></span> MacSleep
+pmset schedule wakeorpoweron <span class="pl-s"><span class="pl-pds">"</span>10/19/26 09:00:00<span class="pl-pds">"</span></span> MacSleep
+pmset -g sched      <span class="pl-c"><span class="pl-c">#</span> lire ce qui est programmé, sans mot de passe</span></pre></div>
+<p dir="auto">Un service système les tient à jour sur les 8 jours à venir :</p>
+<ul dir="auto">
+<li><code>/Library/PrivilegedHelperTools/com.macsleep.helper</code> : une copie de l'app
+appartenant à root, lancée avec <code>--sync</code> ;</li>
+<li><code>/Library/LaunchDaemons/com.macsleep.daemon.plist</code> : le lance au démarrage et
+toutes les heures (rattrapé au réveil si le Mac dormait) ;</li>
+<li><code>/Library/Application Support/MacSleep/rules.json</code> : les règles ;</li>
+<li><code>/Library/Application Support/MacSleep/catchup.json</code> : la dernière nuit
+déjà rattrapée.</li>
+</ul>
+<p dir="auto">La synchro ajoute les événements manquants et retire ceux qu'aucune règle ne
+demande plus. Elle ne touche jamais aux événements des autres apps ni aux
+réveils ponctuels. Enregistrer des règles supprime l'éventuel planning
+<code>pmset repeat</code> existant.</p>
+<p dir="auto">Limites :</p>
+<ul dir="auto">
+<li><code>pmset schedule</code> ne sait pas redémarrer, d'où les trois actions ;</li>
+<li>l'extinction peut être bloquée par un document non enregistré ;</li>
+<li>après un réveil, le Mac suit son réglage de veille habituel.</li>
+</ul>
+<p dir="auto">Journaux : <code>/Library/Logs/MacSleep.log</code> (service) et
+<code>~/Library/Logs/MacSleep.log</code> (app).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Icône</h2></div>
+<p dir="auto"><code>Resources/AppIcon.icns</code> est générée par <code>swift tools/make-icon.swift</code>.</p>
+</article></div>

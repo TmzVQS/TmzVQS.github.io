@@ -1,0 +1,137 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BazziteAutoUpdater</h1></div>
+<p dir="auto">Petite application pour <strong>Bazzite</strong> (et autres systèmes Universal Blue / Fedora Atomic) qui programme, chaque nuit :</p>
+<ol start="0" dir="auto">
+<li><strong>le démarrage automatique</strong> du PC s'il est éteint (optionnel) ;</li>
+<li><strong>les mises à jour</strong> — firmware (optionnel), Homebrew, puis <code>ujust update</code> (système, Flatpak, distrobox…) ;</li>
+<li><strong>un redémarrage</strong> une fois les mises à jour terminées, pour les appliquer ;</li>
+<li><strong>l'extinction du PC</strong> à l'heure de ton choix.</li>
+</ol>
+<p dir="auto">Exemple : démarrage à 23h50 → mises à jour à 00h00 → redémarrage → le PC tourne (Steam peut recompiler ses shaders, etc.) → extinction à 02h00.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Aperçu</h2></div>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/BazziteAutoUpdater/blob/main/docs/capture-sombre-haut.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/BazziteAutoUpdater/main/docs/capture-sombre-haut.png" width="45%" alt="Tâches programmées : démarrage automatique, mise à jour puis redémarrage, extinction" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/BazziteAutoUpdater/blob/main/docs/capture-sombre-bas.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/BazziteAutoUpdater/main/docs/capture-sombre-bas.png" width="45%" alt="Section firmware, choix du thème et bouton Appliquer" style="max-width: 100%;"></a>
+</p>
+<details>
+<summary>Thème clair</summary>
+<p align="center" dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/BazziteAutoUpdater/blob/main/docs/capture-clair-haut.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/BazziteAutoUpdater/main/docs/capture-clair-haut.png" width="45%" alt="Interface en thème clair" style="max-width: 100%;"></a></p>
+</details>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnalités</h2></div>
+<ul dir="auto">
+<li>
+<p dir="auto">Interface GTK4 / libadwaita, thème <strong>Système / Clair / Sombre</strong>.</p>
+</li>
+<li>
+<p dir="auto">Heures réglables pour la mise à jour et pour l'extinction, chacune activable séparément.</p>
+</li>
+<li>
+<p dir="auto"><strong>Notification 5 minutes avant</strong> chaque redémarrage ou extinction, avec les boutons « Annuler » et « Maintenant ».</p>
+</li>
+<li>
+<p dir="auto">Si l'heure d'extinction arrive pendant une mise à jour, le PC s'éteint à la fin de celle-ci au lieu de redémarrer.</p>
+</li>
+<li>
+<p dir="auto"><strong>Démarrage automatique</strong> : à chaque extinction depuis Linux, BazziteAutoUpdater programme l'horloge de la carte mère (réveil RTC, via <code>rtcwake</code>) pour rallumer le PC à l'heure choisie. Un bouton <strong>Tester</strong> éteint le PC et le rallume 3 minutes plus tard.</p>
+<ul dir="auto">
+<li>Si le PC ne se rallume pas, désactive <strong>ErP Ready</strong> dans le BIOS (sur ASUS : <em>Advanced → APM Configuration</em>).</li>
+<li>Ne fonctionne pas si le PC est débranché, ni après une extinction depuis Windows (double démarrage).</li>
+</ul>
+</li>
+<li>
+<p dir="auto">Le PC est <strong>sorti de veille</strong> pour la mise à jour si besoin (<code>WakeSystem</code>).</p>
+</li>
+<li>
+<p dir="auto"><strong>Firmware (BIOS, SSD…) :</strong> BazziteAutoUpdater vérifie chaque nuit s'il existe des mises à jour (via <code>fwupd</code>).</p>
+<ul dir="auto">
+<li>Option désactivée (par défaut) : rien n'est installé, tu es prévenu par une notification, au démarrage de session et dans l'application. Tu installes toi-même avec le bouton <strong>Installer…</strong> de l'application (ouvre un terminal où <code>fwupdmgr update</code> demande confirmation) ou directement avec <code>fwupdmgr update</code>.</li>
+<li>Option activée : les firmwares sont installés automatiquement.</li>
+</ul>
+<p dir="auto"><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> Une coupure de courant pendant la mise à jour d'un BIOS peut l'endommager, et une mise à jour de BIOS remet souvent ses réglages par défaut (XMP/EXPO, ordre de démarrage, Secure Boot…).</p>
+</li>
+<li>
+<p dir="auto">Aucun mot de passe nécessaire à l'usage : les tâches tournent comme services systemd, et l'interface règle les minuteurs via une règle polkit limitée à un script qui valide ses arguments.</p>
+</li>
+<li>
+<p dir="auto">Fonctionne même si personne n'est connecté (écran de connexion).</p>
+</li>
+<li>
+<p dir="auto"><strong>Mises à jour de BazziteAutoUpdater</strong> : l'appli cherche une nouvelle version sur GitHub (à l'ouverture ou avec « Rechercher ») et l'installe en un clic, réglages conservés.</p>
+</li>
+<li>
+<p dir="auto">« Appliquer » n'envoie que les réglages modifiés.</p>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/TmzVQS/BazziteAutoUpdater.git
+cd BazziteAutoUpdater
+./install.sh        # demande le mot de passe sudo une seule fois"><pre>git clone https://github.com/TmzVQS/BazziteAutoUpdater.git
+<span class="pl-c1">cd</span> BazziteAutoUpdater
+./install.sh        <span class="pl-c"><span class="pl-c">#</span> demande le mot de passe sudo une seule fois</span></pre></div>
+<p dir="auto">Lance ensuite <strong>BazziteAutoUpdater</strong> depuis le menu des applications, règle les heures, puis clique sur <strong>Appliquer</strong>.</p>
+<p dir="auto">Désinstallation : <code>./uninstall.sh</code></p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Dépendances</h3></div>
+<p dir="auto">Déjà présentes sur Bazzite : <code>python3-gobject</code>, GTK4, libadwaita, <code>fwupd</code>, <code>jq</code>, <code>notify-send</code>, <code>uupd</code>. Homebrew est utilisé s'il est installé.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Conseil : compiler les shaders Steam la nuit</h2></div>
+<p dir="auto">Après une mise à jour du pilote graphique, Steam recompile les shaders de tous les jeux (processus <code>fossilize_replay</code>), ce qui peut saturer le processeur pendant un bon moment. Pour que cela se fasse la nuit, entre le redémarrage et l'extinction :</p>
+<ul dir="auto">
+<li>active la <strong>connexion automatique</strong> (Paramètres système → Connexion (SDDM)) ;</li>
+<li>laisse Steam se lancer au démarrage de la session.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnement</h2></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Fichier installé</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/local/bin/bazzite-autoupdater-job</code></td>
+<td>Exécute les tâches (root) : <code>update</code>, <code>poweroff</code>, <code>check-firmware</code>, <code>set-wake</code>, <code>test-wake</code></td>
+</tr>
+<tr>
+<td><code>/usr/local/bin/bazzite-autoupdater-helper</code></td>
+<td>Appelé par l'interface via <code>pkexec</code> : écrit les minuteurs et les réglages</td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/bazzite-autoupdater-{update,poweroff}.{service,timer}</code></td>
+<td>Services et minuteurs systemd</td>
+</tr>
+<tr>
+<td><code>/etc/polkit-1/rules.d/49-bazzite-autoupdater.rules</code></td>
+<td>Autorise le groupe <code>wheel</code> à lancer <code>bazzite-autoupdater-helper</code> sans mot de passe</td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/bazzite-autoupdater-wake.service</code></td>
+<td>Programme le démarrage automatique à chaque extinction</td>
+</tr>
+<tr>
+<td><code>/etc/bazzite-autoupdater/bazzite-autoupdater.conf</code></td>
+<td>Réglages (<code>AUTOUPDATER_USER</code>, <code>FIRMWARE_UPDATE</code>, <code>BOOT_TIME</code>)</td>
+</tr>
+<tr>
+<td><code>/var/lib/bazzite-autoupdater/firmware-disponible.txt</code></td>
+<td>Dernière liste des firmwares disponibles</td>
+</tr>
+<tr>
+<td><code>/var/log/bazzite-autoupdater.log</code></td>
+<td>Journal</td>
+</tr>
+<tr>
+<td><code>~/.local/bin/bazzite-autoupdater</code></td>
+<td>L'interface</td>
+</tr>
+<tr>
+<td><code>~/.config/autostart/bazzite-autoupdater-notify.desktop</code></td>
+<td>Notification « firmware disponible » à l'ouverture de session</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Commandes utiles :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="systemctl list-timers 'bazzite-autoupdater-*'   # prochaines exécutions
+tail -f /var/log/bazzite-autoupdater.log         # suivre le journal"><pre>systemctl list-timers <span class="pl-s"><span class="pl-pds">'</span>bazzite-autoupdater-*<span class="pl-pds">'</span></span>   <span class="pl-c"><span class="pl-c">#</span> prochaines exécutions</span>
+tail -f /var/log/bazzite-autoupdater.log         <span class="pl-c"><span class="pl-c">#</span> suivre le journal</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto">GPL-3.0 — voir <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/BazziteAutoUpdater/blob/main/LICENSE">LICENSE</a>.</p>
+</article></div>

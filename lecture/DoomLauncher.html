@@ -1,0 +1,72 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">DOOM Launcher</h1></div>
+<p dir="auto">Petit lanceur graphique (GTK4 / libadwaita) pour <a target="_blank" rel="noopener" href="https://github.com/UZDoom/UZDoom">UZDoom</a> sous Linux, pensé pour Bazzite.</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/DoomLauncher/blob/main/docs/game.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/DoomLauncher/main/docs/game.png" width="32%" alt="Onglet Jeu : choix du jeu et des extensions" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/DoomLauncher/blob/main/docs/mods.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/DoomLauncher/main/docs/mods.png" width="32%" alt="Onglet Mods : mods activables et ordre de chargement" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/DoomLauncher/blob/main/docs/options.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/DoomLauncher/main/docs/options.png" width="32%" alt="Onglet Options : difficulté et arguments" style="max-width: 100%;"></a>
+</p>
+<ul dir="auto">
+<li><strong>Télécharge / met à jour UZDoom</strong> depuis les releases GitHub officielles</li>
+<li><strong>Trois onglets</strong> : <em>Jeu</em>, <em>Mods</em> et <em>Options</em> ; le bouton <strong>JOUER</strong> reste toujours visible</li>
+<li><strong>Choix de l'épisode</strong> : Ultimate DOOM, DOOM II, TNT, Plutonia, Freedoom, Heretic, Hexen…
+Les extensions (SIGIL, SIGIL II, Master Levels, ou tout autre PWAD avec des cartes) sont lancées automatiquement avec le bon IWAD</li>
+<li><strong>Mods optionnels</strong> (<code>.pk3</code>, <code>.wad</code>, <code>.zip</code>, <code>.deh</code>…) : interrupteur par mod, ordre de chargement réglable, bouton « Aucun mod », nombre de mods actifs affiché sur l'onglet</li>
+<li>Difficulté, arguments supplémentaires, mémorisation des choix, journal en cas de plantage</li>
+<li><strong>Se met à jour tout seul</strong> : un bandeau prévient quand une nouvelle version de DOOM Launcher est publiée</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<p dir="auto">Télécharger <code>DOOM_Launcher-x86_64.AppImage</code> dans les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/DoomLauncher/releases">Releases</a>, puis :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="chmod +x DOOM_Launcher-x86_64.AppImage
+./DOOM_Launcher-x86_64.AppImage"><pre>chmod +x DOOM_Launcher-x86_64.AppImage
+./DOOM_Launcher-x86_64.AppImage</pre></div>
+<p dir="auto">Ou l'ouvrir avec <strong>Gear Lever</strong> pour l'ajouter au menu.</p>
+<p dir="auto"><strong>Dépendances</strong> (déjà présentes sur Bazzite / Fedora Atomic) : <code>python3</code>, <code>python3-gobject</code>, <code>gtk4</code>, <code>libadwaita</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Mises à jour</h2></div>
+<ul dir="auto">
+<li><strong>DOOM Launcher</strong> vérifie à chaque démarrage s'il existe une nouvelle version dans les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/DoomLauncher/releases">Releases</a>. Si oui, un bandeau propose <strong>Mettre à jour</strong> : l'AppImage est remplacé sur place, puis l'application propose de redémarrer.</li>
+<li><strong>UZDoom</strong> est vérifié de la même façon (bandeau séparé).</li>
+<li>Vérification manuelle : ☰ → <strong>Vérifier les mises à jour</strong>.</li>
+<li>Les gestionnaires d'AppImage (<strong>Gear Lever</strong>, AppImageUpdate) peuvent aussi le mettre à jour : les informations de mise à jour (zsync) sont intégrées à l'AppImage.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Dossiers</h2></div>
+<p dir="auto">Réglables dans ☰ → <strong>Paramètres</strong> :</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Quoi</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WAD (jeux)</td>
+<td><code>~/.local/share/games/uzdoom</code></td>
+</tr>
+<tr>
+<td>Mods</td>
+<td><code>~/Games/UZDoom</code></td>
+</tr>
+<tr>
+<td>UZDoom</td>
+<td><code>~/Applications/UZDoom.AppImage</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Au premier lancement, si un <code>UZDoom.sh</code> existe dans le dossier des mods, les <code>-file</code> qu'il contient sont repris comme mods activés.</p>
+<p dir="auto">Configuration : <code>~/.config/doom-launcher/config.json</code> · Journal : <code>~/.cache/doom-launcher/uzdoom.log</code></p>
+<blockquote>
+<p dir="auto">Les fichiers WAD commerciaux (DOOM, DOOM II…) ne sont pas fournis : utilisez vos propres copies (Steam, GOG…) ou <a target="_blank" rel="noopener" href="https://freedoom.github.io/" rel="nofollow">Freedoom</a>.</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Construire l'AppImage</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./build.sh"><pre>./build.sh</pre></div>
+<p dir="auto">Le code est dans <code>AppDir/usr/share/doom-launcher/launcher.py</code>.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Publier une nouvelle version</h3></div>
+<ol dir="auto">
+<li>Augmenter <code>APP_VERSION</code> dans <code>launcher.py</code></li>
+<li><code>./build.sh</code> (produit l'AppImage et son <code>.zsync</code>)</li>
+<li><code>gh release create vX.Y.Z DOOM_Launcher-x86_64.AppImage DOOM_Launcher-x86_64.AppImage.zsync</code></li>
+</ol>
+<p dir="auto">Les utilisateurs verront la mise à jour au prochain lancement.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/DoomLauncher/blob/main/LICENSE">GPL-3.0</a></p>
+</article></div>

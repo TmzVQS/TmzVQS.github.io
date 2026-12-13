@@ -1,0 +1,26 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Hyper Ouie Cloud III Bazzite</h1></div>
+<p dir="auto">Réglages simples du casque <strong>HyperX Cloud III</strong> sous Linux (Bazzite, Fedora… avec PipeWire), à la place de NGENUITY qui n'existe que sous Windows.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/HyperOuieCloudIIIBazzite/blob/main/docs/screenshot.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/HyperOuieCloudIIIBazzite/main/docs/screenshot.png" alt="Hyper Ouie Cloud III Bazzite" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/HyperOuieCloudIIIBazzite/blob/main/docs/screenshot-micro.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/HyperOuieCloudIIIBazzite/main/docs/screenshot-micro.png" alt="Son 3D et micro" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que fait l'app</h2></div>
+<ul dir="auto">
+<li><strong>Égaliseur</strong> 10 bandes avec préréglages (Jeux, Basses, Films, Musique, Voix), réglé en direct sans coupure du son.</li>
+<li><strong>Son surround 7.1 virtuel</strong> : les jeux voient un casque 7.1 et chaque son est placé autour de toi (HRTF MIT KEMAR).</li>
+<li><strong>Micro</strong> : réduction du bruit et volume de voix automatique (WebRTC), bouton « Tester le micro ».</li>
+<li><strong>Retour micro</strong> (t'entendre dans le casque quand tu parles).</li>
+<li>Les réglages restent actifs après un redémarrage ; mise à jour automatique depuis les releases.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<ol dir="auto">
+<li>Télécharge <code>HyperOuieCloudIIIBazzite-&lt;version&gt;-linux-x86_64.AppImage</code> depuis la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/HyperOuieCloudIIIBazzite/releases/latest">dernière release</a>.</li>
+<li>Rends-la exécutable (clic droit → Propriétés → Exécutable) et lance-la.</li>
+<li>Branche le casque et appuie sur <strong>Activer Hyper Ouie</strong>.</li>
+</ol>
+<p dir="auto">Le casque n'a pas de réduction de bruit active (ANC). La mise à jour du firmware du casque se fait seulement avec NGENUITY sous Windows.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Comment ça marche</h2></div>
+<p dir="auto">La chaîne d'effets tourne dans un service utilisateur <code>hyperouie.service</code> (<code>pipewire -c ~/.config/HyperOuie/hyperouie-pipewire.conf</code>) : un <code>filter-chain</code> (égaliseur à biquads, spatialiseur SOFA) et un <code>module-echo-cancel</code> WebRTC pour le micro.
+Une règle udev facultative (<code>/etc/udev/rules.d/70-hyperouie-casque.rules</code>, installée avec pkexec) donne l'accès HID au casque (retour micro : rapport 0x20 0x86, comme HeadsetControl) et lie le service au branchement du casque.</p>
+<p dir="auto">Construction : <code>./build-appimage.sh</code> dans une distrobox Fedora avec Rust ; publication : <code>./release.sh "notes"</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto">MIT. Le fichier HRTF <code>resources/kemar.sofa</code> vient de la base MIT KEMAR (Bill Gardner et Keith Martin, MIT Media Lab).</p>
+</article></div>

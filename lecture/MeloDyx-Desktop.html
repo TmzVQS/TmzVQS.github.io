@@ -1,0 +1,51 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">🎵 MéloDyx Desktop</h1></div>
+<p dir="auto">MéloDyx pour <strong>Mac, Windows et Linux</strong> (Rust + egui), avec les mêmes fonctions et le même format de données que
+<a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MeloDyx">MéloDyx Android</a>.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔍 <strong>Recherche et téléchargement</strong></td>
+<td>YouTube Music via yt-dlp, en M4A, Opus ou MP3, avec titre, artiste, année et pochette intégrés.</td>
+</tr>
+<tr>
+<td>🔄 <strong>Mes appareils</strong></td>
+<td>Jumelage une fois par QR code, puis tout se synchronise par le Wi-Fi de la maison : playlists, favoris, historique, corrections <strong>fusionnés</strong> (rien n'est remplacé) et morceaux téléchargés échangés. Détails : <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MeloDyx/blob/main/docs/SYNCHRO.md">SYNCHRO.md</a>.</td>
+</tr>
+<tr>
+<td>📶 <strong>Internet ou Wi-Fi</strong></td>
+<td>Télécharger les titres manquants par internet, seulement depuis mes appareils par le Wi-Fi, ou les deux.</td>
+</tr>
+<tr>
+<td>🔁 <strong>Conversion automatique</strong></td>
+<td>Un appareil qui ne lit pas l'Opus (iPhone) reçoit les morceaux convertis en M4A (AAC 192 kbit/s, infos et pochette gardées).</td>
+</tr>
+<tr>
+<td>💼 <strong>Sauvegardes</strong></td>
+<td>Une sauvegarde d'un appareil se restaure sur un autre ; « Fusionner » réunit les deux.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📥 Installer</h2></div>
+<p dir="auto">Télécharge la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MeloDyx-Desktop/releases/latest">dernière version</a> :</p>
+<ul dir="auto">
+<li><strong>Mac</strong> (Apple Silicon) : <code>MeloDyx-Mac.zip</code></li>
+<li><strong>Windows</strong> : <code>MeloDyx.exe</code></li>
+<li><strong>Linux</strong> : <code>MeloDyx-x86_64.AppImage</code></li>
+</ul>
+<p dir="auto">yt-dlp, FFmpeg et Deno s'installent tout seuls au premier lancement (yt-dlp est mis à jour chaque jour).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🛠️ Construire</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo test
+packaging/macos.sh   # Mac → dist/MeloDyx-Mac.zip
+packaging/linux.sh   # Linux → dist/MeloDyx-x86_64.AppImage
+cargo build --release   # Windows → target/release/melodyx.exe"><pre>cargo <span class="pl-c1">test</span>
+packaging/macos.sh   <span class="pl-c"><span class="pl-c">#</span> Mac → dist/MeloDyx-Mac.zip</span>
+packaging/linux.sh   <span class="pl-c"><span class="pl-c">#</span> Linux → dist/MeloDyx-x86_64.AppImage</span>
+cargo build --release   <span class="pl-c"><span class="pl-c">#</span> Windows → target/release/melodyx.exe</span></pre></div>
+<p dir="auto">L'action GitHub « Release » construit les trois fichiers et les joint à la release à chaque tag <code>vX.Y.Z</code>.</p>
+</article></div>

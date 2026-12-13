@@ -1,0 +1,23 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Mes droits</h1></div>
+<p dir="auto">Appli Android pour exercer ses droits sur ses données personnelles (RGPD), sans compte ni serveur.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MesDroits/blob/main/docs/demandes.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MesDroits/main/docs/demandes.png" width="30%" alt="Les demandes et leurs délais" style="max-width: 100%;"></a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MesDroits/blob/main/docs/nouvelle-demande.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MesDroits/main/docs/nouvelle-demande.png" width="30%" alt="Nouvelle demande" style="max-width: 100%;"></a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MesDroits/blob/main/docs/lettre.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MesDroits/main/docs/lettre.png" width="30%" alt="La lettre prête à envoyer" style="max-width: 100%;"></a></p>
+<p dir="auto"><em>Captures faites avec des données de démonstration.</em></p>
+<ul dir="auto">
+<li><strong>Cinq demandes</strong> : savoir ce qu'un organisme a sur toi (accès, article 15), faire supprimer tes données (effacement, article 17), ne plus recevoir de publicité (opposition à la prospection, article 21), corriger des données fausses (rectification, article 16), récupérer tes données dans un fichier (portabilité, article 20).</li>
+<li><strong>La lettre est écrite pour toi</strong>, avec ton identité, ton identifiant chez l'organisme et tes précisions, d'après le RGPD et les modèles de la CNIL : envoi par mail, copie, ou PDF à imprimer pour un recommandé.</li>
+<li><strong>Le délai est suivi</strong> : un mois après l'envoi (trois si l'organisme annonce une prolongation, article 12.3). Une notification prévient quand il est dépassé.</li>
+<li><strong>Relance et CNIL</strong> : lettre de relance qui reprend la demande initiale, puis résumé prêt à copier pour une plainte en ligne sur cnil.fr.</li>
+</ul>
+<p dir="auto">Tes demandes et ton identité restent sur le téléphone (exclues des sauvegardes d'Android). L'appli ne se connecte à Internet que pour chercher ses propres mises à jour sur GitHub.</p>
+<p dir="auto">Ce n'est pas un avis juridique.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installer</h2></div>
+<p dir="auto">Télécharger l'APK de la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MesDroits/releases/latest">dernière version</a>. Les mises à jour se font ensuite depuis l'appli (À propos).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compiler</h2></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="./gradlew assembleDebug        # appli de test (app.mesdroits.debug)
+./gradlew testDebugUnitTest    # lettres, délais, sauvegarde JSON"><pre class="notranslate"><code>./gradlew assembleDebug        # appli de test (app.mesdroits.debug)
+./gradlew testDebugUnitTest    # lettres, délais, sauvegarde JSON
+</code></pre></div>
+<p dir="auto">Publication : <code>scripts/release.sh x.y.z "notes"</code> (clé de signature locale, jamais versionnée).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto">GPL-3.0</p>
+</article></div>

@@ -1,0 +1,281 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">MinimalSteam</h1></div>
+<p dir="auto"><strong>Tes jeux, et rien d'autre. Un lanceur léger et personnalisable pour tes jeux Steam et non-Steam sous Linux.</strong></p>
+<p dir="auto">Steam, c'est un magasin, une communauté, des actualités, des recommandations… alors que la plupart du temps, on veut juste lancer un jeu. MinimalSteam affiche ta bibliothèque dans une fenêtre épurée, sans compte à connecter : il lit directement les fichiers locaux de Steam.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/bibliotheque.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/bibliotheque.jpg" alt="La bibliothèque de MinimalSteam" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnalités</h2></div>
+<ul dir="auto">
+<li><strong>Tes jeux installés et non-Steam</strong> réunis dans une seule grille, sans Proton ni les autres outils de Steam.</li>
+<li><strong>Recherche, favoris et tri</strong> par date, nom ou temps de jeu.</li>
+<li><strong>Grille ou liste</strong> : jaquettes de toutes tailles jusqu'aux simples icônes, ou une ligne par jeu avec temps de jeu, dernière partie et emplacement.</li>
+<li><strong>Onglets et barre à ta main</strong> : dans Réglages &gt; Affichage, choisis les onglets à montrer et glisse-les pour changer leur ordre ; les options de tri, taille et vue peuvent rester dans la barre, tenir dans un bouton « Affichage » ou disparaître. La fenêtre s'adapte quand elle est étroite : les onglets en trop passent dans un menu « Plus ».</li>
+<li><strong>Fiche de jeu</strong> : temps de jeu, dernière partie, taille, disque, version de Proton et <strong>description en français</strong> (celle de Steam, ou la fiche du magasin Steam trouvée par le nom pour un jeu non-Steam ; si Steam n'a que de l'anglais, le résumé de l'article Wikipédia en français), modifiable si ce n'est pas la bonne.</li>
+<li><strong>Carte graphique selon le jeu</strong> (NVIDIA, option à activer) : une limite de watts et un palier d'overclocking (d'origine, prudent, courant, élevé) par jeu, appliqués au lancement et remplacés par le réglage par défaut à la fermeture. Mêmes conseils que <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/PowerCap">PowerCap</a> : perte d'images/s estimée, MHz adaptés aux watts, bilan par rapport à la carte d'origine. Tout se gère aussi dans Réglages &gt; Carte graphique (réglage par défaut et liste des jeux réglés). Une autorisation installée une fois (mot de passe demandé) permet ensuite de changer sans mot de passe. <strong>AMD et Intel ne sont pas encore pris en charge</strong> : avec une de ces cartes, laisse l'option décochée.</li>
+<li><strong>Onglet Statistiques</strong> : pour chaque jeu, le temps total, le temps joué chaque jour de la semaine en cours, de la semaine dernière et du mois, les dernières parties, la plus longue, la série de jours joués, et les <strong>succès Steam</strong> débloqués (avec leur date) ou à débloquer (avec la part des joueurs qui les ont). Un clic sur un jour ouvre son détail : une frise heure par heure avec chaque partie à sa place, et le temps passé sur chaque jeu. Le graphique du mois remonte aux mois précédents, et celui des 12 mois d'année en année : rien n'est effacé tout seul. Tu peux effacer l'historique de mois précis (cochés un par un, dans Données) sans toucher au temps total de Steam. Un <strong>rapport</strong> sur la période de ton choix (7 jours, 30 jours, un mois, 12 mois ou depuis le début) montre la répartition du temps par jeu, les heures de la journée et les jours de la semaine où tu joues, l'évolution sur 12 mois et un calendrier d'activité sur 6 mois. Sur la vue d'ensemble, chaque barre est découpée par jeu, avec le détail au survol. Les heures de la journée se voient en total, en moyenne par jour ou pour aujourd'hui ; un clic sur une heure ou un jour de la semaine montre les jeux joués à ce moment-là et les dernières parties. Le rapport s'affiche en chiffres, en camembert ou en classement, se compare à la période d'avant, et une carte <strong>Records</strong> garde la plus longue partie, le meilleur jour, la plus longue série, le meilleur mois et la fin la plus tardive. La liste des succès se replie, se limite aux premiers et se fouille avec une recherche. Une vue d'ensemble montre les mêmes chiffres pour tous tes jeux. Le bouton <strong>Statistiques</strong> sous <strong>Jouer</strong> ouvre directement celles du jeu.</li>
+<li><strong>Entrées regroupées</strong> : plusieurs entrées non-Steam pour le même jeu (par exemple Prototype, Prototype 2 et Prototype Biohazard Bundle) peuvent compter leurs stats dans une seule, même après la suppression des autres.</li>
+<li><strong>Statistiques exportables</strong> : elles sont rangées dans <code>~/.config/Minimalsteam/statistiques</code> avec une copie de secours par jour, s'exportent et s'importent sans doublon, et peuvent être copiées automatiquement dans le dossier de ton choix.</li>
+<li><strong>Lancement</strong> en un double-clic, avec le bouton Jouer, la touche Entrée ou la manette.</li>
+<li><strong>Mode Big Picture</strong> : plein écran, en gros, tout à la manette, au clavier ou à la souris, comme une console (voir <a href="#mode-big-picture">plus bas</a>).</li>
+<li><strong>Souris cachée</strong> après 5 secondes sans la bouger, aussi hors Big Picture (Réglages &gt; Affichage) : dans la fenêtre de MinimalSteam, et si tu veux dans les jeux et les autres logiciels (KDE). Pour un jeu qui a son propre curseur, coche « Souris toujours visible pendant ce jeu » sur sa fiche.</li>
+<li><strong>Lancement au démarrage du PC</strong> (Réglages &gt; Compte ou &gt; Big Picture). Si l'AppImage est sur un disque secondaire, MinimalSteam attend jusqu'à une minute qu'il soit monté.</li>
+<li><strong>Commandes à ta main</strong> : dans Réglages &gt; Commandes, deux touches de manette et deux touches de clavier ou de souris (molette, boutons de côté) par action. Toutes les manettes reconnues par Linux marchent (Xbox, PlayStation, 8BitDo…), en USB ou en Bluetooth, sticks et gâchettes compris.</li>
+<li><strong>Jeux non-Steam lancés sans Steam</strong>, avec Proton et dans leur préfixe habituel, donc avec les mêmes sauvegardes.</li>
+<li><strong>Installer Proton depuis l'app</strong> (Réglages &gt; Proton) : les Proton de Valve (Experimental, Hotfix, 11, 10, 9) en un clic, installés par Steam, ou sans Steam <strong>UMU-Proton</strong> (le Proton de Valve recompilé par umu-launcher) et les <strong>GE-Proton</strong>, téléchargés depuis GitHub, vérifiés et rangés avec les autres. L'app signale une nouvelle version, et supprime les anciennes (sauf celles encore utilisées par un jeu). Si tu lances un jeu Windows sans aucun Proton installé, elle propose d'en installer un tout de suite.</li>
+<li><strong>AppImage et scripts <code>.sh</code></strong> ajoutés directement à MinimalSteam, sans passer par Steam.</li>
+<li><strong>Synchronisation avec Steam</strong> : envoie un ou plusieurs programmes dans Steam, avec ou sans collection MinimalSteam, et range chaque jeu dans la collection ou retire-le depuis sa fiche.</li>
+<li><strong>Onglet Amis</strong> : qui de tes amis Steam est en jeu (et à quoi), en ligne ou hors ligne (vu il y a…), actualisé chaque minute. Marque tes amis favoris d'une étoile et n'affiche qu'eux si tu veux. Chaque groupe (en jeu, en ligne, hors ligne) se replie d'un clic, par exemple pendant un stream. Avec la clé API Steam ; si ta liste d'amis Steam est privée, ce sont les comptes que Steam connaît sur ton PC, et tu peux masquer ceux qui ne sont plus tes amis.</li>
+<li><strong>Onglet Non installés</strong> pour voir et installer les jeux que tu possèdes.</li>
+<li><strong>Onglet Lancés</strong> pour voir et arrêter tout ce qui tourne, Steam ou non.</li>
+<li><strong>Jeux cachés</strong> : cache un jeu depuis sa fiche, il ne s'affiche plus que dans l'onglet <strong>Cachés</strong>. Rien n'est changé dans Steam.</li>
+<li><strong>Suppression d'un jeu non-Steam</strong> de ta bibliothèque Steam, depuis sa fiche. Les fichiers du jeu restent sur le disque.</li>
+<li><strong>Programme d'un jeu non-Steam modifiable</strong> (fiche, clic droit ou Big Picture) : jeu déplacé, disque changé ou nouvelle version, il garde ses images, son temps de jeu, son préfixe Proton et ses statistiques. S'il est dans Steam, le nouveau chemin y est aussi enregistré. Un programme Linux qui a perdu son droit d'exécution (copié ou retéléchargé) le retrouve tout seul au lancement.</li>
+<li><strong>Images modifiables</strong> depuis <a target="_blank" rel="noopener" href="https://www.steamgriddb.com/" rel="nofollow">SteamGridDB</a> : couverture, bannière, arrière-plan, logo et icône.</li>
+<li><strong>Options de lancement</strong> sur la fiche de chaque jeu et en Big Picture : celles déjà mises dans Steam s'affichent, et tu peux les changer (<code>VARIABLE=1 %command% -argument</code>). Elles sont enregistrées dans Steam ; un jeu lancé sans Steam les utilise aussi.</li>
+<li><strong>Menu clic droit</strong> sur chaque jaquette : jouer, favori, renommer, changer le programme, images, dossier, Proton, collection, cacher, supprimer…</li>
+<li><strong>Apparence à ton goût</strong> : thèmes, couleurs, fond, arrondi et taille des jaquettes, avec le rendu <strong>Lumière</strong> (arrondi, reflets et halos) ou <strong>Legacy</strong> (plat).</li>
+<li><strong>Mises à jour intégrées</strong> depuis les releases GitHub.</li>
+</ul>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/fiche.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/fiche.jpg" alt="La fiche d'un jeu, avec le fond du jeu sélectionné" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Mode Big Picture</h2></div>
+<p dir="auto">Pour jouer depuis le canapé comme sur une console : MinimalSteam passe en plein écran, en gros, et tout se fait à la <strong>manette</strong>, au <strong>clavier</strong> ou à la <strong>souris</strong>. Il s'ouvre avec le bouton <strong>Big Picture</strong> en haut de la fenêtre, <strong>View</strong> à la manette ou <strong>F11</strong>, et se ferme de la même façon.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/bigpicture.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/bigpicture.jpg" alt="Le mode Big Picture" style="max-width: 100%;"></a></p>
+<ul dir="auto">
+<li><strong>Bibliothèque</strong> en grandes jaquettes, sur le fond du jeu choisi, avec ses onglets (LB / RB pour passer de l'un à l'autre), les Statistiques et les Amis.</li>
+<li><strong>Fiche du jeu</strong> : jouer ou arrêter, favori, images, carte graphique, version de Proton, lancer via Steam, statistiques, dossier, cacher. LB / RB passent au jeu précédent ou suivant.</li>
+<li><strong>Menu d'options</strong> (bouton Menu) sur n'importe quel jeu, sans ouvrir sa fiche.</li>
+<li><strong>Ajouter des jeux</strong> depuis la case « + » au bout de la bibliothèque (onglets Tous et Non-Steam) : un explorateur de dossiers pilotable à la manette s'ouvre sur le dossier où sont déjà tes jeux, avec tes disques en raccourci. Choisis le programme d'un jeu, ou ajoute d'un coup tous les jeux d'un dossier ; LB remonte d'un dossier. Les raccourcis se règlent dans <strong>Réglages &gt; Dossiers de jeux</strong> : ajoute, retire, renomme ou remets dans l'ordre tes dossiers de jeux (au départ, ceux où sont déjà tes jeux), et choisis si ton dossier personnel et tes disques sont proposés aussi.</li>
+<li><strong>Tous les réglages</strong> se pilotent à la manette : un cadre montre l'élément choisi, A l'active, LB / RB changent d'onglet, l'affichage suit.</li>
+<li><strong>Aides de touches</strong> en bas de l'écran, au nom des boutons de la manette ou des touches du clavier selon ce que tu utilises. Elles se cliquent aussi.</li>
+<li><strong>Souris cachée</strong> après 5 secondes sans la bouger, ou dès que tu joues à la manette, et aussi dans les jeux et les autres logiciels (effet « Cacher le pointeur » de KDE, seulement pendant le Big Picture). Pour un jeu qui a son propre curseur, comme WoW, choisis « Souris pendant ce jeu : toujours visible » sur sa fiche.</li>
+<li><strong>Démarrage comme une console</strong> : coche « Lancer MinimalSteam au démarrage du PC » et « Ouvrir MinimalSteam en Big Picture ».</li>
+<li><strong>Taille de l'interface</strong> réglable (130 % par défaut), plein écran ou non. Le mode peut aussi être retiré complètement.</li>
+</ul>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Fiche d'un jeu</th>
+<th>Menu d'options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/bp-fiche.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/bp-fiche.jpg" alt="La fiche d'un jeu en Big Picture" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/bp-options.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/bp-options.jpg" alt="Le menu d'options d'un jeu" style="max-width: 100%;"></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Commandes à ta main</th>
+<th>Réglages du Big Picture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/commandes.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/commandes.jpg" alt="Réglages &gt; Commandes" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/bp-reglages.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/bp-reglages.jpg" alt="Réglages &gt; Big Picture" style="max-width: 100%;"></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Manettes et commandes</h3></div>
+<p dir="auto">Toutes les manettes reconnues par Linux marchent, en USB ou en Bluetooth (Xbox, PlayStation, 8BitDo…), avec la croix, les deux sticks et les gâchettes. Une direction tenue se répète, et le stick droit fait défiler les pages, plus ou moins vite selon son inclinaison. Dans <strong>Réglages &gt; Commandes</strong>, chaque action a deux touches de manette et deux touches de clavier ou de souris (molette, boutons de côté) : clique sur une case, puis appuie sur la nouvelle touche. La manette marche aussi hors Big Picture.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Proton</h2></div>
+<p dir="auto">Dans <strong>Réglages &gt; Proton</strong> :</p>
+<ul dir="auto">
+<li><strong>Proton de Valve, par Steam</strong> : un bouton <strong>Installer</strong> pour chaque version manquante. Steam l'installe en arrière-plan, comme un jeu gratuit, et la tient à jour.</li>
+<li><strong>UMU-Proton, sans Steam</strong> (de <a target="_blank" rel="noopener" href="https://github.com/Open-Wine-Components/umu-proton">umu-launcher</a>) : le même Proton de Valve, recompilé et publié sur GitHub. Le choix le plus proche des versions de Valve quand on se passe de Steam.</li>
+<li><strong>GE-Proton, sans Steam</strong> (de <a target="_blank" rel="noopener" href="https://github.com/GloriousEggroll/proton-ge-custom">GloriousEggroll</a>) : Proton avec des correctifs en plus.</li>
+<li>Pour ces deux-là : les dernières versions publiées, à installer en un clic (500 à 600 Mo, empreinte vérifiée avec celle publiée sur GitHub), à supprimer quand elles ne servent plus (pas tant qu'un jeu les utilise). Elles vont dans <code>compatibilitytools.d</code>, là où Steam les cherche : MinimalSteam s'en sert tout de suite, Steam après son prochain redémarrage. Elles ne se mettent pas à jour toutes seules : l'app te prévient quand une nouvelle sort.</li>
+<li>Lancer un jeu Windows sans aucun Proton ouvre la fenêtre <strong>Aucun Proton installé</strong> : Proton Experimental (par Steam) ou la dernière UMU-Proton (sans Steam), puis <strong>Lancer</strong> dès que c'est prêt.</li>
+</ul>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/proton.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/proton.png" alt="Réglages &gt; Proton" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Statistiques, amis et carte graphique</h2></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Statistiques</th>
+<th>Amis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/statistiques.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/statistiques.jpg" alt="L'onglet Statistiques" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/amis.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/amis.jpg" alt="L'onglet Amis" style="max-width: 100%;"></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/carte-graphique.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/carte-graphique.jpg" alt="La carte graphique selon le jeu" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ajouter des jeux non-Steam</h2></div>
+<p dir="auto">Clique sur <strong>Ajouter des jeux</strong>, puis au choix :</p>
+<ul dir="auto">
+<li><strong>Choisir des fichiers</strong> : sélectionne un ou plusieurs <code>.exe</code>, AppImage ou programmes Linux.</li>
+<li><strong>Scanner un dossier</strong> : indique ton dossier de jeux. MinimalSteam cherche le programme principal de chaque sous-dossier et écarte les installateurs, désinstalleurs et outils annexes.</li>
+</ul>
+<p dir="auto">Vérifie les noms, choisis la version de Proton pour les jeux Windows, puis valide. Les images sont récupérées automatiquement.</p>
+<ul dir="auto">
+<li><strong>Jeux Windows</strong> : ils sont enregistrés une fois dans Steam, qui ne redémarre qu'une fois sans afficher sa fenêtre. Leur préfixe est créé au premier lancement dans <code>steamapps/compatdata/&lt;id&gt;/pfx</code>.</li>
+<li><strong>AppImage et <code>.sh</code></strong> : ils restent dans MinimalSteam, sans préfixe et sans redémarrage de Steam. Pour les voir aussi dans Steam, utilise <strong>Ajouter à Steam</strong> sur leur fiche ou <strong>Réglages, Compte, Synchroniser avec Steam</strong> pour en envoyer plusieurs.</li>
+</ul>
+<p dir="auto"><strong>Attention :</strong> retirer un jeu non-Steam de la bibliothèque Steam efface aussi son préfixe, donc les sauvegardes qu'il contient.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/ajout.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/ajout.jpg" alt="L'ajout rapide de jeux" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Personnalisation</h2></div>
+<ul dir="auto">
+<li><strong>7 thèmes</strong> : Nuit, Graphite, Océan, Forêt, Aubergine, Braise et Clair.</li>
+<li><strong>Couleurs libres</strong> pour l'accent, le fond, les panneaux, les cartes, le haut et le texte.</li>
+<li><strong>Police d'écriture</strong> au choix parmi celles installées sur ton PC.</li>
+<li><strong>Fond du haut, de la bibliothèque et du panneau du jeu</strong>, réglés séparément (le haut peut aussi être transparent) : une couleur, ton image, l'arrière-plan flouté du jeu sélectionné, celui d'un jeu choisi dans la liste, ou un fond haute définition de SteamGridDB, avec flou et assombrissement réglables. Le haut peut devenir un verre dépoli qui floute les jaquettes passant dessous.</li>
+<li><strong>Taille des jaquettes</strong> réglable directement depuis la barre d'outils.</li>
+<li><strong>Arrondi des jaquettes</strong> et affichage ou non des noms.</li>
+</ul>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Grandes jaquettes</th>
+<th>Petites jaquettes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/grandes.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/grandes.jpg" alt="Grandes jaquettes, thème Océan" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/petites.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/petites.jpg" alt="Petites jaquettes, thème Braise" style="max-width: 100%;"></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Thème clair</th>
+<th>Réglages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/clair.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/clair.jpg" alt="Thème clair" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/reglages.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/reglages.jpg" alt="Les réglages d'apparence" style="max-width: 100%;"></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MinimalSteam/blob/main/docs/images.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MinimalSteam/main/docs/images.jpg" alt="Le choix des images depuis SteamGridDB" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<ol dir="auto">
+<li>Télécharge <code>MinimalSteam-x.y.z-linux-x86_64.AppImage</code> depuis les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MinimalSteam/releases/latest">Releases</a>.</li>
+<li>Rends-la exécutable (clic droit, Propriétés, « Exécutable », ou <code>chmod +x MinimalSteam-*.AppImage</code>), puis lance-la.</li>
+<li>Pour modifier les images, ajoute une <strong>clé API SteamGridDB</strong> gratuite dans <strong>Réglages, Compte</strong>. Tu peux l'obtenir sur <a target="_blank" rel="noopener" href="https://www.steamgriddb.com/profile/preferences/api" rel="nofollow">la page API de SteamGridDB</a>.</li>
+<li>Pour l'onglet <strong>Non installés</strong>, ajoute une <strong>clé API Steam</strong> gratuite au même endroit. L'app explique chaque étape.</li>
+</ol>
+<p dir="auto">Steam doit être installé (version native ou Flatpak) et connecté à ton compte. Le lancement sans Steam des jeux Windows demande <a target="_blank" rel="noopener" href="https://github.com/Open-Wine-Components/umu-launcher">umu-launcher</a>. Sans lui, ces jeux passent simplement par Steam.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Raccourcis</h2></div>
+<p dir="auto">Touches d'origine, modifiables dans Réglages &gt; Commandes :</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Clavier / souris</th>
+<th>Manette</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Se déplacer</td>
+<td>Flèches</td>
+<td>Croix ou stick gauche (maintenus : ça défile)</td>
+</tr>
+<tr>
+<td>Valider, lancer le jeu</td>
+<td>Entrée ou double-clic</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Retour, fermer</td>
+<td>Échap ou bouton « précédent » de la souris</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Options du jeu (Big Picture)</td>
+<td>M</td>
+<td>Menu</td>
+</tr>
+<tr>
+<td>Favori</td>
+<td>F</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Onglet précédent / suivant</td>
+<td>Page préc. / Page suiv.</td>
+<td>LB / RB</td>
+</tr>
+<tr>
+<td>Réglages</td>
+<td>F10</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Entrer / sortir du Big Picture</td>
+<td>F11</td>
+<td>View</td>
+</tr>
+<tr>
+<td>Faire défiler</td>
+<td>Molette</td>
+<td>Stick droit</td>
+</tr>
+<tr>
+<td>Rechercher</td>
+<td>Ctrl+F</td>
+<td></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Dans les réglages et les fenêtres, la manette déplace un cadre de sélection d'un élément à l'autre et A l'active ; LB et RB changent d'onglet de réglages. Sur la fiche d'un jeu en Big Picture, LB et RB passent au jeu précédent ou suivant.</p>
+<p dir="auto">La manette n'agit que quand la fenêtre de MinimalSteam est au premier plan ; hors Big Picture, elle est aussi laissée au jeu tant qu'une partie tourne. Si Steam traduit la manette en touches de clavier, un appui ne compte qu'une fois.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Comment ça marche</h2></div>
+<p dir="auto">Les <strong>jeux Steam</strong> passent toujours par Steam, nécessaire pour les DRM, Steam Cloud et les succès. S'il est fermé, MinimalSteam le démarre sans fenêtre.</p>
+<p dir="auto">Les <strong>jeux non-Steam</strong> se lancent directement, avec la version de Proton, le préfixe et les options de lancement réglés pour eux. Sans version choisie, ils utilisent Proton Experimental. Si leur version de Proton a été désinstallée, l'app te prévient au lieu de lancer le jeu avec une autre. Sans Steam, ils n'ont ni overlay ni Steam Input, et un anti-triche peut les bloquer : coche <strong>Lancer via Steam</strong> sur leur fiche dans ce cas.</p>
+<p dir="auto">Si Steam a laissé un nom provisoire comme <code>appid_730</code> dans le manifeste d'un jeu, MinimalSteam affiche le vrai nom, lu dans le cache de Steam (<code>appcache/appinfo.vdf</code>).</p>
+<p dir="auto">L'app ne modifie les fichiers de Steam que pour ajouter, renommer, changer de programme ou supprimer un jeu non-Steam, changer de Proton, changer des options de lancement ou appliquer une icône :</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userdata/&lt;compte&gt;/config/shortcuts.vdf</code></td>
+<td>Jeux non-Steam et icônes</td>
+</tr>
+<tr>
+<td><code>config/config.vdf</code></td>
+<td>Version de Proton des jeux ajoutés</td>
+</tr>
+<tr>
+<td><code>userdata/&lt;compte&gt;/config/grid/</code></td>
+<td>Images personnalisées</td>
+</tr>
+<tr>
+<td><code>userdata/&lt;compte&gt;/config/cloudstorage/</code></td>
+<td>Collection MinimalSteam, si tu l'utilises</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Ces écritures se font Steam fermé et <strong>jamais pendant qu'un jeu lancé par Steam tourne</strong>. Tu peux ajouter ou supprimer un jeu, ou changer de Proton, en pleine partie : le changement passe en <strong>file d'attente</strong>, puis Steam redémarre discrètement quelques secondes après la fermeture du dernier jeu. Une copie <code>*.minimalsteam-sauvegarde</code> est créée avant la première modification. Les réglages de l'app sont dans <code>~/.config/Minimalsteam/</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Limites</h2></div>
+<ul dir="auto">
+<li>L'installation d'un jeu Steam se fait toujours dans Steam : MinimalSteam ouvre sa fenêtre d'installation.</li>
+<li>Le temps de jeu sans Steam n'est compté que si MinimalSteam reste ouvert jusqu'à la fermeture du jeu.</li>
+<li>Le temps de jeu jour par jour commence le premier jour d'utilisation de cette version : Steam ne garde pas d'historique avant. Une partie jouée pendant que MinimalSteam était fermé est retrouvée d'après le total de Steam, avec une date approchée.</li>
+<li>MinimalSteam ne gère pas les ROM ni les émulateurs.</li>
+<li>En Big Picture, la recherche et les options de lancement se tapent au clavier : il n'y a pas encore de clavier à l'écran.</li>
+<li>La souris cachée dans les jeux et les autres logiciels demande KDE Plasma 6.2 ou plus ; ailleurs, elle n'est cachée que dans MinimalSteam. Dans les jeux non-Steam lancés par MinimalSteam, le pointeur du système est carrément invisible (un jeu qui dessine son propre curseur le garde). Dans les jeux lancés par Steam, seul l'effet de KDE agit, et un jeu qui replace lui-même le pointeur en continu peut le garder visible.</li>
+<li>Hors Big Picture, la souris cachée partout l'est tant que MinimalSteam reste ouvert, même en arrière-plan.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Remplace Biblijeu sur Linux</h2></div>
+<p dir="auto">MinimalSteam prend la suite de la version Linux de <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Biblijeu">Biblijeu</a>, qui reste une application macOS.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compiler</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo build --release"><pre>cargo build --release</pre></div>
+<p dir="auto">Il faut Rust et les bibliothèques de développement X11/Wayland habituelles. <code>./build-appimage.sh</code> produit l'AppImage (avec <code>squashfs-tools</code> et un runtime AppImage).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/MinimalSteam/blob/main/LICENSE">GPL-3.0</a></p>
+</article></div>

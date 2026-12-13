@@ -1,0 +1,84 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Médifiche</h1></div>
+<p dir="auto"><strong>Arriver chez le médecin avec tout ce qu'il faut savoir, en une page.</strong></p>
+<p dir="auto">Médifiche ne remplace pas une consultation. Elle vous aide à la préparer et à aller vite :
+vous notez au fil des jours vos prises de médicaments, vos symptômes et vos mesures, puis
+l'application en tire une <strong>fiche de consultation</strong> claire. Vous l'envoyez au médecin avant le
+rendez-vous, ou vous la lui montrez sur le téléphone pendant la consultation.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Medifiche/blob/main/docs/apercu.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Medifiche/main/docs/apercu.png" alt="Aperçu" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Medifiche/blob/main/docs/pdf.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Medifiche/main/docs/pdf.png" width="420" alt="Fiche de consultation PDF" style="max-width: 100%;"></a></p>
+<p dir="auto"><em>Captures faites avec des données de démonstration.</em></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que fait l'application</h2></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Pilulier</h3></div>
+<ul dir="auto">
+<li>Rappels à heure fixe, avec les boutons <strong>Pris</strong>, <strong>Plus tard</strong> et <strong>Sauter</strong> directement dans la notification. Le rappel revient tant que la prise n'est pas notée.</li>
+<li>Traitements « si besoin » avec un maximum par jour.</li>
+<li>Suivi du stock : vous êtes prévenu avant la fin de la boîte et avant la fin de l'ordonnance.</li>
+<li><strong>Scan de la boîte</strong> : le petit code Datamatrix donne le médicament exact, le lot et la date de péremption. La recherche par nom marche aussi.</li>
+<li>La base publique des médicaments (ANSM, environ 16 000 médicaments) se télécharge une seule fois. Ensuite la recherche et le scan fonctionnent sans Internet.</li>
+<li>Lien direct vers la notice officielle.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Journal</h3></div>
+<ul dir="auto">
+<li>Noter un symptôme en quelques touches : intensité de 0 à 10, durée, zone, circonstances.</li>
+<li>Mesures : température, tension, pouls, saturation, glycémie, poids, débit expiratoire.</li>
+<li>Évènements (« nouveau travail », « arrêt du café »…) pour donner le contexte.</li>
+<li>Graphiques par symptôme et tendance (en hausse, en baisse ou stable).</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Fiche pour le médecin</h3></div>
+<ul dir="auto">
+<li>Vous préparez un rendez-vous : le motif en une ou deux phrases, puis vos questions.</li>
+<li>La fiche s'écrit toute seule. Elle contient :
+<ul dir="auto">
+<li>un résumé « en bref » ;</li>
+<li>vos allergies, bien en évidence ;</li>
+<li>un tableau et une carte jour par jour de vos symptômes ;</li>
+<li>vos mesures ;</li>
+<li>vos traitements, avec la part des prises vraiment notées ;</li>
+<li>vos antécédents, vos vaccins et vos questions ;</li>
+<li>le journal détaillé.</li>
+</ul>
+</li>
+<li><strong>Envoyer</strong> : un PDF accompagné du résumé en texte, à transmettre par la messagerie du cabinet, Doctolib ou un e-mail.</li>
+<li><strong>Envoi chiffré</strong> : le PDF part chiffré (AES-256-GCM) d'un côté, la clé de l'autre, en lien ou en QR code. Le médecin l'ouvre dans son navigateur avec <a target="_blank" rel="noopener" href="https://tmzvqs.github.io/Pli/" rel="nofollow">Pli</a>, sans rien installer et sans serveur intermédiaire.</li>
+<li><strong>Envoi à <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Carnet">Carnet</a></strong> : reliez une fois le téléphone à l'ordinateur du médecin ou de la famille (un QR code), puis « Envoyer à … » : la fiche et les courbes (mesures, symptômes) arrivent chiffrées, rangées dans votre dossier, par le Wi-Fi ou par un fichier à envoyer.</li>
+<li><strong>Montrer au médecin</strong> : la fiche en grands caractères ; l'écran reste allumé.</li>
+<li>Après la consultation, vous notez ce qu'a dit le médecin et vous ajoutez le traitement prescrit.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Dossier et urgence</h3></div>
+<ul dir="auto">
+<li>Fiche santé pour toute la famille : groupe sanguin, allergies, antécédents, médecin traitant, contact d'urgence et vaccins avec leurs rappels.</li>
+<li><strong>Fiche d'urgence</strong> avec un QR code, lisible par n'importe quel téléphone sans application. Elle peut rester affichée sur l'écran verrouillé.</li>
+<li>PDF du dossier complet, avec une carte d'urgence à découper pour le portefeuille.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Armoire à pharmacie</h3></div>
+<ul dir="auto">
+<li>Les médicaments de la maison, avec leur date de péremption lue sur la boîte.</li>
+<li>Alertes pour ce qui est périmé ou bientôt périmé, et une liste de courses à partager.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Vie privée</h2></div>
+<ul dir="auto">
+<li>Tout reste sur le téléphone : pas de compte, pas de cloud, pas de publicité, pas de statistiques.</li>
+<li>Internet ne sert qu'à deux choses : télécharger la base publique des médicaments et vérifier les mises à jour sur GitHub.</li>
+<li>Les données sont exclues des sauvegardes Android. L'application a sa propre <strong>sauvegarde chiffrée</strong> (AES-GCM, protégée par un mot de passe), à partager ou à déposer dans un dossier.</li>
+<li>Verrouillage par empreinte ou par code du téléphone, au choix.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<p dir="auto">Téléchargez l'APK de la dernière <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Medifiche/releases/latest">release</a>.
+L'application vérifie ensuite toute seule s'il existe une nouvelle version et l'installe.</p>
+<p dir="auto">Android 9 ou plus récent.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compilation</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./gradlew :app:assembleDebug             # APK de test
+./gradlew :app:testDebugUnitTest         # tests unitaires
+./gradlew :app:connectedDebugAndroidTest # tests sur un appareil ou un émulateur (remplissent l'app avec des données de démo)
+scripts/release.sh 1.0.1 &quot;Notes&quot;         # APK signé + release GitHub"><pre>./gradlew :app:assembleDebug             <span class="pl-c"><span class="pl-c">#</span> APK de test</span>
+./gradlew :app:testDebugUnitTest         <span class="pl-c"><span class="pl-c">#</span> tests unitaires</span>
+./gradlew :app:connectedDebugAndroidTest <span class="pl-c"><span class="pl-c">#</span> tests sur un appareil ou un émulateur (remplissent l'app avec des données de démo)</span>
+scripts/release.sh 1.0.1 <span class="pl-s"><span class="pl-pds">"</span>Notes<span class="pl-pds">"</span></span>         <span class="pl-c"><span class="pl-c">#</span> APK signé + release GitHub</span></pre></div>
+<p dir="auto">La signature de release lit <code>keystore.properties</code>, qui n'est pas versionné.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Avertissement</h2></div>
+<p dir="auto">Médifiche ne donne aucun conseil médical et ne pose aucun diagnostic.
+Les informations viennent de ce que saisit l'utilisateur et de la base publique des médicaments.
+Suivez toujours l'ordonnance et la notice.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Medifiche/blob/main/LICENSE">GPL-3.0</a>.</p>
+</article></div>

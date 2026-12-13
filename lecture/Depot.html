@@ -1,0 +1,71 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Dépôt</h1></div>
+<blockquote>
+<p dir="auto"><strong>Dépôt est remplacé par <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/DomoTech">DomoTech</a></strong>, qui reprend cette liste d'applis dans son
+onglet <strong>Apps</strong>, avec en plus les envois de sauvegardes et de photos vers l'ordinateur et les statistiques. La
+dernière version de Dépôt propose d'installer DomoTech ; une fois installé, tu peux désinstaller Dépôt.</p>
+</blockquote>
+<p dir="auto">Les applis Android de <a target="_blank" rel="noopener" href="https://github.com/TmzVQS">TmzVQS</a>, installées et tenues à jour depuis leurs versions publiées sur GitHub. Sans compte, sans publicité, sans pistage.</p>
+<p dir="auto">
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Depot/blob/main/docs/screenshots/liste.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Depot/main/docs/screenshots/liste.png" width="260" alt="Liste des applis et mises à jour" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Depot/blob/main/docs/screenshots/detail.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Depot/main/docs/screenshots/detail.png" width="260" alt="Détail d'une appli" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Depot/blob/main/docs/screenshots/reglages.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Depot/main/docs/screenshots/reglages.png" width="260" alt="Réglages" style="max-width: 100%;"></a>
+</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📦 <strong>Toutes les applis</strong></td>
+<td>Dépôt lit les dépôts Kotlin, Java ou Flutter des comptes GitHub suivis (à ajouter ou retirer dans les réglages) qui publient un APK : Fichiers, MéloDyx, Nuage, Pellicule… et toutes celles qui seront publiées plus tard, sans rien changer.</td>
+</tr>
+<tr>
+<td>🔄 <strong>Mises à jour</strong></td>
+<td>Version installée et dernière version côte à côte, « Mettre à jour » ou « Tout mettre à jour », nouveautés de chaque version.</td>
+</tr>
+<tr>
+<td>📊 <strong>Progression</strong></td>
+<td>Pourcentage et barre pendant le téléchargement, puis « Installation… » jusqu'à la confirmation d'Android. Annulable à tout moment.</td>
+</tr>
+<tr>
+<td>⚡ <strong>En parallèle</strong></td>
+<td>Jusqu'à 6 applis téléchargées en même temps (réglable de 1 à 6) ; chacune s'installe dès qu'elle est prête, Android les installant une par une.</td>
+</tr>
+<tr>
+<td>🤫 <strong>Sans confirmation</strong></td>
+<td>Une fois une appli installée par Dépôt, Android accepte ses mises à jour suivantes sans demander (Android 12 et plus).</td>
+</tr>
+<tr>
+<td>🌙 <strong>En arrière-plan</strong></td>
+<td>Vérification environ deux fois par jour ; en Wi-Fi, les mises à jour s'installent seules, les autres sont signalées par une notification.</td>
+</tr>
+<tr>
+<td>🧰 <strong>Pratique</strong></td>
+<td>Ouvrir, désinstaller, voir la version sur GitHub ; liste gardée hors connexion ; Dépôt se met lui-même à jour depuis sa propre liste.</td>
+</tr>
+<tr>
+<td>⏱️ <strong>Vérifications espacées</strong></td>
+<td>Délai réglable entre deux vérifications à la main (aucun, 5, 10 ou 15 s), pour ne pas atteindre la limite de GitHub.</td>
+</tr>
+<tr>
+<td>🪶 <strong>Léger</strong></td>
+<td>Une vérification ne relit que les dépôts qui ont changé : une seule demande à GitHub par compte suivi, au lieu d'une par appli.</td>
+</tr>
+<tr>
+<td>🔆 <strong>Écran allumé</strong></td>
+<td>Comme un GPS, l'écran reste allumé pendant les téléchargements et installations (réglable) ; la demande d'installation d'Android revient d'elle-même si on a quitté Dépôt.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installer</h2></div>
+<p dir="auto">Télécharge l'APK de la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Depot/releases/latest">dernière version</a>, ouvre-le et autorise l'installation. Sur GrapheneOS, laisse l'autorisation « Réseau » activée.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Pour les applis publiées</h2></div>
+<p dir="auto">Une appli apparaît dans Dépôt si son dépôt GitHub (public, en Kotlin, Java ou Flutter) a une release avec un fichier <code>.apk</code>. L'identifiant Android est lu dans <code>app/build.gradle.kts</code> ou <code>android/app/build.gradle(.kts)</code> (<code>applicationId</code>). Avec un APK par architecture, Dépôt choisit celui du téléphone (<code>…-arm64-v8a.apk</code>).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compiler</h2></div>
+<p dir="auto">JDK 21, puis <code>./gradlew assembleDebug</code>. Publication : <code>scripts/release.sh x.y.z "notes"</code> (APK signé localement).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto">GPL 3.0.</p>
+</article></div>

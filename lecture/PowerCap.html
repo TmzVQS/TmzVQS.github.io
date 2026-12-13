@@ -1,0 +1,217 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">PowerCap</h1></div>
+<p dir="auto"><strong>Limiter la puissance d'une carte graphique NVIDIA sous Linux, et voir ce que consomme le PC.</strong></p>
+<p dir="auto">Moins de watts, c'est moins de chaleur dans le boîtier et moins de bruit, surtout l'été ou dans un petit boîtier (mini-ITX). Une RTX bridée à 80 % ne perd en général que quelques pourcents d'images par seconde.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/PowerCap/blob/main/docs/screenshot.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/PowerCap/main/docs/screenshot.png" alt="PowerCap" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnalités</h2></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Consommation en direct</h3></div>
+<ul dir="auto">
+<li><strong>Carte graphique</strong> : consommation mesurée par le pilote NVIDIA.</li>
+<li><strong>Processeur (estimé)</strong> : calculé d'après sa charge et sa fréquence, et plafonné par ses limites PL1/PL2. Le compteur d'énergie exact du processeur n'est lisible qu'en administrateur, d'où l'estimation.</li>
+<li><strong>PC complet (estimé)</strong> : carte + processeur + mémoire + environ 30 W pour le reste (carte mère, SSD, ventilateurs), avec une alimentation à environ 90 % de rendement. C'est ce que le PC tire <strong>à la prise</strong>, écran non compris.</li>
+<li><strong>PC seul, écran, PC + écran</strong> : les trois chiffres côte à côte quand un écran est détecté.</li>
+<li><strong>Mémoire vive (estimée)</strong> : les barrettes n'ont pas de capteur de watts. L'estimation part de leur nombre, de leur type, de leur tension (1,35 V avec XMP) et de l'activité du PC : en général 3 à 12 W pour deux barrettes DDR5.</li>
+<li><strong>Températures</strong> : carte graphique, processeur, mémoire vive (barrettes DDR5 et certaines DDR4), SSD NVMe, carte mère (chipset), et vitesse des ventilateurs. Seuls les capteurs présents sont affichés ; orange = chaud, rouge = très chaud. Les disques durs SATA ne sont pas lus, pour ne pas les réveiller.</li>
+<li><strong>Fréquences et charge</strong> : processeur, carte graphique, et mémoire vidéo occupée.</li>
+<li>Pour chaque mesure, le <strong>maximum vu</strong> depuis l'ouverture de l'app : laisse PowerCap ouvert pendant une partie pour voir les pics.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Écran (estimé)</h3></div>
+<ul dir="auto">
+<li><strong>Modèle et taille</strong> lus dans l'écran (EDID), <strong>fréquence, définition, VRR et HDR</strong> lus chez KDE (ou xrandr).</li>
+<li><strong>Consommation à chaque fréquence</strong> possible (par ex. 60 / 120 / 180 Hz). La fréquence pèse peu sur l'écran lui-même ; c'est la carte graphique qui travaille plus à haute fréquence.</li>
+<li><strong>OLED</strong> : la consommation dépend surtout de la clarté de l'image. Réglage Auto (jeu détecté, ou thème clair/sombre du bureau), Sombre, Jeu/film ou Clair. <strong>LCD</strong> : elle dépend surtout de la luminosité.</li>
+<li><strong>Luminosité</strong> lue par DDC/CI quand l'écran donne une valeur juste, sinon à recopier depuis le menu de l'écran (retenue dans <code>~/.config/PowerCap/ecrans.json</code>).</li>
+<li>Écrans connus calés sur la fiche du fabricant (Samsung Odyssey OLED G5 G50SF : 28 W type, 78 W max) ; les autres d'après leur taille et leur technologie.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Mémoire vive</h3></div>
+<ul dir="auto">
+<li><strong>Occupation</strong> : mémoire utilisée sur la mémoire totale, et nombre et type des barrettes (par ex. 2 × 16 Go DDR5).</li>
+<li><strong>Fréquence actuelle et maximale</strong> en MT/s, le chiffre des boîtes (DDR5-6000 = 6000 MT/s). La vitesse maximale vient du BIOS et de la référence des barrettes (Crucial, Kingston, Corsair, G.Skill).</li>
+<li><strong>Profil XMP</strong> : « XMP actif » si la mémoire tourne au-dessus de la norme (DDR4 3200, DDR5 5600), « XMP désactivé » si les barrettes pourraient aller plus vite que leur réglage actuel. L'app dit alors où l'activer dans le BIOS (EXPO chez AMD).</li>
+<li><strong>Température des barrettes</strong>, quand elles ont un capteur (la plupart des DDR5).</li>
+</ul>
+<p dir="auto">Tout est lu sans mot de passe : la table DMI du BIOS (rendue lisible par udev) et <code>/proc/meminfo</code>.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Limites du processeur (lecture seule)</h3></div>
+<ul dir="auto">
+<li><strong>PL1</strong> (puissance en continu), <strong>PL2</strong> (pointes) et <strong>durée des pointes</strong>, lues dans <code>/sys/class/powercap</code> telles que le BIOS les a réglées.</li>
+<li>Conseil pour garder le PC au frais : PL2 ≈ 1,4 × PL1. Par exemple 90 W pour un i5-13400F, au lieu de 148 W.</li>
+<li>Ces limites se règlent dans le BIOS : chez ASUS, mode avancé (F7), puis <em>Ai Tweaker</em>, puis <em>Internal CPU Power Management</em>. Désactive aussi <em>MultiCore Enhancement</em>.</li>
+<li>Processeurs AMD : leurs limites (PPT) ne sont pas lisibles de cette façon. Seules la température et l'estimation sont affichées.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Limite de la carte graphique</h3></div>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>Curseur</strong> entre le minimum et le maximum autorisés par la carte, et 4 réglages tout prêts calculés à partir de sa puissance d'origine :</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Part de l'origine</th>
+<th>Exemple RTX 4070 (200 W)</th>
+<th>Perte estimée, carte à fond</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canicule</td>
+<td>70 %</td>
+<td>140 W</td>
+<td>≈ −9 %</td>
+</tr>
+<tr>
+<td><strong>Équilibré (recommandé)</strong></td>
+<td><strong>80 %</strong></td>
+<td><strong>160 W</strong></td>
+<td><strong>≈ −4 %</strong></td>
+</tr>
+<tr>
+<td>Léger</td>
+<td>90 %</td>
+<td>180 W</td>
+<td>≈ −1,5 %</td>
+</tr>
+<tr>
+<td>D'origine</td>
+<td>100 %</td>
+<td>200 W</td>
+<td>0 %</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Avec le DLSS ou un plafond de fps, la carte tourne souvent sous la limite : la perte réelle est encore plus faible.</p>
+</li>
+<li>
+<p dir="auto"><strong>Appliquer maintenant</strong> : la limite vaut jusqu'au prochain redémarrage.</p>
+</li>
+<li>
+<p dir="auto"><strong>Appliquer et garder au démarrage</strong> : crée un petit service systemd qui réapplique la limite <strong>au démarrage et après chaque sortie de veille</strong>. Sans lui, le pilote revient à la valeur d'origine.</p>
+</li>
+<li>
+<p dir="auto"><strong>Retirer le réglage permanent</strong> : supprime le service et remet la carte à sa puissance d'origine.</p>
+</li>
+<li>
+<p dir="auto">La carte <strong>Au démarrage</strong> regroupe la limite de watts et l'overclocking : réglage gardé, réappliquer, retirer.</p>
+</li>
+<li>
+<p dir="auto">Avec plusieurs cartes NVIDIA, un menu permet de choisir la carte. Chacune a son propre réglage.</p>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Overclocking de la carte (facultatif)</h3></div>
+<ul dir="auto">
+<li>
+<p dir="auto">Deux curseurs : <strong>+MHz sur le processeur graphique</strong> et <strong>+MHz sur la mémoire vidéo</strong>, avec 4 réglages tout prêts (D'origine, Prudent, Courant, Élevé) <strong>calculés pour la limite de watts choisie</strong> : la mémoire vidéo monte moins quand la limite est basse, et l'app estime le gain d'images/s.</p>
+</li>
+<li>
+<p dir="auto"><strong>Avertissements par paliers</strong>, en couleur : prudent, courant, élevé (beaucoup de cartes plantent), trop haut (presque sûrement instable). Les curseurs s'arrêtent un peu au-delà du palier élevé, et un réglage « trop haut » ne peut pas être gardé au démarrage.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Palier</th>
+<th>Processeur graphique (RTX 30/40)</th>
+<th>RTX 50</th>
+<th>Mémoire vidéo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prudent</td>
+<td>jusqu'à +100 MHz</td>
+<td>+150 MHz</td>
+<td>+1000 MHz</td>
+</tr>
+<tr>
+<td>Courant</td>
+<td>+200 MHz</td>
+<td>+300 MHz</td>
+<td>+2000 MHz</td>
+</tr>
+<tr>
+<td>Élevé</td>
+<td>+300 MHz</td>
+<td>+400 MHz</td>
+<td>+3000 MHz</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Les valeurs sont celles du pilote NVIDIA sous Linux (NVML).</p>
+</li>
+<li>
+<p dir="auto"><strong>Essayer maintenant</strong> : jusqu'au prochain redémarrage. <strong>Garder au démarrage</strong> : un service systemd le réapplique au démarrage et après la veille.</p>
+</li>
+<li>
+<p dir="auto"><strong>Avec une limite de puissance réduite</strong> (par ex. « Équilibré »), l'overclocking ne chauffe pas plus : la carte reste plafonnée au même nombre de watts, elle en tire simplement plus d'images/s et rattrape une partie de la perte. Dans ce cas, mise surtout sur le processeur graphique, car la mémoire vidéo puise dans le même budget de watts.</p>
+</li>
+<li>
+<p dir="auto">L'app explique tout pas à pas : à quoi ça sert, comment tester (« Prudent », « Essayer maintenant », 30 min de jeu, puis « Garder au démarrage »), et quoi faire en cas de plantage (redémarrer : un essai s'efface tout seul).</p>
+</li>
+<li>
+<p dir="auto">Passe par NVML (la bibliothèque du pilote) : ça marche sous <strong>Wayland</strong>, sans <code>nvidia-settings</code> ni Coolbits. Il faut un pilote NVIDIA 510 ou plus récent, et <code>python3</code> pour l'application en administrateur.</p>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Mises à jour intégrées</h3></div>
+<p dir="auto">Au lancement, au plus une fois par jour, PowerCap regarde s'il existe une nouvelle version sur GitHub et propose de l'installer. L'AppImage est téléchargée, vérifiée (empreinte SHA-256), puis remplacée, et l'app se relance. Le bouton « Rechercher les mises à jour » est en bas de la fenêtre, et la recherche automatique peut être désactivée.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compatibilité</h2></div>
+<ul dir="auto">
+<li><strong>Bazzite</strong> (images <code>-nvidia</code>), et en général toute distribution Linux x86_64 avec le <strong>pilote NVIDIA propriétaire</strong> (<code>nvidia-smi</code>), <strong>systemd</strong> et <strong>pkexec</strong> (polkit) : Fedora, Nobara, CachyOS, Ubuntu, Mint, etc.</li>
+<li><strong>Cartes NVIDIA de bureau dont le pilote autorise le réglage</strong> : en général les GeForce GTX 900 et plus récentes, et les RTX 20/30/40/50. Testé sur une RTX 4070.</li>
+<li><strong>PC portables</strong> : la plupart des GPU NVIDIA de portables bloquent ce réglage. PowerCap le signale et affiche seulement les mesures.</li>
+<li>Cartes AMD / Intel : la limite de la carte n'est pas prise en charge.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<ol dir="auto">
+<li>Télécharge <code>PowerCap-x.y.z-linux-x86_64.AppImage</code> depuis les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/PowerCap/releases/latest">Releases</a>.</li>
+<li>Rends-la exécutable (clic droit, Propriétés, « Exécutable », ou <code>chmod +x PowerCap-*.AppImage</code>), puis lance-la.
+Sur Bazzite, tu peux aussi l'ouvrir avec <strong>Gear Lever</strong> pour l'ajouter au menu des applications.</li>
+</ol>
+<p dir="auto">Le mot de passe administrateur est demandé (fenêtre polkit) chaque fois qu'un réglage est appliqué. La lecture des mesures n'en demande pas.</p>
+<blockquote>
+<p dir="auto">PowerCap s'appelait <strong>Watts</strong> jusqu'à la version 1.0.1. Les installations de Watts se mettent à jour d'elles-mêmes vers PowerCap, et les réglages déjà faits sont repris.</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que l'app modifie sur le système</h2></div>
+<p dir="auto">Seulement quand tu cliques sur <strong>« Appliquer et garder au démarrage »</strong> (limite de puissance) : un fichier par carte.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="/etc/systemd/system/powercap-gpu-&lt;id&gt;.service"><pre class="notranslate"><code>/etc/systemd/system/powercap-gpu-&lt;id&gt;.service
+</code></pre></div>
+<div class="highlight highlight-source-ini notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi -i GPU-&lt;uuid&gt; -pl 160
+
+[Install]
+WantedBy=graphical.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target"><pre><span class="pl-en">[Service]</span>
+<span class="pl-k">Type</span>=oneshot
+<span class="pl-k">ExecStart</span>=/usr/bin/nvidia-smi -i GPU-&lt;uuid&gt; -pl 160
+
+<span class="pl-en">[Install]</span>
+<span class="pl-k">WantedBy</span>=graphical.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target</pre></div>
+<p dir="auto">Sur Bazzite, <code>/etc</code> est modifiable et conservé entre les mises à jour : le réglage survit donc aux mises à jour du système. Les préférences de mise à jour sont dans <code>~/.config/PowerCap/update.json</code>.</p>
+<p dir="auto">Pour tout enlever sans l'app :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="sudo systemctl disable powercap-gpu-&lt;id&gt;.service
+sudo rm /etc/systemd/system/powercap-gpu-&lt;id&gt;.service
+sudo systemctl daemon-reload
+sudo nvidia-smi -pl &lt;puissance d'origine&gt;   # ou redémarrer"><pre>sudo systemctl disable powercap-gpu-<span class="pl-k">&lt;</span>id<span class="pl-k">&gt;</span>.service
+sudo rm /etc/systemd/system/powercap-gpu-<span class="pl-k">&lt;</span>id<span class="pl-k">&gt;</span>.service
+sudo systemctl daemon-reload
+sudo nvidia-smi -pl <span class="pl-k">&lt;</span>puissance d<span class="pl-s"><span class="pl-pds">'</span>origine&gt;   # ou redémarrer</span></pre></div>
+<p dir="auto">Pour vérifier la limite actuelle : <code>nvidia-smi -q -d POWER</code>.</p>
+<p dir="auto">Pour l'overclocking, seulement quand tu cliques sur <strong>« Garder au démarrage »</strong> : <code>/etc/systemd/system/powercap-oc-&lt;id&gt;.service</code> par carte, et le petit script commun <code>/etc/powercap/gpu-oc.py</code> qu'il lance. « Retirer l'overclocking » supprime les deux et remet les fréquences d'origine. Sans l'app :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="sudo systemctl disable powercap-oc-&lt;id&gt;.service
+sudo rm /etc/systemd/system/powercap-oc-&lt;id&gt;.service /etc/powercap/gpu-oc.py
+sudo systemctl daemon-reload
+# puis redémarrer : les fréquences reviennent à l'origine"><pre>sudo systemctl disable powercap-oc-<span class="pl-k">&lt;</span>id<span class="pl-k">&gt;</span>.service
+sudo rm /etc/systemd/system/powercap-oc-<span class="pl-k">&lt;</span>id<span class="pl-k">&gt;</span>.service /etc/powercap/gpu-oc.py
+sudo systemctl daemon-reload
+<span class="pl-c"><span class="pl-c">#</span> puis redémarrer : les fréquences reviennent à l'origine</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Questions</h2></div>
+<p dir="auto"><strong>Est-ce que ça peut abîmer la carte ?</strong> Non. La limite de puissance reste dans la plage que le pilote NVIDIA autorise. L'overclocking ne fait que décaler les fréquences : la carte garde sa tension maximale, sa limite de watts et sa protection contre la surchauffe, qu'aucun réglage de PowerCap ne touche. Un overclocking trop poussé fait planter le jeu ou le PC (ou baisse les performances, pour la mémoire vidéo), mais sans dégât : un redémarrage remet tout d'origine, sauf si le réglage a été gardé au démarrage.</p>
+<p dir="auto"><strong>Mon PC plante depuis que j'ai gardé un overclocking au démarrage ?</strong> Ouvre PowerCap et clique sur « Retirer l'overclocking », ou utilise les commandes ci-dessus.</p>
+<p dir="auto"><strong>La limite est revenue à l'origine après un redémarrage ?</strong> Ouvre PowerCap : s'il signale que la limite actuelle ne correspond pas au réglage permanent, clique sur « Réappliquer ». Si ça recommence, ouvre une <em>issue</em> avec la sortie de <code>systemctl status powercap-gpu-*.service</code>.</p>
+<p dir="auto"><strong>Les watts du processeur et du PC sont-ils exacts ?</strong> Non, ce sont des estimations, à environ 15–20 % près. Pour une mesure exacte de la consommation à la prise, il faut un wattmètre.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Compiler</h2></div>
+<p dir="auto">Avec Rust stable :</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo run --release          # lancer
+./build-appimage.sh          # construire dist/PowerCap-&lt;version&gt;-linux-x86_64.AppImage"><pre>cargo run --release          <span class="pl-c"><span class="pl-c">#</span> lancer</span>
+./build-appimage.sh          <span class="pl-c"><span class="pl-c">#</span> construire dist/PowerCap-&lt;version&gt;-linux-x86_64.AppImage</span></pre></div>
+<p dir="auto"><code>build-appimage.sh</code> a besoin de <code>mksquashfs</code> (squashfs-tools) et d'un runtime AppImage de type 2 (variable <code>APPIMAGE_RUNTIME</code>). Pour une AppImage compatible avec des systèmes plus anciens, compile dans un conteneur Fedora (distrobox) plutôt que sur un système très récent.</p>
+<p dir="auto">Pour publier une nouvelle version : augmente <code>version</code> dans <code>Cargo.toml</code> (1.0.2, puis 1.0.3…), construis l'AppImage, puis crée une release GitHub <code>vX.Y.Z</code> qui contient <code>PowerCap-X.Y.Z-linux-x86_64.AppImage</code>. Les installations existantes la proposeront d'elles-mêmes.</p>
+<p dir="auto">L'interface utilise <a target="_blank" rel="noopener" href="https://github.com/emilk/egui">egui</a>. Les actions administrateur passent par <code>pkexec</code> et des scripts shell qui valident leurs arguments (watts entiers, UUID de carte, nom du service).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/PowerCap/blob/main/LICENSE">GPL-3.0</a> : tout le monde peut reprendre, modifier et améliorer PowerCap, à condition de partager ses versions modifiées sous la même licence, avec leur code source.</p>
+</article></div>

@@ -5,49 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applis gratuites de TmzVQS</title>
 <meta name="description" content="Des applis gratuites pour téléphone Android, Mac, Windows et Linux. Sans publicité, sans compte, vos données restent chez vous.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M16 8v12m-5-5 5 5 5-5M10 24h12' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233ddc84'/%3E%3Cpath d='M16 8v12m-5-5 5 5 5-5M10 24h12' stroke='%230b0f17' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--fond:#fff;--gris:#f4f4f5;--texte:#18181b;--doux:#52525b;--bord:#e4e4e7;--accent:#1d4ed8;--accent-texte:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--fond:#121214;--gris:#1c1c1f;--texte:#f4f4f5;--doux:#a1a1aa;--bord:#2e2e33;--accent:#3b82f6;color-scheme:dark}}
+:root{--fond:#0e1320;--haut:#121a2c;--carte:#161d2e;--gris:#1c2538;--texte:#eef1f7;--doux:#9aa4bb;--bord:#26304a;--lien:#8ab4ff;
+--android:#3ddc84;--mac:#8ab4ff;--windows:#38bdf8;--linux:#fbbf24;--web:#f472b6;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:var(--fond)}
-a{color:var(--accent)}
+a{color:var(--lien)}
 .c{width:min(1120px,100% - 2rem);margin-inline:auto}
 h1,h2,h3{line-height:1.2;margin:0}
 
-header{padding:2.6rem 0 1.8rem;border-bottom:1px solid var(--bord)}
-.nom{font-weight:700;font-size:.95rem;color:var(--doux);margin:0 0 1.2rem}
+.bande{display:flex;height:5px}
+.bande i{flex:1}
+header{padding:2.4rem 0 2rem;background:var(--haut);border-bottom:1px solid var(--bord)}
+.nom{font-weight:700;font-size:.95rem;color:var(--doux);margin:0 0 1.1rem}
 .nom a{color:inherit;text-decoration:none}
-h1{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:750;letter-spacing:-.015em;max-width:24ch}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:750;letter-spacing:-.015em;max-width:24ch}
+h1 em{font-style:normal;color:var(--android)}
+h1 em+em{color:var(--mac)}
 .intro{color:var(--doux);font-size:1.08rem;max-width:62ch;margin:.8rem 0 0}
-.promesses{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;list-style:none;padding:0;margin:1.3rem 0 0;font-size:.95rem}
-.promesses li::before{content:"✓ ";color:#16a34a;font-weight:700}
+.promesses{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.4rem 0 0;font-size:.92rem}
+.promesses li{padding:.3rem .8rem;border-radius:999px;background:rgb(61 220 132/.1);color:#b6f2cf;border:1px solid rgb(61 220 132/.25)}
+.promesses li::before{content:"✓ ";color:var(--android);font-weight:700}
 
-.barre{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid var(--bord);padding:.75rem 0}
+.barre{position:sticky;top:0;z-index:5;background:rgb(14 19 32/.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--bord);padding:.75rem 0}
 .barre .c{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .filtres{display:flex;flex-wrap:wrap;gap:.35rem}
-.filtres button{font:inherit;font-size:.92rem;padding:.4rem .9rem;border-radius:8px;border:1px solid var(--bord);background:var(--fond);color:var(--texte);cursor:pointer}
-.filtres button[aria-pressed=true]{background:var(--texte);border-color:var(--texte);color:var(--fond)}
-.recherche{margin-left:auto;flex:1;min-width:180px;max-width:280px;font:inherit;font-size:.92rem;padding:.42rem .8rem;border-radius:8px;border:1px solid var(--bord);background:var(--fond);color:var(--texte)}
+.filtres button{--c:var(--texte);font:inherit;font-size:.92rem;padding:.4rem .9rem;border-radius:8px;border:1px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer}
+.filtres button:hover{border-color:var(--c)}
+.filtres button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0b0f17;font-weight:650}
+[data-filtre=android]{--c:var(--android)!important}[data-filtre=mac]{--c:var(--mac)!important}[data-filtre=windows]{--c:var(--windows)!important}
+[data-filtre=linux]{--c:var(--linux)!important}[data-filtre=web]{--c:var(--web)!important}
+.recherche{margin-left:auto;flex:1;min-width:180px;max-width:280px;font:inherit;font-size:.92rem;padding:.42rem .8rem;border-radius:8px;border:1px solid var(--bord);background:var(--carte);color:var(--texte)}
+.recherche:focus{outline:2px solid var(--mac);outline-offset:1px}
 
 main{padding:1.8rem 0 1rem}
 .grille{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
-.fiche{display:flex;flex-direction:column;border:1px solid var(--bord);border-radius:12px;overflow:hidden;background:var(--fond)}
+.fiche{--c:var(--mac);display:flex;flex-direction:column;border:1px solid var(--bord);border-top:3px solid var(--c);border-radius:12px;overflow:hidden;background:var(--carte)}
 .fiche[hidden]{display:none}
-.visuel{height:210px;background:var(--gris);display:flex;align-items:flex-start;justify-content:center;overflow:hidden;border-bottom:1px solid var(--bord)}
+.p-android{--c:var(--android)}.p-mac{--c:var(--mac)}.p-windows{--c:var(--windows)}.p-linux{--c:var(--linux)}.p-web{--c:var(--web)}
+.visuel{height:210px;background:color-mix(in srgb,var(--c) 9%,var(--gris));display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
 .visuel img{width:100%;height:100%;object-fit:cover;object-position:top}
 .visuel.portrait{padding:14px 0 0}
-.visuel.portrait img{width:auto;height:auto;max-width:none;height:calc(100% + 120px);border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--bord)}
-.visuel.vide{align-items:center;color:var(--doux);font-weight:650;font-size:1.3rem}
-.corps{display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.1rem 1.1rem;flex:1}
-.plats{margin:0;font-size:.8rem;font-weight:600;color:var(--doux);text-transform:uppercase;letter-spacing:.04em}
+.visuel.portrait img{width:auto;max-width:none;height:calc(100% + 120px);border-radius:10px 10px 0 0;box-shadow:0 0 0 1px rgb(255 255 255/.08)}
+.visuel.vide{align-items:center;color:var(--c);font-weight:700;font-size:1.4rem}
+.corps{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem 1.1rem;flex:1}
+.plats{display:flex;flex-wrap:wrap;gap:.3rem;margin:0;padding:0;list-style:none}
+.plats li{--c:var(--texte);font-size:.74rem;font-weight:650;padding:.08rem .5rem;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 h3{font-size:1.2rem;font-weight:700}
 .texte{margin:0;color:var(--doux);font-size:.97rem;flex:1}
 .boutons{display:flex;flex-direction:column;gap:.4rem;margin-top:.4rem}
-.dl{display:flex;justify-content:space-between;align-items:center;gap:.5rem;text-decoration:none;font-weight:600;font-size:.95rem;
-padding:.6rem .85rem;border-radius:8px;background:var(--accent);color:var(--accent-texte)}
+.dl{--c:var(--mac);display:flex;justify-content:space-between;align-items:center;gap:.5rem;text-decoration:none;font-weight:650;font-size:.95rem;
+padding:.6rem .85rem;border-radius:8px;background:var(--c);color:#0b0f17}
 .dl:hover{filter:brightness(1.1)}
-.dl small{font-weight:500;opacity:.85;font-size:.8rem;white-space:nowrap}
+.dl small{font-weight:550;opacity:.75;font-size:.8rem;white-space:nowrap}
 .dl.secondaire{background:var(--gris);color:var(--texte);border:1px solid var(--bord)}
 .infos{margin:.2rem 0 0;font-size:.8rem;color:var(--doux)}
 .infos a{color:var(--doux)}
@@ -56,7 +67,7 @@ padding:.6rem .85rem;border-radius:8px;background:var(--accent);color:var(--acce
 .aide{margin-top:3rem;padding:2rem 0;border-top:1px solid var(--bord)}
 .aide h2{font-size:1.5rem;margin-bottom:.4rem}
 .aide>p{color:var(--doux);margin:0 0 1.2rem}
-details{border:1px solid var(--bord);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem}
+details{--c:var(--mac);border:1px solid var(--bord);border-left:3px solid var(--c);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem;background:var(--carte)}
 summary{cursor:pointer;font-weight:650}
 details ol{margin:.7rem 0 .2rem;padding-left:1.3rem;color:var(--doux)}
 details li{margin:.25rem 0}
@@ -65,10 +76,11 @@ footer{padding:1.5rem 0 3rem;color:var(--doux);font-size:.88rem}
 </style>
 </head>
 <body>
+<div class="bande" aria-hidden="true"><i style="background:var(--android)"></i><i style="background:var(--mac)"></i><i style="background:var(--windows)"></i><i style="background:var(--linux)"></i><i style="background:var(--web)"></i></div>
 <header>
   <div class="c">
     <p class="nom"><a href="https://github.com/TmzVQS">TmzVQS</a></p>
-    <h1>Des applis gratuites pour votre téléphone et votre ordinateur</h1>
+    <h1>Des applis gratuites pour votre <em>téléphone</em> et votre <em>ordinateur</em></h1>
     <p class="intro">Choisissez une appli, appuyez sur « Télécharger » : le fichier arrive directement, pas besoin d'aller ailleurs. Si vous ne savez pas comment l'installer, l'aide est <a href="#aide">en bas de la page</a>.</p>
     <ul class="promesses"><li>Gratuit</li><li>Sans publicité</li><li>Sans compte à créer</li><li>Vos données restent chez vous</li></ul>
   </div>
@@ -90,7 +102,7 @@ footer{padding:1.5rem 0 3rem;color:var(--doux);font-size:.88rem}
   <section class="aide" id="aide">
     <h2>Comment installer ?</h2>
     <p>Ces applis ne passent pas par le Play Store ou l'App Store, alors votre appareil demande une confirmation la première fois. C'est normal.</p>
-    <details>
+    <details class="p-android">
       <summary>Sur un téléphone Android (fichier .apk)</summary>
       <ol>
         <li>Appuyez sur « Télécharger pour Android » depuis le téléphone.</li>
@@ -99,7 +111,7 @@ footer{padding:1.5rem 0 3rem;color:var(--doux);font-size:.88rem}
         <li>Appuyez sur « Installer ». Astuce : installez d'abord <strong>Dépôt</strong>, il installera et mettra à jour les autres pour vous.</li>
       </ol>
     </details>
-    <details>
+    <details class="p-mac">
       <summary>Sur un Mac</summary>
       <ol>
         <li>Téléchargez le fichier .zip et ouvrez-le : l'appli apparaît.</li>
@@ -107,14 +119,14 @@ footer{padding:1.5rem 0 3rem;color:var(--doux);font-size:.88rem}
         <li>Si le Mac refuse de l'ouvrir la première fois : clic droit sur l'appli, puis « Ouvrir », puis « Ouvrir » encore. Sinon : Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ».</li>
       </ol>
     </details>
-    <details>
+    <details class="p-windows">
       <summary>Sur Windows (fichier .exe)</summary>
       <ol>
         <li>Téléchargez le fichier et double-cliquez dessus.</li>
         <li>Si une fenêtre bleue « Windows a protégé votre ordinateur » s'affiche : cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</li>
       </ol>
     </details>
-    <details>
+    <details class="p-linux">
       <summary>Sur Linux (fichier .AppImage)</summary>
       <ol>
         <li>Téléchargez le fichier.</li>

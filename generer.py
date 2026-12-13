@@ -257,11 +257,11 @@ def fiche(d: dict) -> str:
     else:
         visuel = f'<div class="visuel vide"><span>{e(affiche)}</span></div>'
 
-    boutons = [f'<a class="dl" href="{e(u)}" download>Télécharger pour {e(l)}<small>{taille(s)}</small></a>'
+    boutons = [f'<a class="dl p-{PLAT_DE_FICHIER[l]}" href="{e(u)}" download>Télécharger pour {e(l)}<small>{taille(s)}</small></a>'
                for l, u, s, principal in dl if principal]
     autres = [f'<a href="{e(u)}" download>{e(l)} ({taille(s)})</a>' for l, u, s, principal in dl if not principal]
     if d["homepageUrl"]:
-        boutons.insert(0, f'<a class="dl" href="{e(d["homepageUrl"])}">Ouvrir dans le navigateur</a>')
+        boutons.insert(0, f'<a class="dl p-web" href="{e(d["homepageUrl"])}">Ouvrir dans le navigateur</a>')
     if not boutons:
         boutons.append(f'<a class="dl secondaire" href="{e(d["url"])}">Voir comment l\'installer</a>')
     version = d["latestRelease"]["tagName"].lstrip("v") if d["latestRelease"] and dl else ""
@@ -272,10 +272,11 @@ def fiche(d: dict) -> str:
     if autres:
         bas.append("Autres : " + ", ".join(autres))
     recherche = e(f"{affiche} {nom} {texte} {d['description'] or ''} {' '.join(sujets)}".lower())
-    return f'''<article class="fiche" data-p="{' '.join(plats)}" data-q="{recherche}">
+    principale = plats[0] if plats else "web"
+    return f'''<article class="fiche p-{principale}" data-p="{' '.join(plats)}" data-q="{recherche}">
 {visuel}
 <div class="corps">
-<p class="plats">{' · '.join(PLATEFORMES[p][0] for p in plats)}</p>
+<ul class="plats">{''.join(f'<li class="p-{p}">{PLATEFORMES[p][0]}</li>' for p in plats)}</ul>
 <h3>{e(affiche)}</h3>
 <p class="texte">{e(texte)}</p>
 <div class="boutons">{''.join(boutons)}</div>

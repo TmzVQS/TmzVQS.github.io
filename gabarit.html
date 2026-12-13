@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TmzVQS · Mes projets</title>
+<meta name="description" content="Les applications open source de TmzVQS : Android, macOS, Windows, Linux et web, sans pistage.">
+<meta name="theme-color" content="#0f0c29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 11l-4 5 4 5M22 11l4 5-4 5M18 9l-4 14' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f7fb;--surface:#fff;--texte:#0f172a;--doux:#55607a;--bord:#e3e6f0;--indigo:#6366f1;
+--degrade:linear-gradient(120deg,#6366f1,#8b5cf6 45%,#ec4899);--ombre:0 1px 2px rgb(15 23 42/.05),0 8px 24px -10px rgb(15 23 42/.14);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fond:#0b0d17;--surface:#141727;--texte:#eef0f8;--doux:#a1a8c3;--bord:#252a40;
+--ombre:0 1px 2px rgb(0 0 0/.3),0 10px 28px -12px rgb(0 0 0/.6);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:var(--fond);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.c{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* En-tête */
+.hero{position:relative;overflow:hidden;color:#fff;background:#0f0c29;padding:4.5rem 0 4rem}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;
+background:radial-gradient(closest-side,rgb(139 92 246/.55),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -50% -15%;width:60vw;height:60vw;max-width:760px;max-height:760px;
+background:radial-gradient(closest-side,rgb(236 72 153/.35),transparent 70%);pointer-events:none}
+.hero .c{position:relative;z-index:1}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:3rem}
+.logo{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;text-decoration:none}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--degrade);font-size:.78rem}
+.nav{display:flex;gap:.4rem;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:.45rem .95rem;border-radius:999px;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.06)}
+.nav a:hover{background:rgb(255 255 255/.14)}
+h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;max-width:17ch}
+h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chapo{font-size:1.15rem;color:#c9cbe6;max-width:60ch;margin:1.1rem 0 2rem}
+.stats{display:flex;flex-wrap:wrap;gap:2.2rem;list-style:none;padding:0;margin:0}
+.stats b{display:block;font-size:1.9rem;font-weight:800;line-height:1.1}
+.stats li{color:#a9acd0;font-size:.92rem}
+
+/* Sections */
+section{padding:3.2rem 0 1rem}
+.titre{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:780}
+.sur{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);margin:0 0 .35rem}
+
+/* Fiches */
+.grille{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.une{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.fiche{display:flex;flex-direction:column;gap:.75rem;padding:1.25rem;border-radius:18px;background:var(--surface);border:1px solid var(--bord);
+box-shadow:var(--ombre);transition:transform .18s,box-shadow .18s,border-color .18s}
+.fiche:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--indigo) 45%,var(--bord))}
+.fiche[hidden]{display:none}
+.fiche p{margin:0;color:var(--doux);font-size:.95rem;flex:1}
+.tete{display:flex;gap:.85rem;align-items:center}
+.mono{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;font-weight:800;font-size:1.05rem;
+background:linear-gradient(135deg,hsl(var(--h1) 75% 55%),hsl(var(--h2) 75% 52%));box-shadow:0 8px 18px -8px hsl(var(--h1) 70% 45%/.8)}
+h3{font-size:1.12rem;font-weight:720}
+.plats{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.3rem 0 0;padding:0}
+.plats li{font-size:.72rem;font-weight:650;padding:.1rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--indigo) 12%,transparent);color:var(--indigo)}
+.pied{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding-top:.7rem;border-top:1px solid var(--bord)}
+.meta{display:flex;gap:.8rem;font-size:.8rem;color:var(--doux);flex-wrap:wrap}
+.meta i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.35rem;vertical-align:0}
+.liens{display:flex;gap:.4rem}
+.liens a{font-size:.84rem;font-weight:650;text-decoration:none;padding:.32rem .8rem;border-radius:999px;border:1px solid var(--bord)}
+.liens a:hover{border-color:var(--indigo);color:var(--indigo)}
+.liens a.principal{background:var(--degrade);color:#fff;border-color:transparent}
+.liens a.principal:hover{color:#fff;filter:brightness(1.08)}
+.grande{padding:1.5rem;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--degrade) border-box;border:1.5px solid transparent}
+.grande .mono{width:54px;height:54px;font-size:1.2rem}
+
+/* Filtres */
+.outils{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
+.filtres{display:flex;gap:.35rem;flex-wrap:wrap}
+.filtres button{font:inherit;font-size:.86rem;font-weight:600;padding:.38rem .85rem;border-radius:999px;border:1px solid var(--bord);background:var(--surface);color:var(--doux);cursor:pointer}
+.filtres button:hover{color:var(--texte)}
+.filtres button[aria-pressed=true]{background:var(--texte);color:var(--fond);border-color:var(--texte)}
+.recherche{flex:1;min-width:200px;max-width:320px;margin-left:auto;font:inherit;font-size:.92rem;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--bord);background:var(--surface);color:var(--texte)}
+.recherche:focus{outline:2px solid var(--indigo);outline-offset:1px}
+.vide{color:var(--doux);text-align:center;padding:2rem 0}
+footer{padding:3rem 0;color:var(--doux);font-size:.88rem;text-align:center}
+footer a{color:var(--indigo)}
+@media (prefers-reduced-motion:reduce){.fiche{transition:none}.fiche:hover{transform:none}}
+@media (max-width:560px){.hero{padding-top:1.6rem}.haut{margin-bottom:2rem}.recherche{max-width:none;margin-left:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="c">
+    <div class="haut">
+      <a class="logo" href="https://github.com/TmzVQS"><b>&lt;/&gt;</b>TmzVQS</a>
+      <nav class="nav"><a href="#projets">Projets</a><a href="https://tmzvqs.github.io/Portfolio/">Portfolio</a><a href="https://github.com/TmzVQS">GitHub</a></nav>
+    </div>
+    <p class="sur" style="color:#c4b5fd">Projets open source</p>
+    <h1>Des applis <span>utiles, soignées</span> et sans pistage.</h1>
+    <p class="chapo">Android, macOS, Windows, Linux et web : des outils que j'utilise tous les jours, publiés en open source. Aucun compte, aucune publicité, vos données restent chez vous.</p>
+    <ul class="stats">
+      <li><b>{{NB_PROJETS}}</b>projets publics</li>
+      <li><b>{{NB_VERSIONS}}</b>applis à télécharger</li>
+      <li><b>5</b>plateformes</li>
+      <li><b>0</b>pisteur</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="c">
+    <div class="titre"><div><p class="sur">À la une</p><h2>Les projets phares</h2></div></div>
+    <div class="grille une">
+{{A_LA_UNE}}
+    </div>
+  </section>
+
+  <section class="c" id="projets">
+    <div class="titre"><div><p class="sur">Catalogue</p><h2>Tous les projets</h2></div></div>
+    <div class="outils">
+      <div class="filtres" role="group" aria-label="Filtrer">{{FILTRES}}</div>
+      <input class="recherche" type="search" placeholder="Rechercher un projet…" aria-label="Rechercher un projet">
+    </div>
+    <div class="grille" id="liste">
+{{PROJETS}}
+    </div>
+    <p class="vide" id="vide" hidden>Aucun projet ne correspond.</p>
+  </section>
+</main>
+
+<footer class="c">
+  Mis à jour le {{DATE}} · <a href="https://github.com/TmzVQS">github.com/TmzVQS</a> · <a href="https://tmzvqs.github.io/Portfolio/">Portfolio</a>
+</footer>
+
+<script>
+(()=>{const f=[...document.querySelectorAll('#liste .fiche')],b=[...document.querySelectorAll('.filtres button')],
+r=document.querySelector('.recherche'),v=document.getElementById('vide');let filtre='tout';
+const maj=()=>{const q=r.value.trim().toLowerCase();let n=0;for(const e of f){const ok=(filtre==='tout'||e.dataset.f.split(' ').includes(filtre))&&(!q||e.dataset.q.includes(q));e.hidden=!ok;n+=ok}v.hidden=n>0};
+b.forEach(x=>x.onclick=()=>{filtre=x.dataset.filtre;b.forEach(y=>y.setAttribute('aria-pressed',y===x));maj()});r.oninput=maj})();
+</script>
+</body>
+</html>

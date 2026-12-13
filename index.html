@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TmzVQS · Mes projets</title>
+<meta name="description" content="Les applications open source de TmzVQS : Android, macOS, Windows, Linux et web, sans pistage.">
+<meta name="theme-color" content="#0f0c29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 11l-4 5 4 5M22 11l4 5-4 5M18 9l-4 14' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f7fb;--surface:#fff;--texte:#0f172a;--doux:#55607a;--bord:#e3e6f0;--indigo:#6366f1;
+--degrade:linear-gradient(120deg,#6366f1,#8b5cf6 45%,#ec4899);--ombre:0 1px 2px rgb(15 23 42/.05),0 8px 24px -10px rgb(15 23 42/.14);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fond:#0b0d17;--surface:#141727;--texte:#eef0f8;--doux:#a1a8c3;--bord:#252a40;
+--ombre:0 1px 2px rgb(0 0 0/.3),0 10px 28px -12px rgb(0 0 0/.6);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:var(--fond);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.c{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* En-tête */
+.hero{position:relative;overflow:hidden;color:#fff;background:#0f0c29;padding:4.5rem 0 4rem}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;
+background:radial-gradient(closest-side,rgb(139 92 246/.55),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -50% -15%;width:60vw;height:60vw;max-width:760px;max-height:760px;
+background:radial-gradient(closest-side,rgb(236 72 153/.35),transparent 70%);pointer-events:none}
+.hero .c{position:relative;z-index:1}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:3rem}
+.logo{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;text-decoration:none}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--degrade);font-size:.78rem}
+.nav{display:flex;gap:.4rem;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:.45rem .95rem;border-radius:999px;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.06)}
+.nav a:hover{background:rgb(255 255 255/.14)}
+h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;max-width:17ch}
+h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chapo{font-size:1.15rem;color:#c9cbe6;max-width:60ch;margin:1.1rem 0 2rem}
+.stats{display:flex;flex-wrap:wrap;gap:2.2rem;list-style:none;padding:0;margin:0}
+.stats b{display:block;font-size:1.9rem;font-weight:800;line-height:1.1}
+.stats li{color:#a9acd0;font-size:.92rem}
+
+/* Sections */
+section{padding:3.2rem 0 1rem}
+.titre{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:780}
+.sur{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);margin:0 0 .35rem}
+
+/* Fiches */
+.grille{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.une{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.fiche{display:flex;flex-direction:column;gap:.75rem;padding:1.25rem;border-radius:18px;background:var(--surface);border:1px solid var(--bord);
+box-shadow:var(--ombre);transition:transform .18s,box-shadow .18s,border-color .18s}
+.fiche:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--indigo) 45%,var(--bord))}
+.fiche[hidden]{display:none}
+.fiche p{margin:0;color:var(--doux);font-size:.95rem;flex:1}
+.tete{display:flex;gap:.85rem;align-items:center}
+.mono{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;font-weight:800;font-size:1.05rem;
+background:linear-gradient(135deg,hsl(var(--h1) 75% 55%),hsl(var(--h2) 75% 52%));box-shadow:0 8px 18px -8px hsl(var(--h1) 70% 45%/.8)}
+h3{font-size:1.12rem;font-weight:720}
+.plats{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.3rem 0 0;padding:0}
+.plats li{font-size:.72rem;font-weight:650;padding:.1rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--indigo) 12%,transparent);color:var(--indigo)}
+.pied{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding-top:.7rem;border-top:1px solid var(--bord)}
+.meta{display:flex;gap:.8rem;font-size:.8rem;color:var(--doux);flex-wrap:wrap}
+.meta i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.35rem;vertical-align:0}
+.liens{display:flex;gap:.4rem}
+.liens a{font-size:.84rem;font-weight:650;text-decoration:none;padding:.32rem .8rem;border-radius:999px;border:1px solid var(--bord)}
+.liens a:hover{border-color:var(--indigo);color:var(--indigo)}
+.liens a.principal{background:var(--degrade);color:#fff;border-color:transparent}
+.liens a.principal:hover{color:#fff;filter:brightness(1.08)}
+.grande{padding:1.5rem;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--degrade) border-box;border:1.5px solid transparent}
+.grande .mono{width:54px;height:54px;font-size:1.2rem}
+
+/* Filtres */
+.outils{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
+.filtres{display:flex;gap:.35rem;flex-wrap:wrap}
+.filtres button{font:inherit;font-size:.86rem;font-weight:600;padding:.38rem .85rem;border-radius:999px;border:1px solid var(--bord);background:var(--surface);color:var(--doux);cursor:pointer}
+.filtres button:hover{color:var(--texte)}
+.filtres button[aria-pressed=true]{background:var(--texte);color:var(--fond);border-color:var(--texte)}
+.recherche{flex:1;min-width:200px;max-width:320px;margin-left:auto;font:inherit;font-size:.92rem;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--bord);background:var(--surface);color:var(--texte)}
+.recherche:focus{outline:2px solid var(--indigo);outline-offset:1px}
+.vide{color:var(--doux);text-align:center;padding:2rem 0}
+footer{padding:3rem 0;color:var(--doux);font-size:.88rem;text-align:center}
+footer a{color:var(--indigo)}
+@media (prefers-reduced-motion:reduce){.fiche{transition:none}.fiche:hover{transform:none}}
+@media (max-width:560px){.hero{padding-top:1.6rem}.haut{margin-bottom:2rem}.recherche{max-width:none;margin-left:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="c">
+    <div class="haut">
+      <a class="logo" href="https://github.com/TmzVQS"><b>&lt;/&gt;</b>TmzVQS</a>
+      <nav class="nav"><a href="#projets">Projets</a><a href="https://tmzvqs.github.io/Portfolio/">Portfolio</a><a href="https://github.com/TmzVQS">GitHub</a></nav>
+    </div>
+    <p class="sur" style="color:#c4b5fd">Projets open source</p>
+    <h1>Des applis <span>utiles, soignées</span> et sans pistage.</h1>
+    <p class="chapo">Android, macOS, Windows, Linux et web : des outils que j'utilise tous les jours, publiés en open source. Aucun compte, aucune publicité, vos données restent chez vous.</p>
+    <ul class="stats">
+      <li><b>31</b>projets publics</li>
+      <li><b>26</b>applis à télécharger</li>
+      <li><b>5</b>plateformes</li>
+      <li><b>0</b>pisteur</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="c">
+    <div class="titre"><div><p class="sur">À la une</p><h2>Les projets phares</h2></div></div>
+    <div class="grille une">
+<article class="fiche grande" data-f="android musique" data-q="mélodyx melodyx lecteur de musique android : youtube / youtube music sans pub, téléchargement et écoute hors ligne ad-free android jetpack-compose kotlin music-downloader music-player offline-music youtube-music">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Md</span>
+    <div><h3>MéloDyx</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Lecteur de musique Android : YouTube / YouTube Music sans pub, téléchargement et écoute hors ligne</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.5.15</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/MeloDyx/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/MeloDyx">Code</a></div></div>
+</article>
+<article class="fiche grande" data-f="android prive sante" data-q="nutrifood nutrifood manger mieux et savoir cuisiner : 4 600 recettes du monde par ingrédients, scanner open food facts, journal alimentaire, photo des repas, courses. sans compte ni pistage. android barcode-scanner calorie-counter cooking food-diary grapheneos jetpack-compose kotlin meal-planner no-tracking nutri-score nutrition open-food-facts privacy recipes shopping-list">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Nf</span>
+    <div><h3>NutriFood</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Manger mieux et savoir cuisiner : 4 600 recettes du monde par ingrédients, scanner Open Food Facts, journal alimentaire, photo des repas, courses. Sans compte ni pistage.</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.1.20</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Nutrifood/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Nutrifood">Code</a></div></div>
+</article>
+<article class="fiche grande" data-f="android mac windows linux prive" data-q="domotech domotech domotech (anciennement entrepôt macdroid et dépôt) : applis android, sauvegardes et photos chiffrées vers l&#x27;ordinateur, statistiques android kotlin rust appimage backup egui encrypted-backup grapheneos jetpack-compose linux macos no-tracking privacy wifi-sync windows">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Dt</span>
+    <div><h3>DomoTech</h3><ul class="plats"><li>Android</li><li>macOS</li><li>Windows</li><li>Linux</li></ul></div></div>
+  <p>DomoTech (anciennement Entrepôt MacDroid et Dépôt) : applis Android, sauvegardes et photos chiffrées vers l&#x27;ordinateur, statistiques</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.0.20</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/DomoTech/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/DomoTech">Code</a></div></div>
+</article>
+<article class="fiche grande" data-f="android prive" data-q="pellicule pellicule galerie photo android : recherche par le contenu, visages et lieux analysés sur le téléphone, sans cloud android clip encrypted-vault face-recognition gallery grapheneos jetpack-compose kotlin no-tracking on-device-ai photo-gallery photos privacy ocr">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Pe</span>
+    <div><h3>Pellicule</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Galerie photo Android : recherche par le contenu, visages et lieux analysés sur le téléphone, sans cloud</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v2.0.15</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Pellicule/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Pellicule">Code</a></div></div>
+</article>
+    </div>
+  </section>
+
+  <section class="c" id="projets">
+    <div class="titre"><div><p class="sur">Catalogue</p><h2>Tous les projets</h2></div></div>
+    <div class="outils">
+      <div class="filtres" role="group" aria-label="Filtrer"><button type="button" data-filtre="tout" aria-pressed="true">Tout</button><button type="button" data-filtre="android" aria-pressed="false">Android</button><button type="button" data-filtre="mac" aria-pressed="false">macOS</button><button type="button" data-filtre="windows" aria-pressed="false">Windows</button><button type="button" data-filtre="linux" aria-pressed="false">Linux</button><button type="button" data-filtre="web" aria-pressed="false">Web</button><button type="button" data-filtre="prive" aria-pressed="false">Vie privée</button><button type="button" data-filtre="sante" aria-pressed="false">Santé</button><button type="button" data-filtre="jeux" aria-pressed="false">Jeux</button><button type="button" data-filtre="musique" aria-pressed="false">Musique et vidéo</button></div>
+      <input class="recherche" type="search" placeholder="Rechercher un projet…" aria-label="Rechercher un projet">
+    </div>
+    <div class="grille" id="liste">
+<article class="fiche" data-f="android musique" data-q="mélodyx melodyx lecteur de musique android : youtube / youtube music sans pub, téléchargement et écoute hors ligne ad-free android jetpack-compose kotlin music-downloader music-player offline-music youtube-music">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Md</span>
+    <div><h3>MéloDyx</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Lecteur de musique Android : YouTube / YouTube Music sans pub, téléchargement et écoute hors ligne</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.5.15</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/MeloDyx/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/MeloDyx">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive sante" data-q="nutrifood nutrifood manger mieux et savoir cuisiner : 4 600 recettes du monde par ingrédients, scanner open food facts, journal alimentaire, photo des repas, courses. sans compte ni pistage. android barcode-scanner calorie-counter cooking food-diary grapheneos jetpack-compose kotlin meal-planner no-tracking nutri-score nutrition open-food-facts privacy recipes shopping-list">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Nf</span>
+    <div><h3>NutriFood</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Manger mieux et savoir cuisiner : 4 600 recettes du monde par ingrédients, scanner Open Food Facts, journal alimentaire, photo des repas, courses. Sans compte ni pistage.</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.1.20</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Nutrifood/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Nutrifood">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android mac windows linux prive" data-q="domotech domotech domotech (anciennement entrepôt macdroid et dépôt) : applis android, sauvegardes et photos chiffrées vers l&#x27;ordinateur, statistiques android kotlin rust appimage backup egui encrypted-backup grapheneos jetpack-compose linux macos no-tracking privacy wifi-sync windows">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Dt</span>
+    <div><h3>DomoTech</h3><ul class="plats"><li>Android</li><li>macOS</li><li>Windows</li><li>Linux</li></ul></div></div>
+  <p>DomoTech (anciennement Entrepôt MacDroid et Dépôt) : applis Android, sauvegardes et photos chiffrées vers l&#x27;ordinateur, statistiques</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.0.20</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/DomoTech/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/DomoTech">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive" data-q="pellicule pellicule galerie photo android : recherche par le contenu, visages et lieux analysés sur le téléphone, sans cloud android clip encrypted-vault face-recognition gallery grapheneos jetpack-compose kotlin no-tracking on-device-ai photo-gallery photos privacy ocr">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Pe</span>
+    <div><h3>Pellicule</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Galerie photo Android : recherche par le contenu, visages et lieux analysés sur le téléphone, sans cloud</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v2.0.15</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Pellicule/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Pellicule">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac windows linux musique" data-q="mélodyx desktop melodyx-desktop mélodyx pour mac, windows et linux : musique youtube, playlists et synchro wi-fi avec android et iphone ad-free desktop egui linux macos music-downloader music-player offline-music rust wifi-sync windows youtube-music yt-dlp">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Md</span>
+    <div><h3>MéloDyx Desktop</h3><ul class="plats"><li>macOS</li><li>Windows</li><li>Linux</li></ul></div></div>
+  <p>MéloDyx pour Mac, Windows et Linux : musique YouTube, playlists et synchro Wi-Fi avec Android et iPhone</p>
+  <div class="pied"><div class="meta"><span><i style="background:#dea584"></i>Rust</span><span>v1.0.18</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/MeloDyx-Desktop/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/MeloDyx-Desktop">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac windows linux prive sante" data-q="carnet carnet relevés de santé envoyés par nutrifood, moni-vie et médifiche, chiffrés, rangés par personne sur l&#x27;ordinateur (mac, windows, linux) appimage desktop egui end-to-end-encryption health linux macos no-tracking patient-records privacy rust self-hosted windows">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Ca</span>
+    <div><h3>Carnet</h3><ul class="plats"><li>macOS</li><li>Windows</li><li>Linux</li></ul></div></div>
+  <p>Relevés de santé envoyés par Nutrifood, Moni-vie et Médifiche, chiffrés, rangés par personne sur l&#x27;ordinateur (Mac, Windows, Linux)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#dea584"></i>Rust</span><span>v1.0.1</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Carnet/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Carnet">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive" data-q="mes droits mesdroits android : exercer ses droits rgpd (accès, effacement, opposition à la prospection…), lettres prêtes, suivi des délais, relance et plainte cnil. sans compte ni serveur. android cnil data-protection gdpr grapheneos jetpack-compose kotlin no-tracking privacy rgpd">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Md</span>
+    <div><h3>Mes Droits</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Android : exercer ses droits RGPD (accès, effacement, opposition à la prospection…), lettres prêtes, suivi des délais, relance et plainte CNIL. Sans compte ni serveur.</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.0.0</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/MesDroits/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/MesDroits">Code</a></div></div>
+</article>
+<article class="fiche" data-f="web prive" data-q="sans google sansgoogle guide en français pour reprendre la main sur son téléphone android sans google : système, applis libres, données, réglages, sauvegardes android degoogled foss french grapheneos guide privacy de-googling">
+  <div class="tete"><span class="mono" style="--h1:330;--h2:290">Sg</span>
+    <div><h3>Sans Google</h3><ul class="plats"><li>Web</li></ul></div></div>
+  <p>Guide en français pour reprendre la main sur son téléphone Android sans Google : système, applis libres, données, réglages, sauvegardes</p>
+  <div class="pied"><div class="meta"><span><i style="background:#e34c26"></i>HTML</span></div><div class="liens"><a class="principal" href="https://tmzvqs.github.io/SansGoogle/">Ouvrir</a><a href="https://github.com/TmzVQS/SansGoogle">Code</a></div></div>
+</article>
+<article class="fiche" data-f="web prive sante" data-q="pli pli ouvrir dans le navigateur un document médical chiffré envoyé par un patient (aes-256-gcm, clé dans le lien, aucun serveur) aes-gcm end-to-end-encryption file-sharing github-pages health html no-server privacy webcrypto">
+  <div class="tete"><span class="mono" style="--h1:330;--h2:290">Pl</span>
+    <div><h3>Pli</h3><ul class="plats"><li>Web</li></ul></div></div>
+  <p>Ouvrir dans le navigateur un document médical chiffré envoyé par un patient (AES-256-GCM, clé dans le lien, aucun serveur)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#e34c26"></i>HTML</span></div><div class="liens"><a class="principal" href="https://tmzvqs.github.io/Pli/">Ouvrir</a><a href="https://github.com/TmzVQS/Pli">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive sante" data-q="moni-vie monivie moni-vie : centre de santé android sans google (health connect, withings, apple santé, rapport pdf pour le médecin) android grapheneos health health-connect jetpack-compose withings blood-pressure kotlin no-tracking privacy sleep-tracking">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Mo</span>
+    <div><h3>Moni-vie</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Moni-vie : centre de santé Android sans Google (Health Connect, Withings, Apple Santé, rapport PDF pour le médecin)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.3.12</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Monivie/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Monivie">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive sante" data-q="médifiche medifiche pilulier, journal de santé et fiche pour le médecin (android, 100 % local) android grapheneos health health-journal jetpack-compose kotlin medication-reminder no-tracking offline pill-reminder privacy symptom-tracker">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Mé</span>
+    <div><h3>Médifiche</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Pilulier, journal de santé et fiche pour le médecin (Android, 100 % local)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.0.5</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Medifiche/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Medifiche">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac" data-q="mac wi-fi signer macwifisigner garde tes propres applis iphone signées, toutes seules, par le wi-fi (compte apple gratuit, xcode) code-signing ios macos sideloading swift wifi xcode">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Mw</span>
+    <div><h3>Mac Wi-Fi Signer</h3><ul class="plats"><li>macOS</li></ul></div></div>
+  <p>Garde tes propres applis iPhone signées, toutes seules, par le Wi-Fi (compte Apple gratuit, Xcode)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#F05138"></i>Swift</span><span>v1.0.2</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/MacWiFiSigner/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/MacWiFiSigner">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive" data-q="calendrimoi calendrimoi calendrier android hors ligne : saisie en langage naturel, widgets, google/proton/apple, sauvegarde chiffrée automatique android calendar grapheneos jetpack-compose kotlin natural-language no-tracking offline privacy widgets">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Ca</span>
+    <div><h3>Calendrimoi</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Calendrier Android hors ligne : saisie en langage naturel, widgets, Google/Proton/Apple, sauvegarde chiffrée automatique</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.0.3</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Calendrimoi/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Calendrimoi">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive" data-q="fichiers fichiers explorateur de fichiers android complet et sans pistage : catégories, recherche, nettoyage, archives, corbeille, coffre-fort chiffré. pensé pour grapheneos. android archive-manager encrypted-vault file-explorer file-manager grapheneos jetpack-compose kotlin no-tracking privacy">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Fi</span>
+    <div><h3>Fichiers</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Explorateur de fichiers Android complet et sans pistage : catégories, recherche, nettoyage, archives, corbeille, coffre-fort chiffré. Pensé pour GrapheneOS.</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v2.0.6</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Fichiers/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Fichiers">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive" data-q="nuage nuage la météo sans pistage, qui suit l&#x27;endroit où tu es (android, sans google, compatible grapheneos) android degoogled grapheneos jetpack-compose kotlin no-tracking privacy weather weather-app weather-radar">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Nu</span>
+    <div><h3>Nuage</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>La météo sans pistage, qui suit l&#x27;endroit où tu es (Android, sans Google, compatible GrapheneOS)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.1.9</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Nuage/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Nuage">Code</a></div></div>
+</article>
+<article class="fiche" data-f="android prive" data-q="dépôt depot installe et tient à jour mes applis android depuis leurs versions github : progression, mises à jour sans confirmation, vérification en arrière-plan android apk-installer app-store app-updater auto-update github-releases grapheneos jetpack-compose kotlin no-tracking package-installer privacy">
+  <div class="tete"><span class="mono" style="--h1:142;--h2:172">Dé</span>
+    <div><h3>Dépôt</h3><ul class="plats"><li>Android</li></ul></div></div>
+  <p>Installe et tient à jour mes applis Android depuis leurs versions GitHub : progression, mises à jour sans confirmation, vérification en arrière-plan</p>
+  <div class="pied"><div class="meta"><span><i style="background:#A97BFF"></i>Kotlin</span><span>v1.0.8</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Depot/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Depot">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac jeux" data-q="recomps recomps app macos : parcourir, télécharger et tenir à jour les recomps pc de recomplauncher.com (windows, mac, linux) appimage downloader game-launcher linux macos n64 pc-port recompilation swift windows">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Re</span>
+    <div><h3>Recomps</h3><ul class="plats"><li>macOS</li></ul></div></div>
+  <p>App macOS : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#F05138"></i>Swift</span><span>v1.3.6</span><span>★ 1</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Recomps/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Recomps">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac" data-q="macsleep macsleep app macos : programme la veille, l&#x27;extinction et le réveil du mac par règles (pmset) apple-silicon macos pmset power-management scheduler sleep-timer swift swiftui wake-up">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Ms</span>
+    <div><h3>MacSleep</h3><ul class="plats"><li>macOS</li></ul></div></div>
+  <p>App macOS : programme la veille, l&#x27;extinction et le réveil du Mac par règles (pmset)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#F05138"></i>Swift</span><span>v1.1.3</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/MacSleep/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/MacSleep">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac windows linux musique" data-q="biblifilm biblifilm app macos, linux et windows : bibliothèque de films et séries, identifiés en ligne (titres, synopsis, affiches), lus avec vlc (mac, windows) ou mpv (linux, appimage) appimage linux macos media-library movies mpv swift swiftui tmdb tv-shows tvmaze video-player vlc windows">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Bi</span>
+    <div><h3>Biblifilm</h3><ul class="plats"><li>macOS</li><li>Windows</li><li>Linux</li></ul></div></div>
+  <p>App macOS, Linux et Windows : bibliothèque de films et séries, identifiés en ligne (titres, synopsis, affiches), lus avec VLC (Mac, Windows) ou mpv (Linux, AppImage)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#F05138"></i>Swift</span><span>v1.3.7</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Biblifilm/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Biblifilm">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac windows linux jeux" data-q="biblijeu biblijeu bibliothèque de jeux pour macos : reconnaît rom, jeux steam et apps, retrouve les jaquettes, lance chaque jeu avec le bon émulateur, sauvegarde les saves appimage emulation emulator-frontend game-launcher game-library linux macos proton retro-gaming roms save-backup steam swift swiftui windows">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Bi</span>
+    <div><h3>Biblijeu</h3><ul class="plats"><li>macOS</li><li>Windows</li><li>Linux</li></ul></div></div>
+  <p>Bibliothèque de jeux pour macOS : reconnaît ROM, jeux Steam et apps, retrouve les jaquettes, lance chaque jeu avec le bon émulateur, sauvegarde les saves</p>
+  <div class="pied"><div class="meta"><span><i style="background:#F05138"></i>Swift</span><span>v1.3.8</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/Biblijeu/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/Biblijeu">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac jeux" data-q="atelier nx ateliernx interface graphique (mac) pour nxnative : jeux switch en apps mac/iphone, sans nx2apple apple-silicon game-ports gui ios ipa macos nintendo-switch nxnative python">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">An</span>
+    <div><h3>Atelier NX</h3><ul class="plats"><li>macOS</li></ul></div></div>
+  <p>Interface graphique (Mac) pour nxnative : jeux Switch en apps Mac/iPhone, sans NX2Apple</p>
+  <div class="pied"><div class="meta"><span><i style="background:#3572A5"></i>Python</span><span>v1.2.3</span><span>★ 1</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/AtelierNX/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/AtelierNX">Code</a></div></div>
+</article>
+<article class="fiche" data-f="windows" data-q="sync horloge windows windows-sync-horloge script .bat qui resynchronise automatiquement l&#x27;horloge windows à chaque démarrage (dual boot linux/windows) batch-script clock dual-boot linux time-sync windows">
+  <div class="tete"><span class="mono" style="--h1:199;--h2:221">Sw</span>
+    <div><h3>Sync horloge Windows</h3><ul class="plats"><li>Windows</li></ul></div></div>
+  <p>Script .bat qui resynchronise automatiquement l&#x27;horloge Windows à chaque démarrage (dual boot Linux/Windows)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#C1F12E"></i>Batchfile</span></div><div class="liens"><a href="https://github.com/TmzVQS/windows-sync-horloge">Code</a></div></div>
+</article>
+<article class="fiche" data-f="web" data-q="test écran testecran tester son écran dans le navigateur (fréquence, noirs, gamma, dégradés, pixels morts…) et vérifier ses réglages sous kde wayland dead-pixel display-test gamma html kde monitor-test refresh-rate screen-test wayland web-app">
+  <div class="tete"><span class="mono" style="--h1:330;--h2:290">Té</span>
+    <div><h3>Test Écran</h3><ul class="plats"><li>Web</li></ul></div></div>
+  <p>Tester son écran dans le navigateur (fréquence, noirs, gamma, dégradés, pixels morts…) et vérifier ses réglages sous KDE Wayland</p>
+  <div class="pied"><div class="meta"><span><i style="background:#e34c26"></i>HTML</span></div><div class="liens"><a href="https://github.com/TmzVQS/TestEcran">Code</a></div></div>
+</article>
+<article class="fiche" data-f="linux jeux" data-q="steam jaquettes steamjaquettes couvertures, arrière-plans, logos et icônes des jeux non-steam depuis steamgriddb (linux, appimage) appimage cover-art egui game-library linux non-steam-games proton rust steam steamgriddb">
+  <div class="tete"><span class="mono" style="--h1:25;--h2:340">Sj</span>
+    <div><h3>Steam Jaquettes</h3><ul class="plats"><li>Linux</li></ul></div></div>
+  <p>Couvertures, arrière-plans, logos et icônes des jeux non-Steam depuis SteamGridDB (Linux, AppImage)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#dea584"></i>Rust</span><span>v1.0.3</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/SteamJaquettes/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/SteamJaquettes">Code</a></div></div>
+</article>
+<article class="fiche" data-f="linux web jeux" data-q="savesteam savesteam appli web locale : parcourir les préfixes proton de steam et sauvegarder les parties des jeux linux proton python save-backup steam steam-deck web-app">
+  <div class="tete"><span class="mono" style="--h1:25;--h2:340">Ss</span>
+    <div><h3>SaveSteam</h3><ul class="plats"><li>Linux</li><li>Web</li></ul></div></div>
+  <p>Appli web locale : parcourir les préfixes Proton de Steam et sauvegarder les parties des jeux</p>
+  <div class="pied"><div class="meta"><span><i style="background:#3572A5"></i>Python</span></div><div class="liens"><a href="https://github.com/TmzVQS/SaveSteam">Code</a></div></div>
+</article>
+<article class="fiche" data-f="linux" data-q="powercap powercap limiter la puissance (w) des cartes graphiques nvidia sous linux, et voir la consommation du processeur (pl1/pl2) et du pc — appimage appimage cpu egui gpu linux nvidia power-limit power-management rust">
+  <div class="tete"><span class="mono" style="--h1:25;--h2:340">Pc</span>
+    <div><h3>PowerCap</h3><ul class="plats"><li>Linux</li></ul></div></div>
+  <p>Limiter la puissance (W) des cartes graphiques NVIDIA sous Linux, et voir la consommation du processeur (PL1/PL2) et du PC — AppImage</p>
+  <div class="pied"><div class="meta"><span><i style="background:#dea584"></i>Rust</span><span>v1.0.8</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/PowerCap/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/PowerCap">Code</a></div></div>
+</article>
+<article class="fiche" data-f="linux jeux" data-q="minimal steam minimalsteam lanceur linux léger et personnalisable pour tes jeux steam et non-steam : tes jeux, sans le magasin ni la communauté. rust, egui, appimage. appimage egui game-launcher game-library linux non-steam-games proton rust steam steamgriddb">
+  <div class="tete"><span class="mono" style="--h1:25;--h2:340">Ms</span>
+    <div><h3>Minimal Steam</h3><ul class="plats"><li>Linux</li></ul></div></div>
+  <p>Lanceur Linux léger et personnalisable pour tes jeux Steam et non-Steam : tes jeux, sans le magasin ni la communauté. Rust, egui, AppImage.</p>
+  <div class="pied"><div class="meta"><span><i style="background:#dea584"></i>Rust</span><span>v1.3.10</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/MinimalSteam/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/MinimalSteam">Code</a></div></div>
+</article>
+<article class="fiche" data-f="linux" data-q="hyperouïe hyperouiecloudiiibazzite réglages simples du casque hyperx cloud iii sous bazzite/linux : égaliseur, son 3d 7.1, micro, retour micro (remplace ngenuity) appimage bazzite egui equalizer headset hyperx linux ngenuity-alternative noise-suppression pipewire rust virtual-surround">
+  <div class="tete"><span class="mono" style="--h1:25;--h2:340">Ho</span>
+    <div><h3>HyperOuïe</h3><ul class="plats"><li>Linux</li></ul></div></div>
+  <p>Réglages simples du casque HyperX Cloud III sous Bazzite/Linux : égaliseur, son 3D 7.1, micro, retour micro (remplace NGENUITY)</p>
+  <div class="pied"><div class="meta"><span><i style="background:#dea584"></i>Rust</span><span>v1.0.3</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/HyperOuieCloudIIIBazzite/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/HyperOuieCloudIIIBazzite">Code</a></div></div>
+</article>
+<article class="fiche" data-f="linux jeux" data-q="doomlauncher doomlauncher lanceur graphique gtk4/libadwaita pour uzdoom sous linux : épisodes, extensions, mods, mises à jour d&#x27;uzdoom appimage bazzite doom gtk4 gzdoom launcher libadwaita linux uzdoom">
+  <div class="tete"><span class="mono" style="--h1:25;--h2:340">Dl</span>
+    <div><h3>DoomLauncher</h3><ul class="plats"><li>Linux</li></ul></div></div>
+  <p>Lanceur graphique GTK4/libadwaita pour UZDoom sous Linux : épisodes, extensions, mods, mises à jour d&#x27;UZDoom</p>
+  <div class="pied"><div class="meta"><span><i style="background:#3572A5"></i>Python</span><span>v1.0.2</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/DoomLauncher/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/DoomLauncher">Code</a></div></div>
+</article>
+<article class="fiche" data-f="mac" data-q="clair obscur clairobscur app macos : passe en mode clair ou sombre aux heures choisies, au lieu du coucher de soleil appearance automation dark-mode launchd light-mode macos scheduler swift swiftui">
+  <div class="tete"><span class="mono" style="--h1:239;--h2:262">Co</span>
+    <div><h3>Clair Obscur</h3><ul class="plats"><li>macOS</li></ul></div></div>
+  <p>App macOS : passe en mode clair ou sombre aux heures choisies, au lieu du coucher de soleil</p>
+  <div class="pied"><div class="meta"><span><i style="background:#F05138"></i>Swift</span><span>v1.0.0</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/ClairObscur/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/ClairObscur">Code</a></div></div>
+</article>
+<article class="fiche" data-f="linux" data-q="bazzite auto updater bazziteautoupdater mises à jour, redémarrage, extinction et démarrage automatiques programmés pour bazzite auto-update bazzite fedora-atomic linux python scheduler shutdown-timer systemd wake-on-rtc">
+  <div class="tete"><span class="mono" style="--h1:25;--h2:340">Ba</span>
+    <div><h3>Bazzite Auto Updater</h3><ul class="plats"><li>Linux</li></ul></div></div>
+  <p>Mises à jour, redémarrage, extinction et démarrage automatiques programmés pour Bazzite</p>
+  <div class="pied"><div class="meta"><span><i style="background:#3572A5"></i>Python</span><span>v1.0.2</span></div><div class="liens"><a class="principal" href="https://github.com/TmzVQS/BazziteAutoUpdater/releases/latest">Télécharger</a><a href="https://github.com/TmzVQS/BazziteAutoUpdater">Code</a></div></div>
+</article>
+    </div>
+    <p class="vide" id="vide" hidden>Aucun projet ne correspond.</p>
+  </section>
+</main>
+
+<footer class="c">
+  Mis à jour le 13/12/2026 · <a href="https://github.com/TmzVQS">github.com/TmzVQS</a> · <a href="https://tmzvqs.github.io/Portfolio/">Portfolio</a>
+</footer>
+
+<script>
+(()=>{const f=[...document.querySelectorAll('#liste .fiche')],b=[...document.querySelectorAll('.filtres button')],
+r=document.querySelector('.recherche'),v=document.getElementById('vide');let filtre='tout';
+const maj=()=>{const q=r.value.trim().toLowerCase();let n=0;for(const e of f){const ok=(filtre==='tout'||e.dataset.f.split(' ').includes(filtre))&&(!q||e.dataset.q.includes(q));e.hidden=!ok;n+=ok}v.hidden=n>0};
+b.forEach(x=>x.onclick=()=>{filtre=x.dataset.filtre;b.forEach(y=>y.setAttribute('aria-pressed',y===x));maj()});r.oninput=maj})();
+</script>
+</body>
+</html>

@@ -161,7 +161,10 @@ dialog[open]{animation:entree .22s ease-out}
 /* ---------- Animations ---------- */
 html{background:var(--fond)}
 body{background:transparent}
-#fond{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#fond,#lueurs{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#lueurs{overflow:hidden;contain:strict}
+#lueurs i{position:absolute;left:0;top:0;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--l)/.17),rgb(var(--l)/0));will-change:transform}
+#lueurs i.curseur{width:44vmax;height:44vmax;margin:-22vmax 0 0 -22vmax;--l:170 190 255}
 h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(--linux),var(--android));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 9s linear infinite}
 @keyframes reflet{to{background-position:300% 0}}
 .sur i{animation:pouls 2.4s ease-out infinite}
@@ -169,7 +172,6 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
 .vitrine figure{animation:flotte 7s ease-in-out infinite}
 .vitrine .t1{animation-delay:-2s}.vitrine .t2{animation-delay:-4.5s;animation-duration:6s}.vitrine .t3{animation-delay:-1s;animation-duration:8s}
 @keyframes flotte{50%{translate:0 -10px}}
-.fiche{background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--c) 16%,transparent),transparent 65%),var(--carte)}
 .fiche:hover{background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--c) 20%,transparent),transparent 65%),var(--carte2)}
 .anim .a-voir{opacity:0;transform:translateY(16px)}
 .anim .a-voir.vu{opacity:1;transform:none;transition:opacity .6s ease calc(var(--r,0)*60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--r,0)*60ms),border-color .16s,background .16s}
@@ -183,7 +185,7 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
 </style>
 </head>
 <body>
-<canvas id="fond" aria-hidden="true"></canvas>
+<div id="lueurs" aria-hidden="true"></div><canvas id="fond" aria-hidden="true"></canvas>
 <div class="bande" aria-hidden="true"><i style="background:var(--android)"></i><i style="background:var(--mac)"></i><i style="background:var(--windows)"></i><i style="background:var(--linux)"></i><i style="background:var(--web)"></i></div>
 
 <div class="c nav">
@@ -223,7 +225,7 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
     <div class="etapes">
       <div class="etape p-android"><h3>Android</h3><ol>
         <li>Touchez « Télécharger » depuis le téléphone.</li><li>Ouvrez le fichier reçu.</li>
-        <li>Si demandé, autorisez le navigateur à « installer des applis inconnues ».</li><li>Touchez « Installer ». Astuce : prenez d'abord <strong>Dépôt</strong>, il installe et met à jour les autres.</li></ol></div>
+        <li>Si demandé, autorisez le navigateur à « installer des applis inconnues ».</li><li>Touchez « Installer ». Astuce : prenez d'abord <strong>DomoTech</strong>, il installe et met à jour les autres.</li></ol></div>
       <div class="etape p-mac"><h3>Mac</h3><ol>
         <li>Ouvrez le .zip téléchargé.</li><li>Glissez l'appli dans « Applications ».</li>
         <li>Si le Mac refuse : clic droit sur l'appli › Ouvrir › Ouvrir.</li></ol></div>
@@ -314,48 +316,51 @@ const b=auto&&choix.find(x=>x.dataset.filtre===auto);if(b)b.click();else maj();
 route();
 })();
 
-/* ---------- Fond animé : lueurs aux couleurs des plateformes et points qui ondulent ----------
-   Suit la souris ou le doigt ; sans souris (téléphone, ou souris immobile), un point invisible se promène. */
 (()=>{
-const cv=document.getElementById('fond'),cx=cv.getContext('2d'),dlg=document.getElementById('panneau');
+/* ---------- Fond animé : lueurs aux couleurs des plateformes et points qui ondulent ----------
+   Suit la souris ou le doigt ; sans souris (téléphone, ou souris immobile), un point invisible se promène.
+   Léger : les lueurs sont des calques déplacés par la carte graphique, les points sont redessinés 30 fois
+   par seconde en 5 passes, et tout s'arrête quand l'onglet est caché ou qu'une fiche est ouverte. */
+const cv=document.getElementById('fond'),cx=cv.getContext('2d'),dlg=document.getElementById('panneau'),zone=document.getElementById('lueurs');
 const lent=matchMedia('(prefers-reduced-motion: reduce)').matches?.3:1;
-const COUL=[[61,220,132],[138,180,255],[56,189,248],[251,191,36],[244,114,182],[196,181,253]];
-let W=0,H=0,dpr=1,t=0,der=performance.now(),derMvt=-1e9;
+const COUL=['61 220 132','138 180 255','56 189 248','251 191 36','244 114 182','196 181 253'];
+const blobs=COUL.map((c,i)=>{const e=document.createElement('i');e.style.setProperty('--l',c);zone.appendChild(e);return{e,a:i*1.7,b:i*2.3,v:.05+i*.012}});
+const lueur=document.createElement('i');lueur.className='curseur';zone.appendChild(lueur);
+let W=0,H=0,t=0,der=performance.now(),derMvt=-1e9,derPoints=0,pts=[],pas=30;
 const souris={x:.6,y:.3,vx:.6,vy:.3},vagues=[];
-function taille(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-taille();addEventListener('resize',taille);
+function taille(){W=innerWidth;H=innerHeight;cv.width=W;cv.height=H;pas=W<600?26:32;pts=[];
+  for(let y=pas/2;y<H;y+=pas)for(let x=pas/2;x<W;x+=pas)pts.push(x,y,x*.012+y*.016)}
+taille();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(taille,150)});
 addEventListener('pointermove',e=>{souris.x=e.clientX/W;souris.y=e.clientY/H;derMvt=performance.now()},{passive:true});
-addEventListener('pointerdown',e=>{vagues.push({x:e.clientX,y:e.clientY,t:0});if(vagues.length>4)vagues.shift()},{passive:true});
-const blobs=COUL.map((c,i)=>({c,a:i*1.7,b:i*2.3,v:.05+i*.012,r:.32+(i%3)*.07}));
+addEventListener('pointerdown',e=>{vagues.push({x:e.clientX,y:e.clientY,t:0});if(vagues.length>3)vagues.shift()},{passive:true});
+const PALIERS=5,lots=Array.from({length:PALIERS},()=>[]);
 function image(now){
+  requestAnimationFrame(image);
+  if(document.hidden||dlg&&dlg.open){der=now;return}
   const dt=Math.min(50,now-der)*lent;der=now;t+=dt/1000;
-  if(document.hidden||dlg&&dlg.open){requestAnimationFrame(image);return}
-  // point suivi : la souris si elle a bougé il y a peu, sinon une promenade lente
   const libre=now-derMvt>3000,px=libre?.5+.32*Math.sin(t*.23)+.08*Math.sin(t*.71):souris.x,py=libre?.42+.26*Math.sin(t*.31+1)+.06*Math.cos(t*.9):souris.y;
   souris.vx+=(px-souris.vx)*.05;souris.vy+=(py-souris.vy)*.05;
-  const mx=souris.vx*W,my=souris.vy*H,R=Math.max(W,H);
-  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
-  for(const b of blobs){
-    let x=(.5+.42*Math.sin(t*b.v+b.a))*W,y=(.5+.38*Math.cos(t*b.v*1.3+b.b))*H;
-    x+=(mx-x)*.18;y+=(my-y)*.18;
-    const g=cx.createRadialGradient(x,y,0,x,y,R*b.r);
-    g.addColorStop(0,`rgba(${b.c},.13)`);g.addColorStop(1,`rgba(${b.c},0)`);cx.fillStyle=g;cx.fillRect(0,0,W,H);
-  }
-  const g=cx.createRadialGradient(mx,my,0,mx,my,R*.22);g.addColorStop(0,'rgba(170,190,255,.10)');g.addColorStop(1,'rgba(170,190,255,0)');
-  cx.fillStyle=g;cx.fillRect(0,0,W,H);
-  cx.globalCompositeOperation='source-over';
-  // grille de points : une houle lente, plus forte près du point suivi, et les vagues des clics
+  const mx=souris.vx*W,my=souris.vy*H;
+  for(const b of blobs){let x=(.5+.42*Math.sin(t*b.v+b.a))*W,y=(.5+.38*Math.cos(t*b.v*1.3+b.b))*H;x+=(mx-x)*.18;y+=(my-y)*.18;
+    b.e.style.transform=`translate3d(${x|0}px,${y|0}px,0)`}
+  lueur.style.transform=`translate3d(${mx|0}px,${my|0}px,0)`;
   for(const v of vagues)v.t+=dt/1000;
   while(vagues.length&&vagues[0].t>2.5)vagues.shift();
-  const pas=W<600?24:30,rm=R*.28;
-  for(let y=pas/2;y<H;y+=pas)for(let x=pas/2;x<W;x+=pas){
-    const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy),pres=Math.max(0,1-d/rm);
-    let h=.5+.5*Math.sin(x*.012+y*.016-t*1.1),dep=pres*pres*10;
-    for(const v of vagues){const dv=Math.hypot(x-v.x,y-v.y),front=v.t*420;const k=Math.max(0,1-Math.abs(dv-front)/60)*(1-v.t/2.5);h+=k*1.5;dep+=k*8}
-    const ox=d?dx/d*-dep:0,oy=d?dy/d*-dep:0,a=Math.min(.55,.07+h*.07+pres*.35),s=1+pres*1.2+h*.4;
-    cx.fillStyle=`rgba(190,205,255,${a})`;cx.fillRect(x+ox-s/2,y+oy-s/2,s,s);
+  if(now-derPoints<32)return; // points : 30 images par seconde suffisent
+  derPoints=now;
+  const rm=Math.max(W,H)*.28,rm2=rm*rm,ph=t*1.1;
+  for(const l of lots)l.length=0;
+  for(let i=0;i<pts.length;i+=3){
+    const x=pts[i],y=pts[i+1],dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;
+    let h=.5+.5*Math.sin(pts[i+2]-ph),pres=0,ox=0,oy=0;
+    if(d2<rm2){const d=Math.sqrt(d2);pres=1-d/rm;const dep=pres*pres*10;if(d){ox=-dx/d*dep;oy=-dy/d*dep}}
+    for(const v of vagues){const dv=Math.hypot(x-v.x,y-v.y),k=Math.max(0,1-Math.abs(dv-v.t*420)/60)*(1-v.t/2.5);if(k){h+=k*1.5;pres=Math.max(pres,k*.6)}}
+    const a=Math.min(.55,.07+h*.07+pres*.35),s=1+pres*1.4+h*.4;
+    lots[Math.min(PALIERS-1,a/.56*PALIERS|0)].push(x+ox-s/2,y+oy-s/2,s);
   }
-  requestAnimationFrame(image);
+  cx.clearRect(0,0,W,H);
+  for(let k=0;k<PALIERS;k++){const l=lots[k];if(!l.length)continue;cx.fillStyle=`rgba(190,205,255,${(k+.5)/PALIERS*.56})`;cx.beginPath();
+    for(let i=0;i<l.length;i+=3)cx.rect(l[i],l[i+1],l[i+2],l[i+2]);cx.fill()}
 }
 requestAnimationFrame(image);
 
@@ -364,7 +369,8 @@ document.documentElement.classList.add('anim');
 const cartes=[...document.querySelectorAll('#liste .fiche, .etape, .choix')];
 const vigie=new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){e.target.style.setProperty('--r',i++%8);e.target.classList.add('vu');vigie.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
 for(const c of cartes){c.classList.add('a-voir');vigie.observe(c)}
-for(const f of document.querySelectorAll('#liste .fiche'))f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',e.clientX-r.left+'px');f.style.setProperty('--my',e.clientY-r.top+'px')});
+let survol=null,sx=0,sy=0,prevu=0;
+for(const f of document.querySelectorAll('#liste .fiche'))f.addEventListener('pointermove',e=>{survol=f;sx=e.clientX;sy=e.clientY;if(!prevu){prevu=requestAnimationFrame(()=>{prevu=0;const r=survol.getBoundingClientRect();survol.style.setProperty('--mx',sx-r.left+'px');survol.style.setProperty('--my',sy-r.top+'px')})}},{passive:true});
 })();
 </script>
 </body>

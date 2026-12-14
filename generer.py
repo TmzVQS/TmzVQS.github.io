@@ -26,9 +26,9 @@ from pathlib import Path
 COMPTE = "TmzVQS"
 ICI = Path(__file__).resolve().parent
 IMAGES = ICI / "images"
-EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium"}
-EN_PREMIER = ["Depot", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
-              "Monivie", "Moni-sport", "Medifiche", "MesDroits", "DomoTech", "MeloDyx-Desktop", "Carnet"]
+EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium", "Depot"}  # Dépôt : remplacé par DomoTech
+EN_PREMIER = ["DomoTech", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
+              "Monivie", "Moni-sport", "Medifiche", "MesDroits", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
     "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie", "Moni-sport": "Moni-sport",
     "Medifiche": "Médifiche", "Podium": "Moni-sport Podium", "Nutrifood": "NutriFood", "Depot": "Dépôt",
@@ -52,7 +52,7 @@ SIMPLE = {
     "Moni-sport": "Enregistrez vos sorties au GPS (course, rando, vélo…), trouvez les itinéraires et lieux de sport autour de vous, suivez vos parcours. Sans compte.",
     "Medifiche": "Un pilulier qui rappelle l'heure des médicaments, un journal pour noter comment vous allez, et une fiche claire pour le médecin.",
     "MesDroits": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.",
-    "DomoTech": "Sauvegardez les photos et les données du téléphone Android sur votre ordinateur, par le Wi-Fi, en sécurité.",
+    "DomoTech": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.",
     "Carnet": "Rangez sur l'ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.",
     "SansGoogle": "Un guide pas à pas pour utiliser un téléphone Android sans Google : quelles applis prendre, quels réglages, comment sauvegarder.",
     "Pli": "Ouvrez dans le navigateur un document médical protégé qu'un patient vous a envoyé. Rien n'est gardé sur un serveur.",

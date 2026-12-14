@@ -157,13 +157,33 @@ dialog[open]{animation:entree .22s ease-out}
 .md .markdown-alert-title svg{display:inline;fill:currentColor;margin-right:.3rem;vertical-align:-2px}
 .md summary{cursor:pointer;font-weight:650}
 
+
+/* ---------- Animations ---------- */
+html{background:var(--fond)}
+body{background:transparent}
+#fond{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(--linux),var(--android));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 9s linear infinite}
+@keyframes reflet{to{background-position:300% 0}}
+.sur i{animation:pouls 2.4s ease-out infinite}
+@keyframes pouls{0%{box-shadow:0 0 0 0 rgb(61 220 132/.45)}100%{box-shadow:0 0 0 12px rgb(61 220 132/0)}}
+.vitrine figure{animation:flotte 7s ease-in-out infinite}
+.vitrine .t1{animation-delay:-2s}.vitrine .t2{animation-delay:-4.5s;animation-duration:6s}.vitrine .t3{animation-delay:-1s;animation-duration:8s}
+@keyframes flotte{50%{translate:0 -10px}}
+.fiche{background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--c) 16%,transparent),transparent 65%),var(--carte)}
+.fiche:hover{background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--c) 20%,transparent),transparent 65%),var(--carte2)}
+.anim .a-voir{opacity:0;transform:translateY(16px)}
+.anim .a-voir.vu{opacity:1;transform:none;transition:opacity .6s ease calc(var(--r,0)*60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--r,0)*60ms),border-color .16s,background .16s}
+.anim .a-voir.vu:hover{transform:translateY(-3px);transition-delay:0s}
+.choix[aria-pressed=true] .ico{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.8)}}
 @media (max-width:980px){.hero{grid-template-columns:1fr}.vitrine{display:none}.choix-grille{grid-template-columns:repeat(3,1fr)}.etapes{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.choix-grille{grid-template-columns:repeat(2,1fr)}.etapes{grid-template-columns:1fr}.nav nav a:not(:last-child){display:none}
 .entete,.md{padding-inline:1.1rem}.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.visuel{height:120px}.corps{padding:.7rem .75rem .3rem}.corps p{-webkit-line-clamp:2;font-size:.85rem}.pied{flex-direction:column;align-items:stretch;padding:.5rem .75rem .75rem}.pied .action{display:block}.mini{width:100%;justify-content:center;padding:.45rem .4rem;font-size:.8rem;gap:.3rem}.mini small{display:none}.fiche{min-width:0}.voir{display:block;text-align:center}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.vitrine figure,h1 em,.sur i{animation-duration:30s!important}}
 </style>
 </head>
 <body>
+<canvas id="fond" aria-hidden="true"></canvas>
 <div class="bande" aria-hidden="true"><i style="background:var(--android)"></i><i style="background:var(--mac)"></i><i style="background:var(--windows)"></i><i style="background:var(--linux)"></i><i style="background:var(--web)"></i></div>
 
 <div class="c nav">
@@ -292,6 +312,59 @@ window.addEventListener('hashchange',route);
 const ua=navigator.userAgent,auto=/Android/i.test(ua)?'android':/iPhone|iPad/.test(ua)?'':/Windows/i.test(ua)?'windows':/Mac OS X/i.test(ua)?'mac':/Linux/i.test(ua)?'linux':'';
 const b=auto&&choix.find(x=>x.dataset.filtre===auto);if(b)b.click();else maj();
 route();
+})();
+
+/* ---------- Fond animé : lueurs aux couleurs des plateformes et points qui ondulent ----------
+   Suit la souris ou le doigt ; sans souris (téléphone, ou souris immobile), un point invisible se promène. */
+(()=>{
+const cv=document.getElementById('fond'),cx=cv.getContext('2d'),dlg=document.getElementById('panneau');
+const lent=matchMedia('(prefers-reduced-motion: reduce)').matches?.3:1;
+const COUL=[[61,220,132],[138,180,255],[56,189,248],[251,191,36],[244,114,182],[196,181,253]];
+let W=0,H=0,dpr=1,t=0,der=performance.now(),derMvt=-1e9;
+const souris={x:.6,y:.3,vx:.6,vy:.3},vagues=[];
+function taille(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+taille();addEventListener('resize',taille);
+addEventListener('pointermove',e=>{souris.x=e.clientX/W;souris.y=e.clientY/H;derMvt=performance.now()},{passive:true});
+addEventListener('pointerdown',e=>{vagues.push({x:e.clientX,y:e.clientY,t:0});if(vagues.length>4)vagues.shift()},{passive:true});
+const blobs=COUL.map((c,i)=>({c,a:i*1.7,b:i*2.3,v:.05+i*.012,r:.32+(i%3)*.07}));
+function image(now){
+  const dt=Math.min(50,now-der)*lent;der=now;t+=dt/1000;
+  if(document.hidden||dlg&&dlg.open){requestAnimationFrame(image);return}
+  // point suivi : la souris si elle a bougé il y a peu, sinon une promenade lente
+  const libre=now-derMvt>3000,px=libre?.5+.32*Math.sin(t*.23)+.08*Math.sin(t*.71):souris.x,py=libre?.42+.26*Math.sin(t*.31+1)+.06*Math.cos(t*.9):souris.y;
+  souris.vx+=(px-souris.vx)*.05;souris.vy+=(py-souris.vy)*.05;
+  const mx=souris.vx*W,my=souris.vy*H,R=Math.max(W,H);
+  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+  for(const b of blobs){
+    let x=(.5+.42*Math.sin(t*b.v+b.a))*W,y=(.5+.38*Math.cos(t*b.v*1.3+b.b))*H;
+    x+=(mx-x)*.18;y+=(my-y)*.18;
+    const g=cx.createRadialGradient(x,y,0,x,y,R*b.r);
+    g.addColorStop(0,`rgba(${b.c},.13)`);g.addColorStop(1,`rgba(${b.c},0)`);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  }
+  const g=cx.createRadialGradient(mx,my,0,mx,my,R*.22);g.addColorStop(0,'rgba(170,190,255,.10)');g.addColorStop(1,'rgba(170,190,255,0)');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='source-over';
+  // grille de points : une houle lente, plus forte près du point suivi, et les vagues des clics
+  for(const v of vagues)v.t+=dt/1000;
+  while(vagues.length&&vagues[0].t>2.5)vagues.shift();
+  const pas=W<600?24:30,rm=R*.28;
+  for(let y=pas/2;y<H;y+=pas)for(let x=pas/2;x<W;x+=pas){
+    const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy),pres=Math.max(0,1-d/rm);
+    let h=.5+.5*Math.sin(x*.012+y*.016-t*1.1),dep=pres*pres*10;
+    for(const v of vagues){const dv=Math.hypot(x-v.x,y-v.y),front=v.t*420;const k=Math.max(0,1-Math.abs(dv-front)/60)*(1-v.t/2.5);h+=k*1.5;dep+=k*8}
+    const ox=d?dx/d*-dep:0,oy=d?dy/d*-dep:0,a=Math.min(.55,.07+h*.07+pres*.35),s=1+pres*1.2+h*.4;
+    cx.fillStyle=`rgba(190,205,255,${a})`;cx.fillRect(x+ox-s/2,y+oy-s/2,s,s);
+  }
+  requestAnimationFrame(image);
+}
+requestAnimationFrame(image);
+
+// Cartes : apparition au défilement, et une lueur qui suit la souris
+document.documentElement.classList.add('anim');
+const cartes=[...document.querySelectorAll('#liste .fiche, .etape, .choix')];
+const vigie=new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){e.target.style.setProperty('--r',i++%8);e.target.classList.add('vu');vigie.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+for(const c of cartes){c.classList.add('a-voir');vigie.observe(c)}
+for(const f of document.querySelectorAll('#liste .fiche'))f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',e.clientX-r.left+'px');f.style.setProperty('--my',e.clientY-r.top+'px')});
 })();
 </script>
 </body>

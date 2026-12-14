@@ -157,13 +157,33 @@ dialog[open]{animation:entree .22s ease-out}
 .md .markdown-alert-title svg{display:inline;fill:currentColor;margin-right:.3rem;vertical-align:-2px}
 .md summary{cursor:pointer;font-weight:650}
 
+
+/* ---------- Animations ---------- */
+html{background:var(--fond)}
+body{background:transparent}
+#fond{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(--linux),var(--android));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 9s linear infinite}
+@keyframes reflet{to{background-position:300% 0}}
+.sur i{animation:pouls 2.4s ease-out infinite}
+@keyframes pouls{0%{box-shadow:0 0 0 0 rgb(61 220 132/.45)}100%{box-shadow:0 0 0 12px rgb(61 220 132/0)}}
+.vitrine figure{animation:flotte 7s ease-in-out infinite}
+.vitrine .t1{animation-delay:-2s}.vitrine .t2{animation-delay:-4.5s;animation-duration:6s}.vitrine .t3{animation-delay:-1s;animation-duration:8s}
+@keyframes flotte{50%{translate:0 -10px}}
+.fiche{background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--c) 16%,transparent),transparent 65%),var(--carte)}
+.fiche:hover{background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--c) 20%,transparent),transparent 65%),var(--carte2)}
+.anim .a-voir{opacity:0;transform:translateY(16px)}
+.anim .a-voir.vu{opacity:1;transform:none;transition:opacity .6s ease calc(var(--r,0)*60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--r,0)*60ms),border-color .16s,background .16s}
+.anim .a-voir.vu:hover{transform:translateY(-3px);transition-delay:0s}
+.choix[aria-pressed=true] .ico{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.8)}}
 @media (max-width:980px){.hero{grid-template-columns:1fr}.vitrine{display:none}.choix-grille{grid-template-columns:repeat(3,1fr)}.etapes{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.choix-grille{grid-template-columns:repeat(2,1fr)}.etapes{grid-template-columns:1fr}.nav nav a:not(:last-child){display:none}
 .entete,.md{padding-inline:1.1rem}.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.visuel{height:120px}.corps{padding:.7rem .75rem .3rem}.corps p{-webkit-line-clamp:2;font-size:.85rem}.pied{flex-direction:column;align-items:stretch;padding:.5rem .75rem .75rem}.pied .action{display:block}.mini{width:100%;justify-content:center;padding:.45rem .4rem;font-size:.8rem;gap:.3rem}.mini small{display:none}.fiche{min-width:0}.voir{display:block;text-align:center}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.vitrine figure,h1 em,.sur i{animation-duration:30s!important}}
 </style>
 </head>
 <body>
+<canvas id="fond" aria-hidden="true"></canvas>
 <div class="bande" aria-hidden="true"><i style="background:var(--android)"></i><i style="background:var(--mac)"></i><i style="background:var(--windows)"></i><i style="background:var(--linux)"></i><i style="background:var(--web)"></i></div>
 
 <div class="c nav">
@@ -264,22 +284,22 @@ dialog[open]{animation:entree .22s ease-out}
 <div class="pied"><ul class="puces"><li class="p-mac" title="Mac"><svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg></li><li class="p-windows" title="Windows"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.7 4.2 21 3v8.5h-9.3zM3 12.7h7.5v7.1L3 18.6zM11.7 12.7H21V21l-9.3-1.3z"/></svg></li><li class="p-linux" title="Linux"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C9.5 2 8 4 8 6.8c0 1.5-.6 2.6-1.6 4C5.2 12.5 4 14.6 4 17c0 2.8 3.4 5 8 5s8-2.2 8-5c0-2.4-1.2-4.5-2.4-6.2-1-1.4-1.6-2.5-1.6-4C16 4 14.5 2 12 2zM12 11.2c-1.9 0-3.2 2.2-3.2 4.9s1.3 4.5 3.2 4.5 3.2-1.8 3.2-4.5-1.3-4.9-3.2-4.9zM10.4 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM13.6 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM10.9 8.9h2.2L12 10.3z"/></svg></li></ul><span class="action"></span></div>
 </article>
 <article class="fiche p-mac" data-nom="MacWiFiSigner" data-p="mac" data-q="mac wi-fi signer macwifisigner pour les développeurs : garde vos propres applis iphone installées en les renouvelant tout seul par le wi-fi. garde tes propres applis iphone signées, toutes seules, par le wi-fi (compte apple gratuit, xcode)">
-<a class="ouvrir" href="#/MacWiFiSigner" aria-label="Voir Mac Wi-Fi Signer"><div class="visuel bandeau"><img src="images/MacWiFiSigner.webp" width="640" height="147" alt="" loading="lazy" decoding="async"></div></a>
+<a class="ouvrir" href="#/MacWiFiSigner" aria-label="Voir Mac Wi-Fi Signer"><div class="visuel"><img src="images/MacWiFiSigner.webp" width="640" height="419" alt="" loading="lazy" decoding="async"></div></a>
 <div class="corps"><h3><a href="#/MacWiFiSigner">Mac Wi-Fi Signer</a></h3><p>Pour les développeurs : garde vos propres applis iPhone installées en les renouvelant tout seul par le Wi-Fi.</p></div>
 <div class="pied"><ul class="puces"><li class="p-mac" title="Mac"><svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg></li></ul><span class="action"></span></div>
 </article>
 <article class="fiche p-linux" data-nom="SaveSteam" data-p="linux" data-q="savesteam savesteam retrouvez et sauvegardez les parties de vos jeux steam sous linux. local web app to browse steam/proton save prefixes and back up game saves">
-<a class="ouvrir" href="#/SaveSteam" aria-label="Voir SaveSteam"><div class="visuel"><img src="images/SaveSteam.webp" width="640" height="349" alt="" loading="lazy" decoding="async"></div></a>
+<a class="ouvrir" href="#/SaveSteam" aria-label="Voir SaveSteam"><div class="visuel"><img src="images/SaveSteam.webp" width="640" height="390" alt="" loading="lazy" decoding="async"></div></a>
 <div class="corps"><h3><a href="#/SaveSteam">SaveSteam</a></h3><p>Retrouvez et sauvegardez les parties de vos jeux Steam sous Linux.</p></div>
 <div class="pied"><ul class="puces"><li class="p-linux" title="Linux"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C9.5 2 8 4 8 6.8c0 1.5-.6 2.6-1.6 4C5.2 12.5 4 14.6 4 17c0 2.8 3.4 5 8 5s8-2.2 8-5c0-2.4-1.2-4.5-2.4-6.2-1-1.4-1.6-2.5-1.6-4C16 4 14.5 2 12 2zM12 11.2c-1.9 0-3.2 2.2-3.2 4.9s1.3 4.5 3.2 4.5 3.2-1.8 3.2-4.5-1.3-4.9-3.2-4.9zM10.4 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM13.6 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM10.9 8.9h2.2L12 10.3z"/></svg></li></ul><span class="action"></span></div>
 </article>
 <article class="fiche p-windows" data-nom="windows-sync-horloge" data-p="windows" data-q="horloge windows windows-sync-horloge windows et linux sur le même pc ? remet windows à l&#x27;heure juste à chaque démarrage. script .bat qui resynchronise automatiquement l&#x27;horloge windows à chaque démarrage (dual boot linux/windows)">
-<a class="ouvrir" href="#/windows-sync-horloge" aria-label="Voir Horloge Windows"><div class="visuel bandeau"><img src="images/windows-sync-horloge.webp" width="640" height="237" alt="" loading="lazy" decoding="async"></div></a>
+<a class="ouvrir" href="#/windows-sync-horloge" aria-label="Voir Horloge Windows"><div class="visuel bandeau"><img src="images/windows-sync-horloge.webp" width="640" height="240" alt="" loading="lazy" decoding="async"></div></a>
 <div class="corps"><h3><a href="#/windows-sync-horloge">Horloge Windows</a></h3><p>Windows et Linux sur le même PC ? Remet Windows à l&#x27;heure juste à chaque démarrage.</p></div>
 <div class="pied"><ul class="puces"><li class="p-windows" title="Windows"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.7 4.2 21 3v8.5h-9.3zM3 12.7h7.5v7.1L3 18.6zM11.7 12.7H21V21l-9.3-1.3z"/></svg></li></ul><span class="action"></span></div>
 </article>
 <article class="fiche p-web" data-nom="TestEcran" data-p="web" data-q="test écran testecran testez votre écran dans le navigateur : pixels morts, couleurs, noirs, fluidité. tester son écran dans le navigateur (fréquence, noirs, gamma, dégradés, pixels morts…) et vérifier ses réglages sous kde wayland">
-<a class="ouvrir" href="#/TestEcran" aria-label="Voir Test Écran"><div class="visuel"><img src="images/TestEcran.webp" width="640" height="349" alt="" loading="lazy" decoding="async"></div></a>
+<a class="ouvrir" href="#/TestEcran" aria-label="Voir Test Écran"><div class="visuel"><img src="images/TestEcran.webp" width="640" height="335" alt="" loading="lazy" decoding="async"></div></a>
 <div class="corps"><h3><a href="#/TestEcran">Test Écran</a></h3><p>Testez votre écran dans le navigateur : pixels morts, couleurs, noirs, fluidité.</p></div>
 <div class="pied"><ul class="puces"><li class="p-web" title="Navigateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg></li></ul><span class="action"></span></div>
 </article>
@@ -456,6 +476,59 @@ window.addEventListener('hashchange',route);
 const ua=navigator.userAgent,auto=/Android/i.test(ua)?'android':/iPhone|iPad/.test(ua)?'':/Windows/i.test(ua)?'windows':/Mac OS X/i.test(ua)?'mac':/Linux/i.test(ua)?'linux':'';
 const b=auto&&choix.find(x=>x.dataset.filtre===auto);if(b)b.click();else maj();
 route();
+})();
+
+/* ---------- Fond animé : lueurs aux couleurs des plateformes et points qui ondulent ----------
+   Suit la souris ou le doigt ; sans souris (téléphone, ou souris immobile), un point invisible se promène. */
+(()=>{
+const cv=document.getElementById('fond'),cx=cv.getContext('2d'),dlg=document.getElementById('panneau');
+const lent=matchMedia('(prefers-reduced-motion: reduce)').matches?.3:1;
+const COUL=[[61,220,132],[138,180,255],[56,189,248],[251,191,36],[244,114,182],[196,181,253]];
+let W=0,H=0,dpr=1,t=0,der=performance.now(),derMvt=-1e9;
+const souris={x:.6,y:.3,vx:.6,vy:.3},vagues=[];
+function taille(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+taille();addEventListener('resize',taille);
+addEventListener('pointermove',e=>{souris.x=e.clientX/W;souris.y=e.clientY/H;derMvt=performance.now()},{passive:true});
+addEventListener('pointerdown',e=>{vagues.push({x:e.clientX,y:e.clientY,t:0});if(vagues.length>4)vagues.shift()},{passive:true});
+const blobs=COUL.map((c,i)=>({c,a:i*1.7,b:i*2.3,v:.05+i*.012,r:.32+(i%3)*.07}));
+function image(now){
+  const dt=Math.min(50,now-der)*lent;der=now;t+=dt/1000;
+  if(document.hidden||dlg&&dlg.open){requestAnimationFrame(image);return}
+  // point suivi : la souris si elle a bougé il y a peu, sinon une promenade lente
+  const libre=now-derMvt>3000,px=libre?.5+.32*Math.sin(t*.23)+.08*Math.sin(t*.71):souris.x,py=libre?.42+.26*Math.sin(t*.31+1)+.06*Math.cos(t*.9):souris.y;
+  souris.vx+=(px-souris.vx)*.05;souris.vy+=(py-souris.vy)*.05;
+  const mx=souris.vx*W,my=souris.vy*H,R=Math.max(W,H);
+  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+  for(const b of blobs){
+    let x=(.5+.42*Math.sin(t*b.v+b.a))*W,y=(.5+.38*Math.cos(t*b.v*1.3+b.b))*H;
+    x+=(mx-x)*.18;y+=(my-y)*.18;
+    const g=cx.createRadialGradient(x,y,0,x,y,R*b.r);
+    g.addColorStop(0,`rgba(${b.c},.13)`);g.addColorStop(1,`rgba(${b.c},0)`);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  }
+  const g=cx.createRadialGradient(mx,my,0,mx,my,R*.22);g.addColorStop(0,'rgba(170,190,255,.10)');g.addColorStop(1,'rgba(170,190,255,0)');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='source-over';
+  // grille de points : une houle lente, plus forte près du point suivi, et les vagues des clics
+  for(const v of vagues)v.t+=dt/1000;
+  while(vagues.length&&vagues[0].t>2.5)vagues.shift();
+  const pas=W<600?24:30,rm=R*.28;
+  for(let y=pas/2;y<H;y+=pas)for(let x=pas/2;x<W;x+=pas){
+    const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy),pres=Math.max(0,1-d/rm);
+    let h=.5+.5*Math.sin(x*.012+y*.016-t*1.1),dep=pres*pres*10;
+    for(const v of vagues){const dv=Math.hypot(x-v.x,y-v.y),front=v.t*420;const k=Math.max(0,1-Math.abs(dv-front)/60)*(1-v.t/2.5);h+=k*1.5;dep+=k*8}
+    const ox=d?dx/d*-dep:0,oy=d?dy/d*-dep:0,a=Math.min(.55,.07+h*.07+pres*.35),s=1+pres*1.2+h*.4;
+    cx.fillStyle=`rgba(190,205,255,${a})`;cx.fillRect(x+ox-s/2,y+oy-s/2,s,s);
+  }
+  requestAnimationFrame(image);
+}
+requestAnimationFrame(image);
+
+// Cartes : apparition au défilement, et une lueur qui suit la souris
+document.documentElement.classList.add('anim');
+const cartes=[...document.querySelectorAll('#liste .fiche, .etape, .choix')];
+const vigie=new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){e.target.style.setProperty('--r',i++%8);e.target.classList.add('vu');vigie.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+for(const c of cartes){c.classList.add('a-voir');vigie.observe(c)}
+for(const f of document.querySelectorAll('#liste .fiche'))f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',e.clientX-r.left+'px');f.style.setProperty('--my',e.clientY-r.top+'px')});
 })();
 </script>
 </body>

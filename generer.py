@@ -28,10 +28,10 @@ ICI = Path(__file__).resolve().parent
 IMAGES = ICI / "images"
 EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium"}
 EN_PREMIER = ["Depot", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
-              "Monivie", "Medifiche", "MesDroits", "DomoTech", "MeloDyx-Desktop", "Carnet"]
+              "Monivie", "Moni-sport", "Medifiche", "MesDroits", "DomoTech", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
-    "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie",
-    "Medifiche": "Médifiche", "Podium": "Moni-vie Podium", "Nutrifood": "NutriFood", "Depot": "Dépôt",
+    "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie", "Moni-sport": "Moni-sport",
+    "Medifiche": "Médifiche", "Podium": "Moni-sport Podium", "Nutrifood": "NutriFood", "Depot": "Dépôt",
     "HyperOuieCloudIIIBazzite": "HyperOuïe", "windows-sync-horloge": "Horloge Windows",
     "MacWiFiSigner": "Mac Wi-Fi Signer", "SansGoogle": "Sans Google", "TestEcran": "Test Écran",
     "BazziteAutoUpdater": "Bazzite Auto Updater", "MesDroits": "Mes Droits",
@@ -49,6 +49,7 @@ SIMPLE = {
     "Fichiers": "Retrouvez, rangez et faites le ménage dans les fichiers du téléphone, avec une corbeille et un coffre-fort protégé.",
     "Calendrimoi": "Un agenda qui marche sans Internet : écrivez « dentiste mardi 14h » et le rendez-vous est créé. Avec widgets et synchro Google, Proton ou Apple.",
     "Monivie": "Toutes vos mesures de santé au même endroit (tension, poids, sommeil, pas…) et un rapport PDF à montrer au médecin.",
+    "Moni-sport": "Enregistrez vos sorties au GPS (course, rando, vélo…), trouvez les itinéraires et lieux de sport autour de vous, suivez vos parcours. Sans compte.",
     "Medifiche": "Un pilulier qui rappelle l'heure des médicaments, un journal pour noter comment vous allez, et une fiche claire pour le médecin.",
     "MesDroits": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.",
     "DomoTech": "Sauvegardez les photos et les données du téléphone Android sur votre ordinateur, par le Wi-Fi, en sécurité.",
@@ -70,7 +71,7 @@ SIMPLE = {
     "HyperOuieCloudIIIBazzite": "Réglez le casque HyperX Cloud III sous Linux : égaliseur, son 3D, micro.",
     "DoomLauncher": "Jouez à DOOM sous Linux : choisissez l'épisode et les mods dans une fenêtre simple.",
     "BazziteAutoUpdater": "Met à jour, redémarre et éteint votre PC Bazzite tout seul, aux heures choisies.",
-    "Podium": "Le classement en ligne de Moni-vie : seulement vos totaux du jour (km, dénivelé, sorties) sous un pseudo, jamais vos trajets.",
+    "Podium": "Le classement en ligne de Moni-sport : seulement vos totaux du jour (km, dénivelé, sorties) sous un pseudo, jamais vos trajets.",
     "NASBox": "Transformez un Mac en serveur multimédia pour la maison (films, musique, sauvegardes) et gérez-le depuis un autre Mac.",
     "windows-sync-horloge": "Windows et Linux sur le même PC ? Remet Windows à l'heure juste à chaque démarrage.",
 }

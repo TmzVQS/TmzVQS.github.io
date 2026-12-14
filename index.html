@@ -491,7 +491,10 @@ const s={x:0,y:0,cx:0,cy:0,force:0};
 function taille(){const dpr=Math.min(devicePixelRatio||1,1.5);l=innerWidth;h=innerHeight;cv.width=Math.round(l*dpr);cv.height=Math.round(h*dpr);cx.setTransform(dpr,0,0,dpr,0,0);s.cx=s.cx||l*.6;s.cy=s.cy||h*.4}
 taille();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(taille,150)});
 const suivre=e=>{s.x=e.clientX;s.y=e.clientY;derMvt=performance.now()};
-addEventListener('pointermove',suivre,{passive:true});addEventListener('pointerdown',suivre,{passive:true});
+addEventListener('pointermove',suivre,{passive:true});
+// un clic ou un toucher lance une onde circulaire qui soulève les lignes en s'éloignant
+const ondes=[];
+addEventListener('pointerdown',e=>{suivre(e);ondes.push({x:e.clientX,y:e.clientY,t:0});if(ondes.length>4)ondes.shift()},{passive:true});
 function image(now){
   requestAnimationFrame(image);
   if(document.hidden||dlg&&dlg.open){der=now;return}
@@ -502,22 +505,31 @@ function image(now){
   s.cx+=(px-s.cx)*.06;s.cy+=(py-s.cy)*.06;s.force+=((libre?.65:1)-s.force)*.04;
   lueur.style.transform=`translate3d(${s.cx|0}px,${s.cy|0}px,0)`;
   const teinte=250+(s.cx/l)*80,pas=Math.max(14,l/80);
+  for(const o of ondes)o.t+=dt;
+  while(ondes.length&&ondes[0].t>2.2)ondes.shift();
   cx.clearRect(0,0,l,h);cx.lineWidth=1.4;
+  const vit=Math.max(l,h)*.36; // vitesse de l'onde : plus lente sur petit écran
+  const eclat=ondes.reduce((m,o)=>Math.max(m,.18*(1-o.t/2.2)),0);
   for(let i=0;i<NB;i++){
     const base=h*(.08+.86*i/(NB-1)),amp=10+6*Math.sin(i*1.7);
     const g=cx.createLinearGradient(0,0,l,0);
     g.addColorStop(0,`hsl(${teinte-40} 90% 70% / 0)`);
-    g.addColorStop(.5,`hsl(${teinte+i*4} 90% 72% / ${.24+.1*Math.sin(t*.8+i)})`);
+    g.addColorStop(.5,`hsl(${teinte+i*4} 90% 72% / ${.24+.1*Math.sin(t*.8+i)+eclat})`);
     g.addColorStop(1,`hsl(${teinte+40} 90% 70% / 0)`);
     cx.strokeStyle=g;cx.beginPath();
     for(let x=-pas;x<=l+pas;x+=pas){
       let y=base+amp*Math.sin(x*.006+t*.9+i*.55)+amp*.5*Math.sin(x*.013-t*.6+i);
       const dx=x-s.cx,dy=base-s.cy,d2=dx*dx+dy*dy*2.2;
       if(d2<160000)y+=s.force*60*Math.exp(-d2/26000)*Math.sin(dx*.03-t*4);
+      for(const o of ondes){const ox=x-o.x,oy=base-o.y,d=Math.sqrt(ox*ox+oy*oy),front=o.t*vit,e=d-front;
+        if(e>-90&&e<90){const k=(1-o.t/2.2);y+=k*k*34*Math.exp(-e*e/1800)*Math.sin(e*.07)*(oy<0?-1:1)}}
       x===-pas?cx.moveTo(x,y):cx.lineTo(x,y);
     }
     cx.stroke();
   }
+  // anneau lumineux qui accompagne chaque onde
+  for(const o of ondes){const k=1-o.t/2.2,r=o.t*vit;cx.lineWidth=2+6*k;cx.strokeStyle=`hsl(${teinte+20} 95% 75% / ${.32*k*k})`;
+    cx.beginPath();cx.arc(o.x,o.y,r,0,Math.PI*2);cx.stroke()}
 }
 requestAnimationFrame(image);
 

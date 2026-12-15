@@ -1,2 +1,2 @@
-Nunito Sans, Righteous et Yellowtail : polices sous licence SIL Open Font License 1.1
+Nunito Sans, Righteous, Yellowtail et VT323 : polices sous licence SIL Open Font License 1.1
 (https://openfontlicense.org), récupérées sur Google Fonts (sous-ensemble latin, woff2).

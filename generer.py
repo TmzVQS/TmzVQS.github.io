@@ -317,14 +317,21 @@ def fiche(d: dict, infos: dict) -> str:
 
 
 def musiques() -> dict:
-    """Les musiques d'ambiance déposées dans musique/ : jour, soir et nuit (.m4a, .mp3, .ogg ou .opus).
-    Sans fichier, le bouton du son n'apparaît pas ; s'il en manque, le site prend celle du jour."""
+    """Les musiques d'ambiance déposées dans musique/ : jour, soir et nuit (.m4a, .mp3, .ogg ou .opus),
+    avec titre et artiste pris dans musique/infos.json (affichés et crédités dans le bipeur).
+    Sans fichier, le bipeur n'apparaît pas ; s'il en manque, le site prend celle du jour."""
+    import hashlib
+    dossier = ICI / "musique"
+    infos = json.loads((dossier / "infos.json").read_text(encoding="utf-8")) if (dossier / "infos.json").exists() else {}
     trouve = {}
     for moment in ("jour", "soir", "nuit"):
         for ext in ("m4a", "mp3", "ogg", "opus"):
-            f = ICI / "musique" / f"{moment}.{ext}"
+            f = dossier / f"{moment}.{ext}"
             if f.exists():
-                trouve[moment] = f"musique/{f.name}?v={int(f.stat().st_mtime)}"
+                empreinte = hashlib.sha1(f.read_bytes()).hexdigest()[:8]   # stable d'un déploiement à l'autre
+                i = infos.get(moment, {})
+                trouve[moment] = {"src": f"musique/{f.name}?v={empreinte}", "titre": i.get("titre") or moment.capitalize(),
+                                  "artiste": i.get("artiste", "")}
                 break
     return trouve
 
@@ -359,7 +366,7 @@ def main() -> None:
             .replace("{{PROJETS}}", "\n".join(fiches))
             .replace("{{CHOIX}}", boutons)
             .replace("{{DONNEES}}", json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"))
-            .replace("{{MUSIQUE}}", json.dumps(musiques()))
+            .replace("{{MUSIQUE}}", json.dumps(musiques(), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{{NB}}", str(len(tous)))
             .replace("{{DATE}}", datetime.now(timezone.utc).strftime("%d/%m/%Y")))
     (ICI / "index.html").write_text(page, encoding="utf-8")

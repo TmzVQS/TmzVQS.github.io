@@ -39,7 +39,7 @@ svg{display:block}
 
 /* ---------- Haut : coucher de soleil, palmiers, vagues ---------- */
 .ciel{--texte:#2B2340;--doux:#5A5170;--carte:#fff;--ombre:#2B2340;--puce:rgb(255 255 255/.55);--h1-ombre:4px 4px 0 #34C3C9,8px 8px 0 #FF3D8B;--palme:#2B2340;--palme-trait:transparent;--mer:#34C3C9;--sable:#FFC98A;--reflet:#8BE3E6;
-position:relative;overflow:hidden;min-height:620px;padding-bottom:130px;color:var(--texte);cursor:pointer;background:linear-gradient(#FFD3E2 0%,#FFB3C9 40%,#FF9E8A 72%,#FFC98A 100%)}
+position:relative;overflow:hidden;min-height:640px;padding-bottom:160px;color:var(--texte);cursor:pointer;background:linear-gradient(#FFD3E2 0%,#FFB3C9 40%,#FF9E8A 72%,#FFC98A 100%)}
 .ciel[data-phase=soir]{--texte:#FFF6EF;--doux:#FBE3EE;--carte:#3B1F55;--ombre:#FF3D8B;--puce:rgb(255 255 255/.16);--h1-ombre:4px 4px 0 #FF3D8B,8px 8px 0 #5B2A6E;--palme:#2A1238;--mer:#2C7FA0;--sable:#F08A5D;--reflet:#FFB38A}
 .ciel[data-phase=nuit]{--texte:#FFF6EF;--doux:#D9CCF0;--carte:#1E1736;--ombre:#34C3C9;--puce:rgb(255 255 255/.1);--h1-ombre:0 0 14px rgb(255 61 139/.7),4px 4px 0 #FF3D8B,8px 8px 0 #34C3C9;--palme:#0B0624;--palme-trait:#FF3D8B;--mer:#120C33;--sable:#3A1650;--reflet:#FF3D8B}
 .ciel .hero,.ciel .hero *{cursor:auto}.ciel a,.ciel button{cursor:pointer}
@@ -67,11 +67,11 @@ position:relative;overflow:hidden;min-height:620px;padding-bottom:130px;color:va
 .ciel[data-phase=soir] .soleil{transform:translateY(170px);background-color:#FF8A4C}
 .ciel[data-phase=nuit] .soleil{transform:translateY(460px);background-color:#FF5A3C;opacity:0;transition:transform 3s cubic-bezier(.45,0,.2,1),background-color 3s,opacity 1s 2s}
 @keyframes leve{from{transform:translateY(120px);opacity:0}}
-.palmier{position:absolute;bottom:80px;pointer-events:none;fill:var(--palme);stroke:var(--palme-trait);stroke-width:1.6;transform-origin:50% 100%;transform:rotate(var(--vent,0deg));transition:fill 2s,stroke 2s}
+.palmier{position:absolute;bottom:112px;pointer-events:none;fill:var(--palme);stroke:var(--palme-trait);stroke-width:1.6;transform-origin:50% 100%;transform:rotate(var(--vent,0deg));transition:fill 2s,stroke 2s}
 .palmier g{transform-origin:50% 100%;animation:palme 5s ease-in-out infinite}
 .palmier.p1{right:2%;width:190px;height:380px}.palmier.p2{right:14%;width:130px;height:260px}.palmier.p2 g{animation-delay:-2s;animation-duration:6s}
 @keyframes palme{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
-.mer{position:absolute;left:0;bottom:0;width:100%;height:110px;cursor:crosshair;touch-action:pan-y}
+.mer{position:absolute;left:0;bottom:0;width:100%;height:140px;cursor:crosshair;touch-action:pan-y}
 @keyframes reflet{50%{opacity:.4;transform:scaleX(.9)}}
 .hero{position:relative;z-index:2;padding-top:1.5rem}
 .sur{display:table;background:var(--puce)!important;margin:0 0 .6rem;font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;background:rgb(255 255 255/.55);padding:.3rem .75rem;border-radius:4px;transition:background .8s,color .8s}
@@ -97,7 +97,7 @@ h1{margin-top:.5rem;max-width:13ch;font-size:clamp(2.6rem,5.4vw,4.3rem);line-hei
 @keyframes gonfle{40%{transform:scale(1.1)}70%{transform:scale(.97)}}
 .promesses li{position:relative;font-size:.9rem;font-weight:800;padding:.35rem .8rem;border-radius:4px;background:var(--carte);color:var(--texte);box-shadow:3px 3px 0 var(--ombre);cursor:default;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
 
-.indice{position:absolute;z-index:3;right:max(1rem,calc((100% - 1200px)/2));bottom:122px;border:0;background:none;padding:.3rem .2rem;font:1.6rem/1 var(--script);color:var(--texte);opacity:.8;cursor:pointer;transform:rotate(-4deg);transition:color .8s,opacity .3s;animation:invite 3s ease-in-out infinite}
+.indice{position:absolute;z-index:3;right:max(1rem,calc((100% - 1200px)/2));bottom:150px;border:0;background:none;padding:.3rem .2rem;font:1.6rem/1 var(--script);color:var(--texte);opacity:.8;cursor:pointer;transform:rotate(-4deg);transition:color .8s,opacity .3s;animation:invite 3s ease-in-out infinite}
 .indice:hover{opacity:1}
 @keyframes invite{50%{transform:rotate(-4deg) translateY(-5px)}}
 .theme{display:grid;place-items:center;width:40px;height:40px;margin-left:.3rem;border:2px solid var(--texte);border-radius:4px;background:var(--puce);color:var(--texte);cursor:pointer;transition:color .8s,border-color .8s,background .8s}
@@ -234,8 +234,8 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
 .choix[aria-pressed=true] .ico{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.7)}}
 @media (max-width:980px){.soleil{margin-left:60px;width:220px;height:220px;top:200px}.palmier.p2{display:none}.etapes{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.ciel{min-height:0;padding-bottom:110px}.soleil{left:auto;right:-60px;margin:0;top:90px;width:180px;height:180px;opacity:.85}.palmier.p1{display:none}
-.nav nav a:not([href^="https"]){display:none}.indice{bottom:112px;font-size:1.3rem}.lune{right:12%;top:80px;width:64px;height:64px}.hero>.intro{font-size:1.02rem}
+@media (max-width:640px){.ciel{min-height:0;padding-bottom:160px}.soleil{left:auto;right:-60px;margin:0;top:90px;width:180px;height:180px;opacity:.85}.palmier.p1{display:none}
+.nav nav a:not([href^="https"]){display:none}.indice{bottom:146px;font-size:1.3rem}.lune{right:12%;top:80px;width:64px;height:64px}.hero>.intro{font-size:1.02rem}
 .choix-grille{gap:.6rem}.choix{padding:.55rem .85rem}.choix .ico{display:none}
 .etapes{grid-template-columns:1fr}.aide{padding:2rem 1.2rem 1.4rem}.entete,.md{padding-inline:1.1rem}
 .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.fiche{padding:8px;min-width:0}.fiche::after{display:none}.visuel{height:120px}.corps{padding:.6rem .2rem .2rem}.corps h3{font-size:1.1rem}.corps p{-webkit-line-clamp:2;font-size:.86rem}
@@ -570,8 +570,8 @@ ciel.querySelectorAll('.etoiles i').forEach(el=>{const o=[];for(let i=0;i<45;i++
 /* ---------- La mer : une houle, et une surface qui se creuse et ondule sous la souris ----------
    Une rangée de colonnes d'eau reliées par des ressorts : une poussée se propage de part et d'autre,
    rebondit et s'amortit. Dessin à 30 images/s, arrêté quand le haut de page n'est plus visible. */
-const cv=ciel.querySelector('.mer'),cx=cv.getContext('2d'),PAS=8,BASE=30;
-const PAL={jour:{h:'#3FCAD0',b:'#1B93A3',r:'#A6EEF0',c:'#F2FFFF'},soir:{h:'#3A86A8',b:'#1D3F6B',r:'#FFB38A',c:'#FFD9BF'},nuit:{h:'#20175A',b:'#0A0624',r:'#FF3D8B',c:'#FF8DC0'}};
+const cv=ciel.querySelector('.mer'),cx=cv.getContext('2d'),PAS=8,BASE=46;
+const PAL={jour:{h:'#3FCAD0',b:'#1B93A3',r:'#A6EEF0',c:'#F2FFFF',s:'#FFC98A',m:'#EDAE72'},soir:{h:'#3A86A8',b:'#1D3F6B',r:'#FFB38A',c:'#FFD9BF',s:'#F29A62',m:'#D27A4E'},nuit:{h:'#20175A',b:'#0A0624',r:'#FF3D8B',c:'#FF8DC0',s:'#3E1A55',m:'#2C1044'}};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
 melange=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
 let W=0,H=0,N=0,hau,vit,gD,dD,dep={},arr={},t0=-1e9,DUREE=calme?0:2600;
@@ -586,19 +586,25 @@ function avancer(){
   for(let p=0;p<4;p++){
     for(let i=0;i<N;i++){gD[i]=i>0?.22*(hau[i]-hau[i-1]):0;dD[i]=i<N-1?.22*(hau[i]-hau[i+1]):0;if(i>0)vit[i-1]+=gD[i];if(i<N-1)vit[i+1]+=dD[i]}
     for(let i=0;i<N;i++){if(i>0)hau[i-1]+=gD[i];if(i<N-1)hau[i+1]+=dD[i]}}
-  for(let i=0;i<N;i++)hau[i]=Math.max(-22,Math.min(22,hau[i]))}
-const surface=(i,t)=>BASE+5*Math.sin(i*PAS*.009-t*1.5)+2.5*Math.sin(i*PAS*.023+t*1.1)+hau[i];
+  for(let i=0;i<N;i++)hau[i]=Math.max(-28,Math.min(28,hau[i]))}
+const houle=(i,t)=>9*Math.sin(i*PAS*.008-t*1.3)+4.5*Math.sin(i*PAS*.021+t*1.05)+2*Math.sin(i*PAS*.047-t*2.2),
+surface=(i,t)=>BASE+houle(i,t)+hau[i];
 function trait(t,dy,part,larg,alpha,c){cx.beginPath();for(let i=0;i<N;i++){const x=(i-1)*PAS,y=BASE+dy+(surface(i,t)-BASE)*part;i?cx.lineTo(x,y):cx.moveTo(x,y)}
   cx.lineWidth=larg;cx.strokeStyle=`rgb(${c}/${alpha})`;cx.stroke()}
 function dessiner(now){
   const t=now/1000,k=DUREE?Math.min(1,(now-t0)/DUREE):1,C={};for(const c in arr)C[c]=melange(dep[c],arr[c],k).join(' ');
   cx.clearRect(0,0,W,H);
+  // la plage : une bande de sable au bord légèrement ondulé, puis le sable mouillé que la mer vient lécher
+  cx.beginPath();cx.moveTo(-PAS,H);for(let x=-PAS;x<=W+PAS;x+=24)cx.lineTo(x,4+3*Math.sin(x*.004)+1.5*Math.sin(x*.013));
+  cx.lineTo(W+PAS,H);cx.closePath();cx.fillStyle=`rgb(${C.s})`;cx.fill();
+  cx.beginPath();for(let i=0;i<N;i++){const x=(i-1)*PAS,y=BASE-9+houle(i,t-.35)*.8+hau[i]*.5;i?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.lineTo(W+PAS,H);cx.lineTo(-PAS,H);cx.closePath();cx.fillStyle=`rgb(${C.m})`;cx.fill();
   cx.beginPath();for(let i=0;i<N;i++){const x=(i-1)*PAS,y=surface(i,t);i?cx.lineTo(x,y):cx.moveTo(x,y)}
   cx.lineTo(W+PAS,H);cx.lineTo(-PAS,H);cx.closePath();
   const g=cx.createLinearGradient(0,BASE-10,0,H);g.addColorStop(0,`rgb(${C.h})`);g.addColorStop(1,`rgb(${C.b})`);cx.fillStyle=g;cx.fill();
-  trait(t,0,1,2.5,.85,C.c);                                   // crête
-  trait(t,30,.45,4,.55+.2*Math.sin(t*1.3),C.r);              // reflets
-  trait(t,52,.25,2.5,.45+.2*Math.sin(t*1.7+2),C.r);
+  trait(t,0,1,3,.9,C.c);                                   // crête
+  trait(t,34,.45,4,.55+.2*Math.sin(t*1.3),C.r);              // reflets
+  trait(t,58,.25,2.5,.45+.2*Math.sin(t*1.7+2),C.r);
 }
 taille();ciel.classList.add('instant');aller(moment,false);requestAnimationFrame(()=>requestAnimationFrame(()=>ciel.classList.remove('instant')));
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{taille();if(!enCours)dessiner(performance.now())},150)});

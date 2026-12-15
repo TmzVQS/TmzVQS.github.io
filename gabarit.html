@@ -43,7 +43,7 @@ svg{display:block}
 position:relative;overflow:hidden;min-height:640px;padding-bottom:160px;color:var(--texte);cursor:pointer;background:linear-gradient(#FFD3E2 0%,#FFB3C9 40%,#FF9E8A 72%,#FFC98A 100%)}
 .ciel[data-phase=soir]{--texte:#FFF6EF;--doux:#FBE3EE;--carte:#3B1F55;--ombre:#FF3D8B;--puce:rgb(255 255 255/.16);--h1-ombre:4px 4px 0 #FF3D8B,8px 8px 0 #5B2A6E;--palme:#2A1238;--mer:#2C7FA0;--sable:#F08A5D;--reflet:#FFB38A}
 .ciel[data-phase=nuit]{--texte:#FFF6EF;--doux:#D9CCF0;--carte:#1E1736;--ombre:#34C3C9;--puce:rgb(255 255 255/.1);--h1-ombre:0 0 14px rgb(255 61 139/.7),4px 4px 0 #FF3D8B,8px 8px 0 #34C3C9;--palme:#0B0624;--palme-trait:#FF3D8B;--mer:#120C33;--sable:#3A1650;--reflet:#FF3D8B}
-.ciel .hero,.ciel .hero *{cursor:auto}.ciel a,.ciel button{cursor:pointer}
+.ciel a,.ciel button{cursor:pointer}
 .voile{position:absolute;inset:0;opacity:0;transition:opacity 2.5s ease;pointer-events:none}
 .voile.soir{background:linear-gradient(#3E1F5C 0%,#8E3A78 42%,#F0646B 72%,#FFA65C 100%)}
 .voile.nuit{background:linear-gradient(#07041A 0%,#1A0B3D 50%,#3D1257 80%,#5A1A5E 100%)}
@@ -260,7 +260,7 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:scale(.7)}}
 @media (max-width:980px){.soleil{margin-left:60px;width:220px;height:220px;top:200px}.palmier.p2{display:none}.etapes{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.ciel{min-height:0;padding-bottom:205px}.soleil{left:auto;right:-60px;margin:0;top:90px;width:180px;height:180px;opacity:.85}.palmier.p1{display:none}
-.nav nav a:not([href^="https"]){display:none}.pager{left:10px;bottom:10px;padding:8px}.pager .ecran{width:150px;font-size:18px}.pager .ligne2{font-size:16px}.indice{bottom:150px;font-size:1.3rem}footer{padding-bottom:7rem}.pager.cache{transform:translateY(140%)}.lune{right:4%;top:148px;width:54px;height:54px}.ciel[data-phase=soir] .soleil{transform:translateY(370px)}.hero>.intro{font-size:1.02rem}
+.nav nav a:not([href^="https"]){display:none}.pager{left:10px;bottom:10px;padding:8px}.pager .ecran{width:150px;font-size:18px}.pager .ligne2{font-size:16px}.indice{bottom:150px;font-size:1.3rem}footer{padding-bottom:7rem}.lune{right:4%;top:148px;width:54px;height:54px}.ciel[data-phase=soir] .soleil{transform:translateY(370px)}.hero>.intro{font-size:1.02rem}
 .choix-grille{gap:.6rem}.choix{padding:.55rem .85rem}.choix .ico{display:none}
 .etapes{grid-template-columns:1fr}.aide{padding:2rem 1.2rem 1.4rem}.entete,.md{padding-inline:1.1rem}
 .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.fiche{padding:8px;min-width:0}.fiche::after{display:none}.visuel{height:120px}.corps{padding:.6rem .2rem .2rem}.corps h3{font-size:1.1rem}.corps p{-webkit-line-clamp:2;font-size:.86rem}
@@ -447,10 +447,6 @@ function majPager(m){if(!pager||!infos(m))return;const i=infos(m),t=credit(i);
   pager.querySelector('.moment-lcd').textContent=m;
   pager.setAttribute('aria-label',(actif?'Couper la musique : ':'Écouter la musique : ')+(i.artiste?i.artiste+', ':'')+i.titre);tic()}
 if(Object.keys(MUS).length&&pager){pager.hidden=false;
-  // sur téléphone, le bipeur s'efface quand on descend dans la page et revient dès qu'on remonte
-  const petit=matchMedia('(max-width:640px)');let dy=scrollY,att=0;
-  addEventListener('scroll',()=>{if(att)return;att=requestAnimationFrame(()=>{att=0;const y=scrollY;
-    if(petit.matches&&Math.abs(y-dy)>6){pager.classList.toggle('cache',y>dy&&y>200&&y<document.documentElement.scrollHeight-innerHeight-40);dy=y}})},{passive:true});
   pager.addEventListener('click',()=>{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();
     actif=!actif;pager.setAttribute('aria-pressed',actif);jouer(moment);majPager(moment);
     clearInterval(horloge);if(actif)horloge=setInterval(tic,500)})}
@@ -465,7 +461,7 @@ function aller(m,garder){
 }
 const suite=()=>aller(PH[(PH.indexOf(moment)+1)%3],true);
 bouton.addEventListener('click',suite);indice.addEventListener('click',suite);
-ciel.addEventListener('click',e=>{if(e.target.closest('a,button,input,h1,p,li,.mer')||getSelection().toString())return;suite()});
+ciel.addEventListener('click',e=>{if(e.target.closest('a,button,input,.mer')||getSelection().toString())return;suite()});
 
 // étoiles : deux calques de points dessinés une seule fois (ombres portées), qui scintillent en alternance
 ciel.querySelectorAll('.etoiles i').forEach(el=>{const o=[];for(let i=0;i<45;i++)

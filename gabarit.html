@@ -7,7 +7,7 @@
 <meta name="description" content="Des applis gratuites pour téléphone Android, Mac, Windows et Linux. Sans publicité, sans compte, vos données restent chez vous.">
 <link rel="preload" href="polices/righteous.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"clair")</script>
+<script>(()=>{let m=localStorage.getItem("moment");if(!["jour","soir","nuit"].includes(m))m=matchMedia("(prefers-color-scheme: dark)").matches?"nuit":"jour";document.documentElement.dataset.theme={jour:"clair",soir:"soir",nuit:"sombre"}[m]})()</script>
 <meta name="theme-color" content="#FFB3C9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232B2340'/%3E%3Cpath d='M5 16a11 11 0 0 1 22 0z' fill='%23FF8DB8'/%3E%3Cpath d='M5.6 19h20.8M7.2 22.5h17.6M10 26h12' stroke='%2334C3C9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -18,17 +18,18 @@
 --android:#34C3C9;--mac:#FF8DB8;--windows:#8EB1FF;--linux:#FFB45C;--web:#C9A0FF;--tout:#2B2340;--ombre:#2B2340;--aide:#2B2340;--bouton:#0B6E78;--puce:rgb(255 255 255/.55);--recherche-icone:%232B2340;
 --titre:Righteous,"Nunito Sans",system-ui,sans-serif;--script:Yellowtail,cursive;color-scheme:light}
 /* Mode sombre : ambiance néon */
-[data-theme=sombre]{--fond:#140F24;--carte:#1E1736;--texte:#F3EAFE;--doux:#C9BCE0;--pale:#A99CC2;--bord:#3A2E5C;--lien:#5EE6EE;--rose-f:#FF7FB0;--tout:#FFF6EF;--ombre:#FF3D8B;--aide:#0D0919;color-scheme:dark}
-[data-theme=sombre] .fiche{box-shadow:0 0 0 1px var(--bord)}
-[data-theme=sombre] .fiche:hover{box-shadow:0 0 0 1px var(--rose),0 0 28px -6px var(--rose)}
-[data-theme=sombre] .choix{box-shadow:4px 4px 0 var(--c),0 0 18px -8px var(--c)}
-[data-theme=sombre] .outils h2,[data-theme=sombre] .entete h2,[data-theme=sombre] .aide h2{text-shadow:0 0 14px rgb(255 61 139/.55)}
-[data-theme=sombre] .aide{box-shadow:0 0 0 1px var(--bord)}
-[data-theme=sombre] .mini{box-shadow:0 0 14px -4px #34C3C9}
-[data-theme=sombre] .recherche{box-shadow:3px 3px 0 var(--turquoise),0 0 16px -6px var(--turquoise)}
+[data-theme=sombre]{--fond:#140F24;--carte:#1E1736;--texte:#F3EAFE;--doux:#C9BCE0;--pale:#A99CC2;--bord:#3A2E5C;--lien:#5EE6EE;--rose-f:#FF7FB0;--tout:#FFF6EF;--ombre:#FF3D8B;--aide:#0D0919;--lueur:#FF3D8B;color-scheme:dark}
+[data-theme=soir]{--fond:#2A1B3D;--carte:#3A2652;--texte:#FFF1EA;--doux:#E7D0DF;--pale:#C9AFC8;--bord:#56396B;--lien:#FFB38A;--rose-f:#FF9EC4;--tout:#FFF1EA;--ombre:#FF8A5B;--aide:#1E1230;--lueur:#FF8A5B;color-scheme:dark}
+:is([data-theme=sombre],[data-theme=soir]) .fiche{box-shadow:0 0 0 1px var(--bord)}
+:is([data-theme=sombre],[data-theme=soir]) .fiche:hover{box-shadow:0 0 0 1px var(--lueur),0 0 28px -6px var(--lueur)}
+:is([data-theme=sombre],[data-theme=soir]) .choix{box-shadow:4px 4px 0 var(--c),0 0 18px -8px var(--c)}
+:is([data-theme=sombre],[data-theme=soir]) .outils h2,:is([data-theme=sombre],[data-theme=soir]) .entete h2,:is([data-theme=sombre],[data-theme=soir]) .aide h2{text-shadow:0 0 14px color-mix(in srgb,var(--lueur) 60%,transparent)}
+:is([data-theme=sombre],[data-theme=soir]) .aide{box-shadow:0 0 0 1px var(--bord)}
+:is([data-theme=sombre],[data-theme=soir]) .mini{box-shadow:0 0 14px -4px #34C3C9}
+:is([data-theme=sombre],[data-theme=soir]) .recherche{box-shadow:3px 3px 0 var(--turquoise),0 0 16px -6px var(--turquoise)}
 *{box-sizing:border-box}
 html{background:var(--fond)}
-body{margin:0;font:16px/1.55 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:var(--fond);-webkit-font-smoothing:antialiased}
+body{transition:background-color 2s,color 2s;margin:0;font:16px/1.55 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:var(--fond);-webkit-font-smoothing:antialiased}
 body:has(dialog[open]){overflow:hidden}
 a{color:var(--lien)}a:hover{color:var(--rose-f)}
 .c{width:min(1200px,100% - 2rem);margin-inline:auto}
@@ -66,20 +67,11 @@ position:relative;overflow:hidden;min-height:620px;padding-bottom:130px;color:va
 .ciel[data-phase=soir] .soleil{transform:translateY(170px);background-color:#FF8A4C}
 .ciel[data-phase=nuit] .soleil{transform:translateY(460px);background-color:#FF5A3C;opacity:0;transition:transform 3s cubic-bezier(.45,0,.2,1),background-color 3s,opacity 1s 2s}
 @keyframes leve{from{transform:translateY(120px);opacity:0}}
-.palmier{position:absolute;bottom:80px;fill:var(--palme);stroke:var(--palme-trait);stroke-width:1.6;transform-origin:50% 100%;transform:rotate(var(--vent,0deg));transition:fill 2s,stroke 2s}
+.palmier{position:absolute;bottom:80px;pointer-events:none;fill:var(--palme);stroke:var(--palme-trait);stroke-width:1.6;transform-origin:50% 100%;transform:rotate(var(--vent,0deg));transition:fill 2s,stroke 2s}
 .palmier g{transform-origin:50% 100%;animation:palme 5s ease-in-out infinite}
 .palmier.p1{right:2%;width:190px;height:380px}.palmier.p2{right:14%;width:130px;height:260px}.palmier.p2 g{animation-delay:-2s;animation-duration:6s}
 @keyframes palme{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
-.mer{position:absolute;left:0;right:0;bottom:0;height:100px;overflow:hidden;background:var(--mer);transition:background-color 2.5s;cursor:crosshair}
-.mer path{fill:var(--sable);transition:fill 2.5s}
-.mer svg{position:absolute;top:0;left:0;width:200%;height:40px;animation:vague 9s linear infinite}
-.mer i{position:absolute;left:0;right:0;height:5px;background:var(--reflet);transition:background-color 2.5s;animation:reflet 4s ease-in-out infinite}
-.rond{position:absolute;width:70px;height:18px;margin:-9px 0 0 -35px;border:2px solid var(--reflet);border-radius:50%;pointer-events:none;animation:rond 1.1s ease-out forwards}
-.rond.grand{animation-duration:1.6s;border-width:3px}
-@keyframes rond{from{transform:scale(.15);opacity:.95}to{transform:scale(2.4);opacity:0}}
-.rond.grand{animation-name:rond-grand}@keyframes rond-grand{from{transform:scale(.15);opacity:1}to{transform:scale(4.5);opacity:0}}
-.mer i:nth-of-type(1){top:50px}.mer i:nth-of-type(2){top:70px;height:3px;animation-delay:-2s}
-@keyframes vague{to{transform:translateX(-50%)}}
+.mer{position:absolute;left:0;bottom:0;width:100%;height:110px;cursor:crosshair;touch-action:pan-y}
 @keyframes reflet{50%{opacity:.4;transform:scaleX(.9)}}
 .hero{position:relative;z-index:2;padding-top:1.5rem}
 .sur{display:table;background:var(--puce)!important;margin:0 0 .6rem;font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;background:rgb(255 255 255/.55);padding:.3rem .75rem;border-radius:4px;transition:background .8s,color .8s}
@@ -105,11 +97,12 @@ h1{margin-top:.5rem;max-width:13ch;font-size:clamp(2.6rem,5.4vw,4.3rem);line-hei
 @keyframes gonfle{40%{transform:scale(1.1)}70%{transform:scale(.97)}}
 .promesses li{position:relative;font-size:.9rem;font-weight:800;padding:.35rem .8rem;border-radius:4px;background:var(--carte);color:var(--texte);box-shadow:3px 3px 0 var(--ombre);cursor:default;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
 
-.temps{position:absolute;z-index:3;right:max(1rem,calc((100% - 1200px)/2));bottom:118px;display:inline-flex;align-items:center;gap:.45rem;font:.92rem var(--titre);color:var(--texte);background:var(--puce);border:2px solid var(--texte);border-radius:4px;padding:.45rem .8rem;transition:color .8s,border-color .8s,background .8s}
-.temps:hover{background:var(--carte)}.temps svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.indice{position:absolute;z-index:3;right:max(1rem,calc((100% - 1200px)/2));bottom:122px;border:0;background:none;padding:.3rem .2rem;font:1.6rem/1 var(--script);color:var(--texte);opacity:.8;cursor:pointer;transform:rotate(-4deg);transition:color .8s,opacity .3s;animation:invite 3s ease-in-out infinite}
+.indice:hover{opacity:1}
+@keyframes invite{50%{transform:rotate(-4deg) translateY(-5px)}}
 .theme{display:grid;place-items:center;width:40px;height:40px;margin-left:.3rem;border:2px solid var(--texte);border-radius:4px;background:var(--puce);color:var(--texte);cursor:pointer;transition:color .8s,border-color .8s,background .8s}
 .theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.theme .lune-i,[data-theme=sombre] .theme .soleil-i{display:none}[data-theme=sombre] .theme .lune-i{display:block}
+.theme svg{display:none}[data-theme=clair] .theme .soleil-i,[data-theme=soir] .theme .couchant-i,[data-theme=sombre] .theme .lune-i{display:block}
 .ciel.instant,.ciel.instant *{transition:none!important}
 .ciel.repos,.ciel.repos *{animation-play-state:paused!important}
 
@@ -139,7 +132,7 @@ background:var(--carte) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
 /* ---------- Cartes postales ---------- */
 .grille{display:grid;gap:1.8rem 1.6rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.fiche{position:relative;display:flex;flex-direction:column;background:var(--carte);border-radius:6px;padding:12px;box-shadow:0 14px 30px -16px rgb(43 35 64/.45);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.fiche{position:relative;display:flex;flex-direction:column;background:var(--carte);border-radius:6px;padding:12px;box-shadow:0 14px 30px -16px rgb(43 35 64/.45);cursor:pointer;transition:transform .3s,box-shadow .3s,background-color 2s}
 .fiche:hover{transform:rotate(-1.2deg) translateY(-6px);box-shadow:0 22px 36px -18px rgb(43 35 64/.55)}
 .fiche[hidden]{display:none}
 .fiche::after{content:"0 €\A PUB";white-space:pre;position:absolute;top:22px;right:22px;width:52px;height:58px;display:grid;place-items:center;text-align:center;background:var(--carte);border:2px dashed var(--rose);
@@ -233,7 +226,7 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
 
 /* ---------- Apparitions ---------- */
 .anim .a-voir{opacity:0;transform:translateY(18px)}
-.anim .a-voir.vu{opacity:1;transform:none;transition:opacity .6s ease calc(var(--r,0)*60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--r,0)*60ms),box-shadow .3s}
+.anim .a-voir.vu{opacity:1;transform:none;transition:opacity .6s ease calc(var(--r,0)*60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--r,0)*60ms),box-shadow .3s,background-color 2s,color 2s}
 .anim .fiche.a-voir.vu:hover{transform:rotate(-1.2deg) translateY(-6px);transition-delay:0s}
 .anim .choix.a-voir{transform:skewX(-12deg) translateX(-30px)}
 .anim .choix.a-voir.vu{transform:skewX(-12deg)}
@@ -242,7 +235,7 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:scale(.7)}}
 @media (max-width:980px){.soleil{margin-left:60px;width:220px;height:220px;top:200px}.palmier.p2{display:none}.etapes{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.ciel{min-height:0;padding-bottom:110px}.soleil{left:auto;right:-60px;margin:0;top:90px;width:180px;height:180px;opacity:.85}.palmier.p1{display:none}
-.nav nav a:not([href^="https"]){display:none}.temps{bottom:112px;font-size:.82rem}.lune{right:12%;top:80px;width:64px;height:64px}.hero>.intro{font-size:1.02rem}
+.nav nav a:not([href^="https"]){display:none}.indice{bottom:112px;font-size:1.3rem}.lune{right:12%;top:80px;width:64px;height:64px}.hero>.intro{font-size:1.02rem}
 .choix-grille{gap:.6rem}.choix{padding:.55rem .85rem}.choix .ico{display:none}
 .etapes{grid-template-columns:1fr}.aide{padding:2rem 1.2rem 1.4rem}.entete,.md{padding-inline:1.1rem}
 .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.fiche{padding:8px;min-width:0}.fiche::after{display:none}.visuel{height:120px}.corps{padding:.6rem .2rem .2rem}.corps h3{font-size:1.1rem}.corps p{-webkit-line-clamp:2;font-size:.86rem}
@@ -258,12 +251,12 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
   <div class="soleil" aria-hidden="true"></div>
   <svg class="palmier p1" aria-hidden="true" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg>
   <svg class="palmier p2" aria-hidden="true" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/></g></svg>
-  <div class="mer" aria-hidden="true"><svg viewBox="0 0 2400 40" preserveAspectRatio="none"><path d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20T1350 20T1500 20T1650 20T1800 20T1950 20T2100 20T2250 20T2400 20V0H0z" /></svg><i></i><i></i></div>
-  <button class="temps" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6 14a6 6 0 0 1 12 0M12 4v2M4.9 7.5l1.4 1.4M19.1 7.5l-1.4 1.4"/></svg><span>Faire tomber le soir</span></button>
+  <canvas class="mer" aria-hidden="true"></canvas>
+  <button class="indice" type="button">touchez le ciel…</button>
 
   <div class="c nav">
     <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2B2340"/><path d="M5 16a11 11 0 0 1 22 0z" fill="#FF8DB8"/><path d="M5.6 19h20.8M7.2 22.5h17.6M10 26h12" stroke="#34C3C9" stroke-width="2.2" stroke-linecap="round"/></svg>TMZVQS</a>
-    <nav><a href="#applis">Les applis</a><a href="#aide">Installer</a><a href="https://github.com/TmzVQS">GitHub</a><button class="theme" type="button" aria-pressed="false" aria-label="Mode sombre"><svg class="soleil-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="lune-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></nav>
+    <nav><a href="#applis">Les applis</a><a href="#aide">Installer</a><a href="https://github.com/TmzVQS">GitHub</a><button class="theme" type="button" aria-label="Changer d'ambiance"><svg class="soleil-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="couchant-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 21h12M7 17a5 5 0 0 1 10 0M12 5v3M5 9.5l1.8 1.5M19 9.5L17.2 11"/></svg><svg class="lune-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></nav>
   </div>
 
   <header class="c hero">
@@ -389,47 +382,93 @@ document.documentElement.classList.add('anim');
 const vigie=new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){e.target.style.setProperty('--r',i++%8);e.target.classList.add('vu');vigie.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
 for(const c of document.querySelectorAll('#liste .fiche, .etape, .choix')){c.classList.add('a-voir');vigie.observe(c)}
 
-/* ---------- Le ciel : jour → soir → nuit, vent dans les palmiers, ronds dans l'eau ----------
-   Tout le spectacle est en CSS (calques en fondu, transformations) ; le script ne fait que changer
-   un attribut, et ne tourne image par image que le temps que les palmiers reviennent au calme. */
-const racine=document.documentElement,ciel=document.querySelector('.ciel'),temps=ciel.querySelector('.temps'),
-theme=document.querySelector('.theme'),meta=document.querySelector('meta[name=theme-color]'),
+/* ---------- Le ciel : un clic sur le fond fait passer jour → soir → nuit ----------
+   Le moment choisi donne aussi l'ambiance de tout le site (clair, soir, néon) et il est mémorisé.
+   Le ciel lui-même est en CSS (calques en fondu) ; seuls la mer et le vent sont calculés. */
+const racine=document.documentElement,ciel=document.querySelector('.ciel'),indice=ciel.querySelector('.indice'),
+bouton=document.querySelector('.theme'),meta=document.querySelector('meta[name=theme-color]'),
 calme=matchMedia('(prefers-reduced-motion: reduce)').matches,
-PH=['jour','soir','nuit'],TXT={jour:'Faire tomber le soir',soir:'Attendre la nuit',nuit:'Revoir le jour'};
-function phase(p){ciel.dataset.phase=p;temps.querySelector('span').textContent=TXT[p]}
-function suite(){phase(PH[(PH.indexOf(ciel.dataset.phase)+1)%3])}
-function appliquer(t){racine.dataset.theme=t;const s=t==='sombre';theme.setAttribute('aria-pressed',s);theme.setAttribute('aria-label',s?'Mode clair':'Mode sombre');
-  meta.content=s?'#140F24':'#FFB3C9';phase(s?'nuit':'jour')}
-ciel.classList.add('instant');appliquer(racine.dataset.theme);requestAnimationFrame(()=>requestAnimationFrame(()=>ciel.classList.remove('instant')));
-theme.addEventListener('click',()=>{const t=racine.dataset.theme==='sombre'?'clair':'sombre';localStorage.setItem('theme',t);appliquer(t)});
-temps.addEventListener('click',suite);
-ciel.addEventListener('click',e=>{if(e.target.closest('a,button,input,.hero,.mer')||getSelection().toString())return;suite()});
+PH=['jour','soir','nuit'],THEME={jour:'clair',soir:'soir',nuit:'sombre'},TEINTE={jour:'#FFB3C9',soir:'#2A1B3D',nuit:'#140F24'},
+INDICE={jour:'touchez le ciel…',soir:'…encore, pour la nuit',nuit:'…et revoilà le jour'},
+NOM={jour:'jour',soir:'soir',nuit:'nuit'};
+let moment=Object.keys(THEME).find(k=>THEME[k]===racine.dataset.theme)||'jour';
+function aller(m,garder){
+  moment=m;ciel.dataset.phase=m;racine.dataset.theme=THEME[m];meta.content=TEINTE[m];
+  indice.textContent=INDICE[m];
+  bouton.setAttribute('aria-label',`Ambiance : ${NOM[m]}. Passer au ${NOM[PH[(PH.indexOf(m)+1)%3]]}`);
+  if(garder)localStorage.setItem('moment',m);
+  couleurs(m);
+}
+const suite=()=>aller(PH[(PH.indexOf(moment)+1)%3],true);
+bouton.addEventListener('click',suite);indice.addEventListener('click',suite);
+ciel.addEventListener('click',e=>{if(e.target.closest('a,button,input,h1,p,li,.mer')||getSelection().toString())return;suite()});
 
 // étoiles : deux calques de points dessinés une seule fois (ombres portées), qui scintillent en alternance
-const et=ciel.querySelectorAll('.etoiles i');
-et.forEach((el,k)=>{let o=[];for(let i=0;i<45;i++){const x=(Math.random()*100).toFixed(1),y=(Math.random()*70).toFixed(1),a=(.5+Math.random()*.5).toFixed(2);
-  o.push(`${x}vw ${y*6}px 0 ${Math.random()<.15?1:0}px rgb(255 246 239/${a})`)}el.style.boxShadow=o.join(',')});
+ciel.querySelectorAll('.etoiles i').forEach(el=>{const o=[];for(let i=0;i<45;i++)
+  o.push(`${(Math.random()*100).toFixed(1)}vw ${(Math.random()*420)|0}px 0 ${Math.random()<.15?1:0}px rgb(255 246 239/${(.5+Math.random()*.5).toFixed(2)})`);
+  el.style.boxShadow=o.join(',')});
+
+/* ---------- La mer : une houle, et une surface qui se creuse et ondule sous la souris ----------
+   Une rangée de colonnes d'eau reliées par des ressorts : une poussée se propage de part et d'autre,
+   rebondit et s'amortit. Dessin à 30 images/s, arrêté quand le haut de page n'est plus visible. */
+const cv=ciel.querySelector('.mer'),cx=cv.getContext('2d'),PAS=8,BASE=30;
+const PAL={jour:{h:'#3FCAD0',b:'#1B93A3',r:'#A6EEF0',c:'#F2FFFF'},soir:{h:'#3A86A8',b:'#1D3F6B',r:'#FFB38A',c:'#FFD9BF'},nuit:{h:'#20175A',b:'#0A0624',r:'#FF3D8B',c:'#FF8DC0'}};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
+melange=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+let W=0,H=0,N=0,hau,vit,gD,dD,dep={},arr={},t0=-1e9,DUREE=calme?0:2600;
+function couleurs(m){const now=performance.now(),k=DUREE?Math.min(1,(now-t0)/DUREE):1;
+  for(const c in PAL.jour){const but=rgb(PAL[m][c]);dep[c]=arr[c]?melange(dep[c],arr[c],k):but;arr[c]=but}
+  t0=now;if(calme||!enCours)dessiner(now)}
+function taille(){const d=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);
+  cx.setTransform(d,0,0,d,0,0);N=Math.ceil(W/PAS)+3;hau=new Float32Array(N);vit=new Float32Array(N);gD=new Float32Array(N);dD=new Float32Array(N)}
+function pousser(x,f,l){const c=x/PAS+1;for(let i=Math.max(0,Math.floor(c-l));i<Math.min(N,Math.ceil(c+l));i++){const d=(i-c)/l;if(d*d<1)vit[i]+=f*(1-d*d)}}
+function avancer(){
+  for(let i=0;i<N;i++){vit[i]+=-.02*hau[i]-.028*vit[i];hau[i]+=vit[i]}
+  for(let p=0;p<4;p++){
+    for(let i=0;i<N;i++){gD[i]=i>0?.22*(hau[i]-hau[i-1]):0;dD[i]=i<N-1?.22*(hau[i]-hau[i+1]):0;if(i>0)vit[i-1]+=gD[i];if(i<N-1)vit[i+1]+=dD[i]}
+    for(let i=0;i<N;i++){if(i>0)hau[i-1]+=gD[i];if(i<N-1)hau[i+1]+=dD[i]}}
+  for(let i=0;i<N;i++)hau[i]=Math.max(-22,Math.min(22,hau[i]))}
+const surface=(i,t)=>BASE+5*Math.sin(i*PAS*.009-t*1.5)+2.5*Math.sin(i*PAS*.023+t*1.1)+hau[i];
+function trait(t,dy,part,larg,alpha,c){cx.beginPath();for(let i=0;i<N;i++){const x=(i-1)*PAS,y=BASE+dy+(surface(i,t)-BASE)*part;i?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.lineWidth=larg;cx.strokeStyle=`rgb(${c}/${alpha})`;cx.stroke()}
+function dessiner(now){
+  const t=now/1000,k=DUREE?Math.min(1,(now-t0)/DUREE):1,C={};for(const c in arr)C[c]=melange(dep[c],arr[c],k).join(' ');
+  cx.clearRect(0,0,W,H);
+  cx.beginPath();for(let i=0;i<N;i++){const x=(i-1)*PAS,y=surface(i,t);i?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.lineTo(W+PAS,H);cx.lineTo(-PAS,H);cx.closePath();
+  const g=cx.createLinearGradient(0,BASE-10,0,H);g.addColorStop(0,`rgb(${C.h})`);g.addColorStop(1,`rgb(${C.b})`);cx.fillStyle=g;cx.fill();
+  trait(t,0,1,2.5,.85,C.c);                                   // crête
+  trait(t,30,.45,4,.55+.2*Math.sin(t*1.3),C.r);              // reflets
+  trait(t,52,.25,2.5,.45+.2*Math.sin(t*1.7+2),C.r);
+}
+taille();ciel.classList.add('instant');aller(moment,false);requestAnimationFrame(()=>requestAnimationFrame(()=>ciel.classList.remove('instant')));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{taille();if(!enCours)dessiner(performance.now())},150)});
+
+var enCours=false;let der=0,boucle=0;
+function image(now){boucle=requestAnimationFrame(image);if(now-der<32)return;der=now;avancer();dessiner(now)}
+function lancer(oui){if(calme)return;if(oui&&!enCours){enCours=true;boucle=requestAnimationFrame(image)}else if(!oui&&enCours){enCours=false;cancelAnimationFrame(boucle)}}
 
 if(!calme){
-  // vent : la vitesse de la souris penche les palmiers, qui reviennent doucement
-  const palmes=[...ciel.querySelectorAll('.palmier')];let vent=0,cible=0,px=null,pt=0,boucle=0;
+  let lx=null,ly=0;
+  cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left;
+    if(lx!==null){const v=Math.hypot(x-lx,e.clientY-ly);pousser(x,Math.min(7,v*.22),4)}lx=x;ly=e.clientY},{passive:true});
+  cv.addEventListener('pointerleave',()=>{lx=null});
+  cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect();pousser(e.clientX-b.left,22,7)});
+
+  // vent : la vitesse de la souris dans le ciel penche les palmiers, qui reviennent doucement
+  const palmes=[...ciel.querySelectorAll('.palmier')];let vent=0,cible=0,px=null,pt=0,souffle=0;
   function pas(){cible*=.9;vent+=(cible-vent)*.12;
     palmes.forEach((p,i)=>p.style.setProperty('--vent',(vent*(i?1.35:1)).toFixed(2)+'deg'));
-    if(Math.abs(vent)<.05&&Math.abs(cible)<.05){palmes.forEach(p=>p.style.setProperty('--vent','0deg'));boucle=0;return}
-    boucle=requestAnimationFrame(pas)}
+    if(Math.abs(vent)<.05&&Math.abs(cible)<.05){palmes.forEach(p=>p.style.setProperty('--vent','0deg'));souffle=0;return}
+    souffle=requestAnimationFrame(pas)}
   ciel.addEventListener('pointermove',e=>{if(px!==null){const v=(e.clientX-px)/Math.max(8,e.timeStamp-pt);cible=Math.max(-14,Math.min(14,cible+v*5))}
-    px=e.clientX;pt=e.timeStamp;if(!boucle)boucle=requestAnimationFrame(pas)},{passive:true});
+    px=e.clientX;pt=e.timeStamp;if(!souffle)souffle=requestAnimationFrame(pas)},{passive:true});
   ciel.addEventListener('pointerleave',()=>{px=null});
-  // eau : des ronds qui s'élargissent sous la souris, un plus grand au clic
-  const mer=ciel.querySelector('.mer');let derR=0;
-  function rond(e,grand){if(mer.childElementCount>30)return;const b=mer.getBoundingClientRect(),r=document.createElement('span');
-    r.className=grand?'rond grand':'rond';r.style.left=e.clientX-b.left+'px';r.style.top=e.clientY-b.top+'px';
-    r.addEventListener('animationend',()=>r.remove());mer.appendChild(r)}
-  mer.addEventListener('pointermove',e=>{if(e.timeStamp-derR>80){derR=e.timeStamp;rond(e)}},{passive:true});
-  mer.addEventListener('pointerdown',e=>rond(e,1));
 }
-// hors de l'écran, le ciel se met en pause
-new IntersectionObserver(([e])=>ciel.classList.toggle('repos',!e.isIntersecting)).observe(ciel);
+// hors de l'écran ou onglet caché : tout se met en pause
+let visible=true;
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;ciel.classList.toggle('repos',!visible);lancer(visible&&!document.hidden)}).observe(ciel);
+document.addEventListener('visibilitychange',()=>lancer(visible&&!document.hidden));
 })();
 </script>
 </body>

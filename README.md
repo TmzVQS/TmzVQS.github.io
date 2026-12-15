@@ -2,8 +2,8 @@
 
 La vitrine de mes projets : **https://tmzvqs.github.io/**
 
-Une seule page HTML autonome (CSS, données et filtre intégrés, aucune police ni script externe) : elle
-s'affiche instantanément. Les captures (`images/`, ~15 Ko chacune) se chargent à mesure qu'on fait défiler. Un clic sur une appli ouvre un panneau avec son README (`lecture/<dépôt>.html`, généré) et ses téléchargements.
+Une seule page HTML autonome (CSS, données et filtre intégrés, aucun script externe ; les trois polices sont
+dans `polices/`) : elle s'affiche instantanément. Les captures (`images/`, ~15 Ko chacune) se chargent à mesure qu'on fait défiler. Un clic sur une appli ouvre un panneau avec son README (`lecture/<dépôt>.html`, généré) et ses téléchargements.
 Les boutons « Télécharger » pointent directement sur les fichiers (APK, .zip Mac, .exe, AppImage) de la
 dernière version de chaque dépôt.
 

@@ -77,18 +77,36 @@ seul à chaque changement : si vous supprimez l'appli ou changez de téléphone,
 <td>les tournures courantes</td>
 </tr>
 <tr>
-<td>Réunion jeudi 10h @ Salle B</td>
+<td>Réunion jeudi 10h @ Salle B · Réunion à Nice jeudi 9h</td>
 <td>avec le lieu</td>
+</tr>
+<tr>
+<td>Mariage samedi 15h à Aix-en-Provence depuis Toulon</td>
+<td>avec le départ, pour le temps de trajet</td>
+</tr>
+<tr>
+<td>Kiné mardi 18h à Hyères à vélo · … à pied</td>
+<td>la façon d'y aller</td>
+</tr>
+<tr>
+<td>Rendez-vous vendredi à 15 heures · Rdv 16-12 10h</td>
+<td>les heures en lettres, les dates avec un tiret</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
 <p dir="auto">Les titres que vous utilisez souvent sont proposés avec leur heure et leur durée habituelles
-(« Dentiste · 9h30 · 1 h »).</p>
+(« Dentiste · 9h30 · 1 h »). Écrivez juste « Dentiste » : l'heure habituelle (et le jour, s'il revient
+toujours le même) est reprise d'office, dans « Ajouter » comme dans « Plus d'options », et « Pas comme
+d'habitude » la retire.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que fait l'application</h2></div>
 <ul dir="auto">
-<li><strong>Mois, Agenda, Jour</strong> : grille du mois avec les évènements, liste des jours à venir, journée heure par heure (touchez un créneau vide pour y ajouter un rendez-vous).</li>
+<li><strong>Année, Mois, Semaine, Jour, Agenda</strong> : l'année entière d'un coup d'œil (touchez le titre du mois ; les jours chargés sont marqués), grille du mois avec les évènements, semaine heure par heure sur 7 colonnes, journée heure par heure (touchez un créneau vide pour y ajouter un rendez-vous), liste des jours à venir.</li>
 <li><strong>Évènements complets</strong> : journée entière ou heures, plusieurs jours, répétitions (tous les jours, en semaine, toutes les semaines ou toutes les deux semaines avec choix des jours, tous les mois le 15 ou le 3e mardi, tous les ans, jusqu'à une date), rappels multiples, lieu (ouvre le plan), notes, couleur.</li>
 <li>Modifier ou supprimer <strong>seulement une date</strong> d'une série, <strong>celle-ci et les suivantes</strong>, ou <strong>toute la série</strong>.</li>
+<li><strong>Temps de trajet</strong> : donnez un lieu (« Nice ») et un départ (« Hyères », votre position GPS, ou votre départ habituel des Réglages) ; Calendrimoi indique la durée en voiture (hors circulation), à vélo ou à pied, la distance, l'heure à laquelle partir, propose un rappel avant de partir, et « Y aller avec mon GPS » ouvre l'appli de votre choix (Waze, Google Maps, OsmAnd, Organic Maps…). En tapant une adresse, les rues du même nom les plus proches sont proposées avec leur code postal et leur ville. Calcul par OpenStreetMap (Photon, Nominatim et OSRM), sans identifiant.</li>
+<li><strong>« Il est l'heure de partir »</strong> : pour les rendez-vous qui ont un lieu, une alerte à l'heure où il faut partir (trajet recalculé dans les heures qui précèdent), avec « Y aller » pour lancer votre GPS. Réglages › Temps de trajet.</li>
+<li><strong>Rappels d'un geste</strong> : 15 min, 30 min, 1 h, 1 jour, 2 jours avant (plusieurs à la fois), et autant de rappels par défaut que vous voulez.</li>
+<li>Dans « Plus d'options », un titre comme « Garage mercredi 8h30 à Toulon » est compris lui aussi.</li>
 <li><strong>Rappels</strong> à l'heure exacte, avec « Rappeler plus tard » dans la notification.</li>
 <li><strong>Jours fériés</strong> français, calculés sans Internet.</li>
 <li><strong>Recherche</strong> dans les titres, lieux et notes.</li>
@@ -137,9 +155,11 @@ Les calendriers reliés restent utilisables hors ligne : les changements partent
 <li>Après une réinstallation : « J'ai déjà une sauvegarde » au premier lancement, le mot de passe, et tout revient. Le même fichier continue ensuite d'être mis à jour.</li>
 <li>Vous pouvez choisir un autre emplacement ou envoyer une copie (Proton Drive, e-mail…).</li>
 </ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Sur l'ordinateur</h2></div>
+<p dir="auto">Avec <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/DomoTech">DomoTech</a> (Mac, Windows, Linux), votre agenda s'affiche aussi sur l'ordinateur (mois, jour, à venir), et vous pouvez y <strong>ajouter, modifier ou supprimer des rendez-vous</strong> : ils arrivent dans Calendrimoi au prochain passage de DomoTech sur le Wi-Fi de la maison. Tout reste chiffré avec votre mot de passe de sauvegarde, sans compte ni cloud. Si vous modifiez le même rendez-vous sur le téléphone entre-temps, c'est la version du téléphone qui est gardée.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Confidentialité</h2></div>
 <p dir="auto">Pas de compte, pas de publicité, aucune statistique. Vos évènements restent dans le stockage privé de l'appli.
-Internet ne sert qu'à recharger les abonnements que vous avez ajoutés et à vérifier les mises à jour sur GitHub.
+Internet ne sert qu'à recharger les abonnements que vous avez ajoutés, à vérifier les mises à jour sur GitHub et, si vous donnez un départ, à calculer le temps de trajet avec OpenStreetMap (sans identifiant).
 Les agendas reliés passent par Android : Calendrimoi ne voit ni vos mots de passe ni vos comptes.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
 <p dir="auto">Téléchargez l'APK de la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Calendrimoi/releases/latest">dernière version</a> et ouvrez-le.

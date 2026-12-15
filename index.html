@@ -5,212 +5,213 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TmzVQS · Applis gratuites, sans pub ni pistage</title>
 <meta name="description" content="Des applis gratuites pour téléphone Android, Mac, Windows et Linux. Sans publicité, sans compte, vos données restent chez vous.">
-<meta name="theme-color" content="#0b1020">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121a2e'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%233ddc84'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%238ab4ff'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%23fbbf24'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23f472b6'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/righteous.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFB3C9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232B2340'/%3E%3Cpath d='M5 16a11 11 0 0 1 22 0z' fill='%23FF8DB8'/%3E%3Cpath d='M5.6 19h20.8M7.2 22.5h17.6M10 26h12' stroke='%2334C3C9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--fond:#0b1020;--surface:#111830;--carte:#141c33;--carte2:#18213b;--texte:#eef1f8;--doux:#9ba5bf;--pale:#6f7a96;--bord:#232d4a;--lien:#8ab4ff;
---android:#3ddc84;--mac:#8ab4ff;--windows:#38bdf8;--linux:#fbbf24;--web:#f472b6;--tout:#c4b5fd;color-scheme:dark}
+@font-face{font-family:"Nunito Sans";src:url(polices/nunito-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Righteous;src:url(polices/righteous.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Yellowtail;src:url(polices/yellowtail.woff2) format("woff2");font-display:swap}
+:root{--fond:#FFF6EF;--carte:#fff;--texte:#2B2340;--doux:#5A5170;--pale:#6E6684;--bord:#EADFE3;--lien:#0B6E78;--rose:#FF3D8B;--rose-f:#C2185B;--turquoise:#34C3C9;--turquoise-c:#8BE3E6;--peche:#FFC98A;--nuit:#2B2340;
+--android:#34C3C9;--mac:#FF8DB8;--windows:#8EB1FF;--linux:#FFB45C;--web:#C9A0FF;--tout:#2B2340;
+--titre:Righteous,"Nunito Sans",system-ui,sans-serif;--script:Yellowtail,cursive;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:var(--fond);-webkit-font-smoothing:antialiased}
+html{background:var(--fond)}
+body{margin:0;font:16px/1.55 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:var(--fond);-webkit-font-smoothing:antialiased}
 body:has(dialog[open]){overflow:hidden}
-a{color:var(--lien)}
+a{color:var(--lien)}a:hover{color:var(--rose-f)}
 .c{width:min(1200px,100% - 2rem);margin-inline:auto}
-h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+h1,h2,h3{line-height:1.1;margin:0;font-family:var(--titre);font-weight:400}
 svg{display:block}
 .p-android{--c:var(--android)}.p-mac{--c:var(--mac)}.p-windows{--c:var(--windows)}.p-linux{--c:var(--linux)}.p-web{--c:var(--web)}.p-tout{--c:var(--tout)}
 
-/* ---------- Haut ---------- */
-.bande{display:flex;height:4px}.bande i{flex:1}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;color:var(--texte);text-decoration:none}
-.logo svg{width:30px;height:30px}
+/* ---------- Haut : coucher de soleil, palmiers, vagues ---------- */
+.ciel{position:relative;overflow:hidden;min-height:620px;padding-bottom:130px;background:linear-gradient(#FFD3E2 0%,#FFB3C9 40%,#FF9E8A 72%,#FFC98A 100%)}
+.nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--titre);font-size:1.45rem;letter-spacing:.06em;color:var(--texte);text-decoration:none}
+.logo svg{width:32px;height:32px}
 .nav nav{display:flex;gap:.3rem}
-.nav nav a{color:var(--doux);text-decoration:none;font-weight:600;font-size:.92rem;padding:.4rem .8rem;border-radius:8px}
-.nav nav a:hover{color:var(--texte);background:var(--surface)}
-
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:1.2rem 0 2rem}
-.sur{display:inline-flex;gap:.55rem;align-items:center;font-size:.85rem;font-weight:650;color:var(--doux);margin:0 0 1rem}
-.sur i{width:8px;height:8px;border-radius:50%;background:var(--android);box-shadow:0 0 0 4px rgb(61 220 132/.15)}
-h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;max-width:16ch}
-h1 em{font-style:normal;color:var(--android)}
-.accroche>p{color:var(--doux);font-size:1.1rem;max-width:50ch;margin:1rem 0 1.3rem}
-.promesses{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0}
-.promesses li{display:flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:600;padding:.32rem .75rem;border-radius:999px;background:var(--surface);border:1px solid var(--bord)}
-.promesses li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--android) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' stroke='%230b1020' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-
-.vitrine{position:relative;height:340px}
-.vitrine figure{position:absolute;margin:0;overflow:hidden;border:1px solid rgb(255 255 255/.1);box-shadow:0 30px 60px -20px rgb(0 0 0/.7);background:var(--carte)}
-.vitrine img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.ecran{inset:20px 0 auto 40px;height:250px;border-radius:12px}
-.ecran::before{content:"";display:block;height:18px;background:var(--carte2);border-bottom:1px solid var(--bord)}
-.ecran img{height:calc(100% - 18px)!important}
-.tel{width:128px;height:262px;border-radius:22px;border:5px solid #1e2742!important}
-.tel.t1{left:0;top:70px;transform:rotate(-5deg)}
-.tel.t2{left:150px;top:90px;z-index:2}
-.tel.t3{right:6px;top:60px;transform:rotate(5deg)}
+.nav nav a{color:var(--texte);text-decoration:none;font-weight:800;font-size:.95rem;padding:.5rem .85rem;border-radius:6px}
+.nav nav a:hover{background:rgb(255 255 255/.45);color:var(--texte)}
+.soleil{position:absolute;left:50%;top:150px;width:300px;height:300px;margin-left:150px;border-radius:50%;background:#FFF1A8;
+-webkit-mask:linear-gradient(#000 50%,transparent 50% 55%,#000 55% 63%,transparent 63% 69%,#000 69% 78%,transparent 78% 85%,#000 85%);mask:linear-gradient(#000 50%,transparent 50% 55%,#000 55% 63%,transparent 63% 69%,#000 69% 78%,transparent 78% 85%,#000 85%);animation:leve 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes leve{from{transform:translateY(120px);opacity:0}}
+.palmier{position:absolute;bottom:80px;fill:var(--nuit)}
+.palmier g{transform-origin:50% 100%;animation:palme 5s ease-in-out infinite}
+.palmier.p1{right:2%;width:190px;height:380px}.palmier.p2{right:14%;width:130px;height:260px}.palmier.p2 g{animation-delay:-2s;animation-duration:6s}
+@keyframes palme{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.mer{position:absolute;left:0;right:0;bottom:0;height:100px;overflow:hidden;background:var(--turquoise)}
+.mer svg{position:absolute;top:0;left:0;width:200%;height:40px;animation:vague 9s linear infinite}
+.mer i{position:absolute;left:0;right:0;height:5px;background:var(--turquoise-c);animation:reflet 4s ease-in-out infinite}
+.mer i:nth-of-type(1){top:50px}.mer i:nth-of-type(2){top:70px;height:3px;animation-delay:-2s}
+@keyframes vague{to{transform:translateX(-50%)}}
+@keyframes reflet{50%{opacity:.4;transform:scaleX(.9)}}
+.hero{position:relative;z-index:2;padding-top:1.5rem}
+.sur{display:table;margin:0 0 .6rem;font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;background:rgb(255 255 255/.55);padding:.3rem .75rem;border-radius:4px}
+.neon{display:inline-block;margin:0;font-family:var(--script);font-size:clamp(3rem,6vw,4.2rem);line-height:1;color:#fff;transform:rotate(-6deg);transform-origin:left;animation:tube 4s infinite}
+@keyframes tube{0%,18%,22%,100%{opacity:1;text-shadow:0 0 6px #fff,0 0 16px var(--rose),0 0 34px var(--rose)}20%{opacity:.55;text-shadow:none}}
+h1{margin-top:.5rem;max-width:13ch;font-size:clamp(2.6rem,5.4vw,4.3rem);line-height:1;text-shadow:4px 4px 0 var(--turquoise),8px 8px 0 var(--rose)}
+.hero>.intro{max-width:44ch;font-size:1.15rem;font-weight:700;margin:1.3rem 0 1.1rem}
+.promesses{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
+.promesses li{font-size:.9rem;font-weight:800;padding:.35rem .8rem;border-radius:4px;background:#fff;box-shadow:3px 3px 0 var(--nuit)}
 
 /* ---------- Choix de l'appareil ---------- */
-.choix-grille{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem;margin-bottom:1.6rem}
-.choix{display:flex;align-items:center;gap:.75rem;padding:.8rem .9rem;border-radius:14px;border:1px solid var(--bord);background:var(--surface);color:var(--texte);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
-.choix:hover{border-color:color-mix(in srgb,var(--c) 60%,var(--bord))}
-.choix .ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+#applis{padding-top:2.6rem}
+.choix-grille{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.8rem}
+.choix{display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;border:0;border-radius:4px;background:#fff;color:var(--texte);font:inherit;cursor:pointer;
+transform:skewX(-12deg);box-shadow:4px 4px 0 var(--c);transition:transform .15s,box-shadow .15s,background .15s}
+.choix>*{transform:skewX(12deg)}
+.choix:hover{transform:skewX(-12deg) translate(-2px,-2px);box-shadow:6px 6px 0 var(--c)}
+.choix .ico{display:grid;place-items:center;width:30px;height:30px;color:var(--texte)}
 .choix .ico svg{width:22px;height:22px;fill:currentColor}
-.choix .lib{display:flex;flex-direction:column;font-weight:700;line-height:1.25}
-.choix small{font-weight:500;font-size:.8rem;color:var(--doux)}
-.choix[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface))}
-.choix[aria-pressed=true] .ico{background:var(--c);color:#0b1020}
+.choix .lib{display:flex;align-items:baseline;gap:.4rem;font-family:var(--titre);font-size:1.05rem}
+.choix small{font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:.82rem;color:var(--doux)}
+.choix[aria-pressed=true]{background:var(--c);box-shadow:4px 4px 0 var(--nuit)}
+.choix.p-tout[aria-pressed=true],.choix.p-tout[aria-pressed=true] .ico,.choix.p-tout[aria-pressed=true] small{color:#fff}
+.choix[aria-pressed=true] small{color:var(--texte)}
+.choix.p-web .ico svg{fill:none}
 
-.outils{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
-.outils h2{font-size:1.35rem;font-weight:750}
-.outils h2 small{font-size:.95rem;color:var(--pale);font-weight:600;margin-left:.5rem}
-.recherche{width:min(280px,100%);font:inherit;font-size:.92rem;padding:.5rem .9rem .5rem 2.2rem;border-radius:10px;border:1px solid var(--bord);color:var(--texte);
-background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f7a96' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E") no-repeat .7rem center/16px}
-.recherche:focus{outline:2px solid var(--mac);outline-offset:1px}
+.outils{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.outils h2{font-size:1.8rem}
+.outils h2 small{font-family:var(--script);font-size:1.6rem;color:var(--rose-f);margin-left:.6rem}
+.recherche{width:min(300px,100%);font:inherit;font-size:.95rem;padding:.6rem .9rem .6rem 2.3rem;border-radius:4px;border:2px solid var(--nuit);color:var(--texte);
+background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2340' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E") no-repeat .75rem center/16px;box-shadow:3px 3px 0 var(--turquoise)}
+.recherche:focus{outline:3px solid var(--rose);outline-offset:2px}
 
-/* ---------- Grille ---------- */
-.grille{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.fiche{display:flex;flex-direction:column;border-radius:16px;background:var(--carte);border:1px solid var(--bord);overflow:hidden;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
-.fiche:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,var(--bord));background:var(--carte2)}
+/* ---------- Cartes postales ---------- */
+.grille{display:grid;gap:1.8rem 1.6rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.fiche{position:relative;display:flex;flex-direction:column;background:var(--carte);border-radius:6px;padding:12px;box-shadow:0 14px 30px -16px rgb(43 35 64/.45);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.fiche:hover{transform:rotate(-1.2deg) translateY(-6px);box-shadow:0 22px 36px -18px rgb(43 35 64/.55)}
 .fiche[hidden]{display:none}
+.fiche::after{content:"0 €\A PUB";white-space:pre;position:absolute;top:22px;right:22px;width:52px;height:58px;display:grid;place-items:center;text-align:center;background:#fff;border:2px dashed var(--rose);
+font:11px/1.15 var(--titre);color:var(--rose-f);transform:rotate(4deg);transition:transform .3s;pointer-events:none}
+.fiche:hover::after{transform:rotate(14deg) scale(1.08)}
 .ouvrir{display:block}
-.visuel{position:relative;height:150px;overflow:hidden;display:flex;justify-content:center;
-background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 22%,var(--carte2)),var(--carte2))}
+.visuel{position:relative;height:160px;overflow:hidden;display:flex;justify-content:center;border-radius:4px;background:color-mix(in srgb,var(--c) 38%,#fff)}
 .visuel img{width:100%;height:100%;object-fit:cover;object-position:top}
-.visuel.portrait{padding-top:16px}
-.visuel.portrait img{width:46%;height:auto;align-self:flex-start;border-radius:12px 12px 0 0;border:3px solid #1e2742;border-bottom:0;box-shadow:0 10px 30px -10px rgb(0 0 0/.7)}
+.visuel.portrait{padding-top:18px}
+.visuel.portrait img{width:44%;height:auto;align-self:flex-start;border-radius:12px 12px 0 0;border:3px solid #fff;border-bottom:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.fiche:hover .visuel.portrait img{transform:translateY(-6px) rotate(-3deg)}
 .visuel.bandeau img,.banniere.bandeau img{object-position:left top}
-.visuel.vide{align-items:center;color:var(--c)}
-.visuel.vide svg{width:46px;height:46px;fill:currentColor;opacity:.8}
-.corps{padding:.85rem 1rem .4rem;flex:1}
-.corps h3{font-size:1.08rem;font-weight:720}
+.visuel.vide{align-items:center;color:var(--texte)}
+.visuel.vide svg{width:46px;height:46px;fill:currentColor;opacity:.75}
+.corps{padding:.9rem .35rem .3rem;flex:1}
+.corps h3{font-size:1.35rem}
 .corps h3 a{color:inherit;text-decoration:none}
-.corps p{margin:.3rem 0 0;font-size:.9rem;color:var(--doux);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem 1rem .9rem}
+.corps p{margin:.35rem 0 0;font-size:.95rem;color:var(--doux);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .35rem .2rem}
 .puces{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
-.puces li{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.puces li{display:grid;place-items:center;width:28px;height:28px;border-radius:4px;color:var(--texte);background:color-mix(in srgb,var(--c) 45%,#fff)}
 .puces svg{width:15px;height:15px;fill:currentColor}
-.puces li.p-web svg,.choix.p-web .ico svg,.visuel.vide svg[fill=none],.banniere.vide svg[fill=none]{fill:none}
-.mini{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:700;text-decoration:none;padding:.38rem .75rem;border-radius:9px;background:var(--c);color:#0b1020;white-space:nowrap}
-.mini:hover{filter:brightness(1.1)}
+.puces li.p-web svg,.visuel.vide svg[fill=none],.banniere.vide svg[fill=none]{fill:none}
+.mini{display:inline-flex;align-items:center;gap:.4rem;font:.9rem var(--titre);text-decoration:none;padding:.5rem .9rem;border-radius:4px;background:var(--lien);color:#fff;white-space:nowrap;transform:skewX(-8deg);transition:background .15s}
+.mini:hover{background:var(--rose-f);color:#fff}
 .mini svg{width:15px;height:15px}
-.mini small{font-weight:550;opacity:.7}
-.voir{font-size:.84rem;font-weight:650;color:var(--doux)}
-.rien{color:var(--doux);text-align:center;padding:2rem 0}
+.mini small{font-family:"Nunito Sans",sans-serif;font-weight:700;opacity:.8}
+.voir{font-family:var(--titre);font-size:.92rem;color:var(--lien)}
+.rien{color:var(--doux);text-align:center;padding:2rem 0;font-family:var(--script);font-size:1.8rem}
 
 /* ---------- Aide ---------- */
-.aide{padding:3rem 0 1rem}
-.aide h2{font-size:1.35rem;margin-bottom:.3rem}
-.aide>p{color:var(--doux);margin:0 0 1.1rem}
-.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
-.etape{padding:1rem 1.1rem;border-radius:14px;background:var(--surface);border:1px solid var(--bord);border-top:3px solid var(--c)}
-.etape h3{display:flex;align-items:center;gap:.5rem;font-size:1rem;margin-bottom:.5rem;color:var(--c)}
-.etape ol{margin:0;padding-left:1.1rem;color:var(--doux);font-size:.88rem}
-.etape li{margin:.2rem 0}
-.etape strong{color:var(--texte)}
-footer{padding:2rem 0 3rem;color:var(--pale);font-size:.86rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-footer a{color:var(--doux)}
+.aide{position:relative;overflow:hidden;margin-top:4.5rem;padding:2.2rem 2rem 2rem;border-radius:6px;background:var(--nuit);color:#FFF6EF}
+.aide::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--turquoise) 0 33%,var(--rose) 33% 66%,var(--peche) 66%)}
+.aide h2{font-size:2.1rem;margin-bottom:.4rem}
+.aide h2 em{font-family:var(--script);font-style:normal;color:#FF8DB8;font-size:1.3em}
+.aide>p{color:#E4DCEE;margin:0 0 1.4rem}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.etape h3{font-size:1.2rem;margin-bottom:.5rem;color:var(--c)}
+.etape ol{margin:0;padding-left:1.1rem;color:#E4DCEE;font-size:.93rem}
+.etape li{margin:.25rem 0}
+.etape strong{color:#fff}
+footer{padding:2.2rem 0 3rem;color:var(--pale);font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer em{font-family:var(--script);font-style:normal;font-size:1.3rem;color:var(--rose-f)}
 
 /* ---------- Panneau ---------- */
-dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(860px,100%);max-width:100%;padding:0;border:0;border-left:1px solid var(--bord);background:var(--fond);color:var(--texte);overflow-y:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgb(4 7 15/.7);backdrop-filter:blur(3px)}
-dialog[open]{animation:entree .22s ease-out}
-@keyframes entree{from{transform:translateX(40px);opacity:0}}
-.fermer{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:.7rem .9rem 0;height:0}
-.fermer button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--bord);background:rgb(17 24 48/.9);color:var(--texte);font-size:1.4rem;line-height:1;cursor:pointer}
-.banniere{height:230px;display:flex;justify-content:center;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--c) 28%,var(--carte2)),var(--fond))}
-.banniere img{width:100%;height:100%;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.banniere.portrait{padding-top:24px}
-.banniere.portrait img{width:150px;height:auto;align-self:flex-start;border-radius:18px 18px 0 0;border:4px solid #1e2742;border-bottom:0;-webkit-mask-image:none;mask-image:none}
-.banniere.vide{align-items:center;color:var(--c)}.banniere.vide svg{width:70px;height:70px;fill:currentColor}
-.entete{padding:1.3rem 1.8rem 1.4rem;border-bottom:1px solid var(--bord)}
-.entete h2{font-size:1.9rem;font-weight:800}
-.entete .resume{color:var(--doux);margin:.4rem 0 1rem;font-size:1.02rem}
-.gros{display:flex;flex-wrap:wrap;gap:.6rem}
-.gros a{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.1rem;border-radius:12px;background:var(--c);color:#0b1020;font-weight:750;text-decoration:none}
-.gros a:hover{filter:brightness(1.08)}
+dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(860px,100%);max-width:100%;padding:0;border:0;background:var(--fond);color:var(--texte);overflow-y:auto;overscroll-behavior:contain;box-shadow:-10px 0 0 var(--rose)}
+dialog::backdrop{background:rgb(43 35 64/.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes entree{from{transform:translateX(60px);opacity:0}}
+.fermer{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:.8rem .9rem 0;height:0}
+.fermer button{display:grid;place-items:center;width:42px;height:42px;border-radius:4px;border:0;background:#fff;color:var(--texte);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--nuit)}
+.banniere{height:240px;display:flex;justify-content:center;overflow:hidden;background:linear-gradient(#FFD3E2,#FFB3C9 55%,#FF9E8A)}
+.banniere img{width:100%;height:100%;object-fit:cover;object-position:top}
+.banniere.portrait{padding-top:26px}
+.banniere.portrait img{width:150px;height:auto;align-self:flex-start;border-radius:18px 18px 0 0;border:4px solid #fff;border-bottom:0}
+.banniere.vide{align-items:center;color:var(--texte)}.banniere.vide svg{width:70px;height:70px;fill:currentColor}
+.entete{padding:1.4rem 1.8rem 1.5rem;border-bottom:2px dashed var(--bord)}
+.entete h2{font-size:2.3rem}
+.entete .resume{color:var(--doux);margin:.5rem 0 1.1rem;font-size:1.05rem}
+.gros{display:flex;flex-wrap:wrap;gap:.8rem}
+.gros a{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:4px;background:var(--c);color:var(--texte);font:1rem var(--titre);text-decoration:none;box-shadow:4px 4px 0 var(--nuit);transition:transform .15s,box-shadow .15s}
+.gros a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--nuit);color:var(--texte)}
 .gros a svg{width:20px;height:20px}
-.gros a small{font-weight:550;opacity:.7}
-.gros a.neutre{background:var(--surface);color:var(--texte);border:1px solid var(--bord)}
-.details{margin:.9rem 0 0;font-size:.84rem;color:var(--pale)}
-.details a{color:var(--doux)}
+.gros a small{font-family:"Nunito Sans",sans-serif;font-weight:700;opacity:.75}
+.gros a.neutre{background:#fff}
+.details{margin:1rem 0 0;font-size:.88rem;color:var(--pale)}
+.details a{color:var(--lien)}
 
 /* README */
-.md{padding:1.6rem 1.8rem 4rem;font-size:.98rem;line-height:1.65}
-.md .chargement{color:var(--pale)}
+.md{padding:1.6rem 1.8rem 4rem;font-size:1rem;line-height:1.65}
+.md .chargement{color:var(--pale);font-family:var(--script);font-size:1.5rem}
 .md h1,.md h2,.md h3,.md h4{margin:1.6em 0 .5em;line-height:1.25}
-.md h1{font-size:1.6rem}.md h2{font-size:1.3rem;padding-bottom:.3rem;border-bottom:1px solid var(--bord)}.md h3{font-size:1.1rem}
+.md h1{font-size:1.7rem}.md h2{font-size:1.4rem;padding-bottom:.3rem;border-bottom:2px dashed var(--bord)}.md h3{font-size:1.15rem}
 .md article>:first-child,.md article>:first-child>:first-child,.md article>:first-child>:first-child>:first-child{margin-top:0}
 .md p,.md ul,.md ol,.md table,.md pre,.md blockquote,.md details{margin:0 0 1em}
 .md ul,.md ol{padding-left:1.4rem}.md li{margin:.2em 0}
-.md img{max-width:100%;height:auto;border-radius:10px;vertical-align:middle}
+.md img{max-width:100%;height:auto;border-radius:8px;vertical-align:middle}
 .md p img,.md td img{margin:.2rem}
 .md [align=center]{text-align:center}
-.md code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1px solid var(--bord);border-radius:6px;padding:.1em .35em}
-.md pre{background:var(--surface);border:1px solid var(--bord);border-radius:10px;padding:.9rem 1rem;overflow:auto}
+.md code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--bord);border-radius:4px;padding:.1em .35em}
+.md pre{background:#fff;border:1px solid var(--bord);border-radius:6px;padding:.9rem 1rem;overflow:auto}
 .md pre code{background:none;border:0;padding:0}
 .md table{border-collapse:collapse;display:block;overflow:auto}
 .md th,.md td{border:1px solid var(--bord);padding:.45rem .7rem;text-align:left}
-.md th{background:var(--surface)}
-.md blockquote{border-left:3px solid var(--c);margin-left:0;padding:.2rem 1rem;color:var(--doux);background:var(--surface);border-radius:0 8px 8px 0}
-.md hr{border:0;border-top:1px solid var(--bord);margin:1.5rem 0}
-.md .markdown-alert{border-left:3px solid var(--c);padding:.5rem 1rem;background:var(--surface);border-radius:0 8px 8px 0;margin-bottom:1em}
+.md th{background:#fff}
+.md blockquote{border-left:4px solid var(--rose);margin-left:0;padding:.2rem 1rem;color:var(--doux);background:#fff;border-radius:0 6px 6px 0}
+.md hr{border:0;border-top:2px dashed var(--bord);margin:1.5rem 0}
+.md .markdown-alert{border-left:4px solid var(--turquoise);padding:.5rem 1rem;background:#fff;border-radius:0 6px 6px 0;margin-bottom:1em}
 .md .markdown-alert-title svg{display:inline;fill:currentColor;margin-right:.3rem;vertical-align:-2px}
-.md summary{cursor:pointer;font-weight:650}
+.md summary{cursor:pointer;font-weight:700}
 
-
-/* ---------- Animations ---------- */
-html{background:var(--fond)}
-body{background:transparent}
-#decor{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;background:linear-gradient(180deg,#0f0c29,#151338 50%,#0b1020)}
-#decor .couleurs{position:absolute;inset:-20%;will-change:transform;animation:derive 16s ease-in-out infinite alternate;
-background:radial-gradient(40rem 30rem at 82% 12%,rgb(236 72 153/.38),transparent 60%),radial-gradient(38rem 28rem at 12% 85%,rgb(14 165 233/.3),transparent 60%),radial-gradient(45rem 35rem at 50% 42%,rgb(99 102 241/.45),transparent 65%)}
-@keyframes derive{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6%,4%,0) scale(1.08)}100%{transform:translate3d(-5%,7%,0) scale(1.04)}}
-#decor .grille{position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.045) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
-#decor .lueur{position:absolute;left:0;top:0;width:56rem;height:44rem;margin:-22rem 0 0 -28rem;will-change:transform,opacity;opacity:.85;
-background:radial-gradient(closest-side,rgb(168 85 247/.45),rgb(236 72 153/.16) 55%,transparent)}
-#vagues{position:absolute;inset:0;width:100%;height:100%}
-h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(--linux),var(--android));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 9s linear infinite}
-@keyframes reflet{to{background-position:300% 0}}
-.sur i{animation:pouls 2.4s ease-out infinite}
-@keyframes pouls{0%{box-shadow:0 0 0 0 rgb(61 220 132/.45)}100%{box-shadow:0 0 0 12px rgb(61 220 132/0)}}
-.vitrine figure{animation:flotte 7s ease-in-out infinite}
-.vitrine .t1{animation-delay:-2s}.vitrine .t2{animation-delay:-4.5s;animation-duration:6s}.vitrine .t3{animation-delay:-1s;animation-duration:8s}
-@keyframes flotte{50%{translate:0 -10px}}
-.fiche:hover{background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--c) 20%,transparent),transparent 65%),var(--carte2)}
-.anim .a-voir{opacity:0;transform:translateY(16px)}
-.anim .a-voir.vu{opacity:1;transform:none;transition:opacity .6s ease calc(var(--r,0)*60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--r,0)*60ms),border-color .16s,background .16s}
-.anim .a-voir.vu:hover{transform:translateY(-3px);transition-delay:0s}
+/* ---------- Apparitions ---------- */
+.anim .a-voir{opacity:0;transform:translateY(18px)}
+.anim .a-voir.vu{opacity:1;transform:none;transition:opacity .6s ease calc(var(--r,0)*60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--r,0)*60ms),box-shadow .3s}
+.anim .fiche.a-voir.vu:hover{transform:rotate(-1.2deg) translateY(-6px);transition-delay:0s}
+.anim .choix.a-voir{transform:skewX(-12deg) translateX(-30px)}
+.anim .choix.a-voir.vu{transform:skewX(-12deg)}
+.anim .choix.a-voir.vu:hover{transform:skewX(-12deg) translate(-2px,-2px);transition-delay:0s}
 .choix[aria-pressed=true] .ico{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:scale(.8)}}
-@media (max-width:980px){.hero{grid-template-columns:1fr}.vitrine{display:none}.choix-grille{grid-template-columns:repeat(3,1fr)}.etapes{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.choix-grille{grid-template-columns:repeat(2,1fr)}.etapes{grid-template-columns:1fr}.nav nav a:not(:last-child){display:none}
-.entete,.md{padding-inline:1.1rem}.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.visuel{height:120px}.corps{padding:.7rem .75rem .3rem}.corps p{-webkit-line-clamp:2;font-size:.85rem}.pied{flex-direction:column;align-items:stretch;padding:.5rem .75rem .75rem}.pied .action{display:block}.mini{width:100%;justify-content:center;padding:.45rem .4rem;font-size:.8rem;gap:.3rem}.mini small{display:none}.fiche{min-width:0}.voir{display:block;text-align:center}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.vitrine figure,h1 em,.sur i,#decor .couleurs{animation-duration:40s!important}}
+@keyframes pop{from{transform:scale(.7)}}
+@media (max-width:980px){.soleil{margin-left:60px;width:220px;height:220px;top:200px}.palmier.p2{display:none}.etapes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.ciel{min-height:0;padding-bottom:110px}.soleil{left:auto;right:-60px;margin:0;top:90px;width:180px;height:180px;opacity:.85}.palmier.p1{display:none}
+.nav nav a:not(:last-child){display:none}h1{text-shadow:3px 3px 0 var(--turquoise),6px 6px 0 var(--rose)}.hero>.intro{font-size:1.02rem}
+.choix-grille{gap:.6rem}.choix{padding:.55rem .85rem}.choix .ico{display:none}
+.etapes{grid-template-columns:1fr}.aide{padding:2rem 1.2rem 1.4rem}.entete,.md{padding-inline:1.1rem}
+.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.fiche{padding:8px;min-width:0}.fiche::after{display:none}.visuel{height:120px}.corps{padding:.6rem .2rem .2rem}.corps h3{font-size:1.1rem}.corps p{-webkit-line-clamp:2;font-size:.86rem}
+.pied{flex-direction:column;align-items:stretch;padding:.5rem .2rem .2rem}.pied .action{display:block}.mini{width:100%;justify-content:center;padding:.5rem .4rem;font-size:.82rem;gap:.3rem;transform:none}.mini small{display:none}.voir{display:block;text-align:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div id="decor" aria-hidden="true"><div class="couleurs"></div><div class="grille"></div><div class="lueur"></div><canvas id="vagues"></canvas></div>
-<div class="bande" aria-hidden="true"><i style="background:var(--android)"></i><i style="background:var(--mac)"></i><i style="background:var(--windows)"></i><i style="background:var(--linux)"></i><i style="background:var(--web)"></i></div>
+<div class="ciel">
+  <div class="soleil" aria-hidden="true"></div>
+  <svg class="palmier p1" aria-hidden="true" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg>
+  <svg class="palmier p2" aria-hidden="true" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/></g></svg>
+  <div class="mer" aria-hidden="true"><svg viewBox="0 0 2400 40" preserveAspectRatio="none"><path d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20T1350 20T1500 20T1650 20T1800 20T1950 20T2100 20T2250 20T2400 20V0H0z" fill="#FFC98A"/></svg><i></i><i></i></div>
 
-<div class="c nav">
-  <a class="logo" href="./"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#141c33"/><rect x="6" y="6" width="9" height="9" rx="2.5" fill="#3ddc84"/><rect x="17" y="6" width="9" height="9" rx="2.5" fill="#8ab4ff"/><rect x="6" y="17" width="9" height="9" rx="2.5" fill="#fbbf24"/><rect x="17" y="17" width="9" height="9" rx="2.5" fill="#f472b6"/></svg>TmzVQS</a>
-  <nav><a href="#applis">Les applis</a><a href="#aide">Installer</a><a href="https://github.com/TmzVQS">GitHub</a></nav>
+  <div class="c nav">
+    <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2B2340"/><path d="M5 16a11 11 0 0 1 22 0z" fill="#FF8DB8"/><path d="M5.6 19h20.8M7.2 22.5h17.6M10 26h12" stroke="#34C3C9" stroke-width="2.2" stroke-linecap="round"/></svg>TMZVQS</a>
+    <nav><a href="#applis">Les applis</a><a href="#aide">Installer</a><a href="https://github.com/TmzVQS">GitHub</a></nav>
+  </div>
+
+  <header class="c hero">
+    <p class="sur">32 projets open source</p>
+    <p class="neon">Sans pub,</p>
+    <h1>des applis gratuites, juste pour vous.</h1>
+    <p class="intro">Choisissez votre appareil, puis touchez une appli pour voir ce qu'elle fait et la télécharger directement depuis cette page.</p>
+    <ul class="promesses"><li>Gratuit</li><li>Sans compte</li><li>Sans pistage</li><li>Vos données restent chez vous</li></ul>
+  </header>
 </div>
-
-<header class="c hero">
-  <div class="accroche">
-    <p class="sur"><i></i>32 projets open source</p>
-    <h1>Des applis utiles, <em>gratuites</em>, sans pub ni pistage.</h1>
-    <p>Choisissez votre appareil, puis touchez une appli pour voir ce qu'elle fait et la télécharger directement depuis cette page.</p>
-    <ul class="promesses"><li>Gratuit</li><li>Sans publicité</li><li>Sans compte</li><li>Vos données restent chez vous</li></ul>
-  </div>
-  <div class="vitrine" aria-hidden="true">
-    <figure class="ecran"><img src="images/MinimalSteam.webp" alt=""></figure>
-    <figure class="tel t1"><img src="images/Nuage.webp" alt=""></figure>
-    <figure class="tel t2"><img src="images/MeloDyx.webp" alt=""></figure>
-    <figure class="tel t3"><img src="images/Pellicule.webp" alt=""></figure>
-  </div>
-</header>
 
 <main class="c" id="applis">
   <div class="choix-grille" role="group" aria-label="Choisir votre appareil"><button type="button" class="choix p-tout" data-filtre="tout" aria-pressed="true"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span class="lib">Tout<small>32 applis</small></span></button><button type="button" class="choix p-android" data-filtre="android" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 18a8.5 8.5 0 0 1 17 0z"/><path d="M7 8.2 5.3 5.4M17 8.2l1.7-2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/><circle cx="8.8" cy="14" r="1.1" fill="#0b0f17"/><circle cx="15.2" cy="14" r="1.1" fill="#0b0f17"/></svg></span><span class="lib">Android<small>11 applis</small></span></button><button type="button" class="choix p-mac" data-filtre="mac" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg></span><span class="lib">Mac<small>10 applis</small></span></button><button type="button" class="choix p-windows" data-filtre="windows" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.7 4.2 21 3v8.5h-9.3zM3 12.7h7.5v7.1L3 18.6zM11.7 12.7H21V21l-9.3-1.3z"/></svg></span><span class="lib">Windows<small>4 applis</small></span></button><button type="button" class="choix p-linux" data-filtre="linux" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C9.5 2 8 4 8 6.8c0 1.5-.6 2.6-1.6 4C5.2 12.5 4 14.6 4 17c0 2.8 3.4 5 8 5s8-2.2 8-5c0-2.4-1.2-4.5-2.4-6.2-1-1.4-1.6-2.5-1.6-4C16 4 14.5 2 12 2zM12 11.2c-1.9 0-3.2 2.2-3.2 4.9s1.3 4.5 3.2 4.5 3.2-1.8 3.2-4.5-1.3-4.9-3.2-4.9zM10.4 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM13.6 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM10.9 8.9h2.2L12 10.3z"/></svg></span><span class="lib">Linux<small>11 applis</small></span></button><button type="button" class="choix p-web" data-filtre="web" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg></span><span class="lib">Navigateur<small>3 applis</small></span></button></div>
@@ -284,6 +285,11 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
 <div class="corps"><h3><a href="#/Carnet">Carnet</a></h3><p>Rangez sur l&#x27;ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.</p></div>
 <div class="pied"><ul class="puces"><li class="p-mac" title="Mac"><svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg></li><li class="p-windows" title="Windows"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.7 4.2 21 3v8.5h-9.3zM3 12.7h7.5v7.1L3 18.6zM11.7 12.7H21V21l-9.3-1.3z"/></svg></li><li class="p-linux" title="Linux"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C9.5 2 8 4 8 6.8c0 1.5-.6 2.6-1.6 4C5.2 12.5 4 14.6 4 17c0 2.8 3.4 5 8 5s8-2.2 8-5c0-2.4-1.2-4.5-2.4-6.2-1-1.4-1.6-2.5-1.6-4C16 4 14.5 2 12 2zM12 11.2c-1.9 0-3.2 2.2-3.2 4.9s1.3 4.5 3.2 4.5 3.2-1.8 3.2-4.5-1.3-4.9-3.2-4.9zM10.4 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM13.6 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM10.9 8.9h2.2L12 10.3z"/></svg></li></ul><span class="action"></span></div>
 </article>
+<article class="fiche p-mac" data-nom="Biblifilm" data-p="mac" data-q="biblifilm biblifilm vos films et séries bien rangés, avec affiches et résumés trouvés tout seuls. un clic pour regarder. app macos, linux et windows : bibliothèque de films et séries, identifiés en ligne (titres, synopsis, affiches), lus avec vlc (mac, windows) ou mpv (linux, appimage)">
+<a class="ouvrir" href="#/Biblifilm" aria-label="Voir Biblifilm"><div class="visuel"><img src="images/Biblifilm.webp" width="640" height="453" alt="" loading="lazy" decoding="async"></div></a>
+<div class="corps"><h3><a href="#/Biblifilm">Biblifilm</a></h3><p>Vos films et séries bien rangés, avec affiches et résumés trouvés tout seuls. Un clic pour regarder.</p></div>
+<div class="pied"><ul class="puces"><li class="p-mac" title="Mac"><svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg></li></ul><span class="action"></span></div>
+</article>
 <article class="fiche p-mac" data-nom="MacWiFiSigner" data-p="mac" data-q="mac wi-fi signer macwifisigner pour les développeurs : garde vos propres applis iphone installées en les renouvelant tout seul par le wi-fi. garde tes propres applis iphone signées, toutes seules, par le wi-fi (compte apple gratuit, xcode)">
 <a class="ouvrir" href="#/MacWiFiSigner" aria-label="Voir Mac Wi-Fi Signer"><div class="visuel"><img src="images/MacWiFiSigner.webp" width="640" height="419" alt="" loading="lazy" decoding="async"></div></a>
 <div class="corps"><h3><a href="#/MacWiFiSigner">Mac Wi-Fi Signer</a></h3><p>Pour les développeurs : garde vos propres applis iPhone installées en les renouvelant tout seul par le Wi-Fi.</p></div>
@@ -303,11 +309,6 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
 <a class="ouvrir" href="#/TestEcran" aria-label="Voir Test Écran"><div class="visuel"><img src="images/TestEcran.webp" width="640" height="335" alt="" loading="lazy" decoding="async"></div></a>
 <div class="corps"><h3><a href="#/TestEcran">Test Écran</a></h3><p>Testez votre écran dans le navigateur : pixels morts, couleurs, noirs, fluidité.</p></div>
 <div class="pied"><ul class="puces"><li class="p-web" title="Navigateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg></li></ul><span class="action"></span></div>
-</article>
-<article class="fiche p-mac" data-nom="Biblifilm" data-p="mac" data-q="biblifilm biblifilm vos films et séries bien rangés, avec affiches et résumés trouvés tout seuls. un clic pour regarder. app macos, linux et windows : bibliothèque de films et séries, identifiés en ligne (titres, synopsis, affiches), lus avec vlc (mac, windows) ou mpv (linux, appimage)">
-<a class="ouvrir" href="#/Biblifilm" aria-label="Voir Biblifilm"><div class="visuel"><img src="images/Biblifilm.webp" width="640" height="453" alt="" loading="lazy" decoding="async"></div></a>
-<div class="corps"><h3><a href="#/Biblifilm">Biblifilm</a></h3><p>Vos films et séries bien rangés, avec affiches et résumés trouvés tout seuls. Un clic pour regarder.</p></div>
-<div class="pied"><ul class="puces"><li class="p-mac" title="Mac"><svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg></li></ul><span class="action"></span></div>
 </article>
 <article class="fiche p-mac" data-nom="NASBox" data-p="mac" data-q="nasbox nasbox transformez un mac en serveur multimédia pour la maison (films, musique, sauvegardes) et gérez-le depuis un autre mac. fait d&#x27;un mac un nas multimédia et le gère depuis un autre mac">
 <a class="ouvrir" href="#/NASBox" aria-label="Voir NASBox"><div class="visuel"><img src="images/NASBox.webp" width="640" height="413" alt="" loading="lazy" decoding="async"></div></a>
@@ -383,7 +384,7 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
   <p class="rien" id="rien" hidden>Aucune appli ne correspond.</p>
 
   <section class="aide" id="aide">
-    <h2>Comment installer ?</h2>
+    <h2>Installer, <em>tranquille</em></h2>
     <p>Ces applis ne passent pas par le Play Store ou l'App Store : la première fois, votre appareil demande une confirmation. C'est normal.</p>
     <div class="etapes">
       <div class="etape p-android"><h3>Android</h3><ol>
@@ -400,7 +401,7 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
   </section>
 </main>
 
-<footer class="c"><span>Tout est open source sur <a href="https://github.com/TmzVQS">github.com/TmzVQS</a></span><span>Mis à jour le 14/12/2026</span></footer>
+<footer class="c"><span>Tout est open source sur <a href="https://github.com/TmzVQS">github.com/TmzVQS</a></span><span><em>mis à jour</em> le 15/12/2026</span></footer>
 
 <dialog id="panneau" aria-labelledby="p-nom">
   <div class="fermer"><button type="button" aria-label="Fermer" data-fermer>×</button></div>
@@ -414,7 +415,7 @@ h1 em{background:linear-gradient(90deg,var(--android),var(--mac),var(--web),var(
   <div class="md" id="p-md"></div>
 </dialog>
 
-<script type="application/json" id="donnees">{"DomoTech": {"nom": "DomoTech", "texte": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.", "plats": ["android", "mac", "windows", "linux"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.22/DomoTech-1.0.22.apk", "t": "4 Mo", "p": "android", "principal": true}, {"l": "Linux", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.22/DomoTech-x86_64.AppImage", "t": "10 Mo", "p": "linux", "principal": true}, {"l": "Mac", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.22/DomoTech-Mac.zip", "t": "7 Mo", "p": "mac", "principal": true}, {"l": "Windows", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.22/DomoTech.exe", "t": "20 Mo", "p": "windows", "principal": true}], "site": "", "version": "1.0.22", "code": "https://github.com/TmzVQS/DomoTech"}, "MeloDyx": {"nom": "MéloDyx", "texte": "Écoutez la musique de YouTube sans publicité, même sans Internet : téléchargez vos titres et faites vos playlists.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/MeloDyx/releases/download/v1.5.16/MeloDyx-1.5.16-arm64-v8a.apk", "t": "74 Mo", "p": "android", "principal": true}, {"l": "Android, émulateur PC", "u": "https://github.com/TmzVQS/MeloDyx/releases/download/v1.5.16/MeloDyx-1.5.16-x86_64.apk", "t": "77 Mo", "p": "android", "principal": false}, {"l": "Android, ancien téléphone", "u": "https://github.com/TmzVQS/MeloDyx/releases/download/v1.5.16/MeloDyx-1.5.16-armeabi-v7a.apk", "t": "68 Mo", "p": "android", "principal": false}], "site": "", "version": "1.5.16", "code": "https://github.com/TmzVQS/MeloDyx"}, "Nutrifood": {"nom": "NutriFood", "texte": "Que cuisiner avec ce qu'il y a dans le frigo ? 4 600 recettes, un scanner pour savoir si un produit est bon pour la santé, et un journal de vos repas.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Nutrifood/releases/download/v1.1.23/Nutrifood-1.1.23.apk", "t": "66 Mo", "p": "android", "principal": true}], "site": "", "version": "1.1.23", "code": "https://github.com/TmzVQS/Nutrifood"}, "Pellicule": {"nom": "Pellicule", "texte": "Une galerie photo qui retrouve vos photos par ce qu'elles montrent (« plage », « chat »), par visage ou par lieu, sans rien envoyer sur Internet.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Pellicule/releases/download/v2.0.15/Pellicule-2.0.15.apk", "t": "207 Mo", "p": "android", "principal": true}], "site": "", "version": "2.0.15", "code": "https://github.com/TmzVQS/Pellicule"}, "Nuage": {"nom": "Nuage", "texte": "La météo de l'endroit où vous êtes, avec le radar de pluie. Sans publicité et sans être suivi.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Nuage/releases/download/v1.1.9/Nuage-1.1.9.apk", "t": "15 Mo", "p": "android", "principal": true}], "site": "", "version": "1.1.9", "code": "https://github.com/TmzVQS/Nuage"}, "Fichiers": {"nom": "Fichiers", "texte": "Retrouvez, rangez et faites le ménage dans les fichiers du téléphone, avec une corbeille et un coffre-fort protégé.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Fichiers/releases/download/v2.0.6/Fichiers-2.0.6.apk", "t": "58 Mo", "p": "android", "principal": true}], "site": "", "version": "2.0.6", "code": "https://github.com/TmzVQS/Fichiers"}, "Calendrimoi": {"nom": "Calendrimoi", "texte": "Un agenda qui marche sans Internet : écrivez « dentiste mardi 14h » et le rendez-vous est créé. Avec widgets et synchro Google, Proton ou Apple.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Calendrimoi/releases/download/v1.0.3/Calendrimoi-1.0.3.apk", "t": "5 Mo", "p": "android", "principal": true}], "site": "", "version": "1.0.3", "code": "https://github.com/TmzVQS/Calendrimoi"}, "Monivie": {"nom": "Moni-vie", "texte": "Toutes vos mesures de santé au même endroit (tension, poids, sommeil, pas…) et un rapport PDF à montrer au médecin.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Monivie/releases/download/v1.8.0/Moni-vie-1.8.0.apk", "t": "4 Mo", "p": "android", "principal": true}], "site": "", "version": "1.8.0", "code": "https://github.com/TmzVQS/Monivie"}, "Moni-sport": {"nom": "Moni-sport", "texte": "Enregistrez vos sorties au GPS (course, rando, vélo…), trouvez les itinéraires et lieux de sport autour de vous, suivez vos parcours. Sans compte.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Moni-sport/releases/download/v1.1.0/Moni-sport-1.1.0.apk", "t": "41 Mo", "p": "android", "principal": true}], "site": "https://github.com/TmzVQS/Moni-sport/releases/latest", "version": "1.1.0", "code": "https://github.com/TmzVQS/Moni-sport"}, "Medifiche": {"nom": "Médifiche", "texte": "Un pilulier qui rappelle l'heure des médicaments, un journal pour noter comment vous allez, et une fiche claire pour le médecin.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Medifiche/releases/download/v1.0.5/Medifiche-1.0.5.apk", "t": "5 Mo", "p": "android", "principal": true}], "site": "", "version": "1.0.5", "code": "https://github.com/TmzVQS/Medifiche"}, "MesDroits": {"nom": "Mes Droits", "texte": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/MesDroits/releases/download/v1.0.0/MesDroits-1.0.0.apk", "t": "3 Mo", "p": "android", "principal": true}], "site": "", "version": "1.0.0", "code": "https://github.com/TmzVQS/MesDroits"}, "MeloDyx-Desktop": {"nom": "MéloDyx pour ordinateur", "texte": "MéloDyx sur ordinateur : écoutez et téléchargez votre musique, puis envoyez-la sur votre téléphone par le Wi-Fi de la maison.", "plats": ["mac", "windows", "linux"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/MeloDyx-Desktop/releases/download/v1.0.18/MeloDyx-Mac.zip", "t": "9 Mo", "p": "mac", "principal": true}, {"l": "Linux", "u": "https://github.com/TmzVQS/MeloDyx-Desktop/releases/download/v1.0.18/MeloDyx-x86_64.AppImage", "t": "10 Mo", "p": "linux", "principal": true}, {"l": "Windows", "u": "https://github.com/TmzVQS/MeloDyx-Desktop/releases/download/v1.0.18/MeloDyx.exe", "t": "21 Mo", "p": "windows", "principal": true}], "site": "", "version": "1.0.18", "code": "https://github.com/TmzVQS/MeloDyx-Desktop"}, "Carnet": {"nom": "Carnet", "texte": "Rangez sur l'ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.", "plats": ["mac", "windows", "linux"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Carnet/releases/download/v1.0.1/Carnet-Mac.zip", "t": "5 Mo", "p": "mac", "principal": true}, {"l": "Linux", "u": "https://github.com/TmzVQS/Carnet/releases/download/v1.0.1/Carnet-x86_64.AppImage", "t": "6 Mo", "p": "linux", "principal": true}, {"l": "Windows", "u": "https://github.com/TmzVQS/Carnet/releases/download/v1.0.1/Carnet.exe", "t": "13 Mo", "p": "windows", "principal": true}], "site": "", "version": "1.0.1", "code": "https://github.com/TmzVQS/Carnet"}, "MacWiFiSigner": {"nom": "Mac Wi-Fi Signer", "texte": "Pour les développeurs : garde vos propres applis iPhone installées en les renouvelant tout seul par le Wi-Fi.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/MacWiFiSigner/releases/download/v1.0.2/MacWiFiSigner-1.0.2-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.0.2", "code": "https://github.com/TmzVQS/MacWiFiSigner"}, "SaveSteam": {"nom": "SaveSteam", "texte": "Retrouvez et sauvegardez les parties de vos jeux Steam sous Linux.", "plats": ["linux"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/SaveSteam"}, "windows-sync-horloge": {"nom": "Horloge Windows", "texte": "Windows et Linux sur le même PC ? Remet Windows à l'heure juste à chaque démarrage.", "plats": ["windows"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/windows-sync-horloge"}, "TestEcran": {"nom": "Test Écran", "texte": "Testez votre écran dans le navigateur : pixels morts, couleurs, noirs, fluidité.", "plats": ["web"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/TestEcran"}, "Biblifilm": {"nom": "Biblifilm", "texte": "Vos films et séries bien rangés, avec affiches et résumés trouvés tout seuls. Un clic pour regarder.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Biblifilm/releases/download/v1.4.5/Biblifilm-1.4.5-macOS-arm64.zip", "t": "16 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.4.5", "code": "https://github.com/TmzVQS/Biblifilm"}, "NASBox": {"nom": "NASBox", "texte": "Transformez un Mac en serveur multimédia pour la maison (films, musique, sauvegardes) et gérez-le depuis un autre Mac.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/NASBox/releases/download/v2.2.0/NASBox-2.2.0-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "2.2.0", "code": "https://github.com/TmzVQS/NASBox"}, "SansGoogle": {"nom": "Sans Google", "texte": "Un guide pas à pas pour utiliser un téléphone Android sans Google : quelles applis prendre, quels réglages, comment sauvegarder.", "plats": ["web"], "dl": [], "site": "https://tmzvqs.github.io/SansGoogle/", "version": "", "code": "https://github.com/TmzVQS/SansGoogle"}, "Pli": {"nom": "Pli", "texte": "Ouvrez dans le navigateur un document médical protégé qu'un patient vous a envoyé. Rien n'est gardé sur un serveur.", "plats": ["web"], "dl": [], "site": "https://tmzvqs.github.io/Pli/", "version": "", "code": "https://github.com/TmzVQS/Pli"}, "Recomps": {"nom": "Recomps", "texte": "Pour les joueurs sur Mac : trouvez, téléchargez et tenez à jour les jeux Nintendo 64 adaptés pour ordinateur.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Recomps/releases/download/v1.3.6/Recomps-1.3.6-macOS-arm64.zip", "t": "1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.3.6", "code": "https://github.com/TmzVQS/Recomps"}, "MacSleep": {"nom": "MacSleep", "texte": "Choisissez quand le Mac se met en veille, s'éteint ou se rallume (par exemple : éteint à minuit, rallumé à 8 h).", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/MacSleep/releases/download/v1.1.3/MacSleep-1.1.3-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.1.3", "code": "https://github.com/TmzVQS/MacSleep"}, "Biblijeu": {"nom": "Biblijeu", "texte": "Tous vos jeux au même endroit avec leurs jaquettes : un clic pour jouer, et vos sauvegardes sont mises à l'abri.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Biblijeu/releases/download/v1.3.8/Biblijeu-1.3.8-macOS-arm64.zip", "t": "2 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.3.8", "code": "https://github.com/TmzVQS/Biblijeu"}, "AtelierNX": {"nom": "Atelier NX", "texte": "Pour les bricoleurs : transforme des jeux Switch en applis Mac ou iPhone, sans taper de commandes.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/AtelierNX/releases/download/v1.2.3/AtelierNX-1.2.3-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.2.3", "code": "https://github.com/TmzVQS/AtelierNX"}, "SteamJaquettes": {"nom": "Steam Jaquettes", "texte": "Ajoute de belles jaquettes aux jeux que vous avez ajoutés vous-même à Steam.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/SteamJaquettes/releases/download/v1.0.3/SteamJaquettes-1.0.3-linux-x86_64.AppImage", "t": "5 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.3", "code": "https://github.com/TmzVQS/SteamJaquettes"}, "PowerCap": {"nom": "PowerCap", "texte": "Faites consommer moins (et chauffer moins) votre carte graphique NVIDIA, et voyez ce que consomme votre PC.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/PowerCap/releases/download/v1.0.8/PowerCap-1.0.8-linux-x86_64.AppImage", "t": "4 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.8", "code": "https://github.com/TmzVQS/PowerCap"}, "MinimalSteam": {"nom": "Minimal Steam", "texte": "Lancez vos jeux Steam et les autres depuis une bibliothèque simple, sans le magasin ni le reste de Steam.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/MinimalSteam/releases/download/v1.3.10/MinimalSteam-1.3.10-linux-x86_64.AppImage", "t": "6 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.3.10", "code": "https://github.com/TmzVQS/MinimalSteam"}, "HyperOuieCloudIIIBazzite": {"nom": "HyperOuïe", "texte": "Réglez le casque HyperX Cloud III sous Linux : égaliseur, son 3D, micro.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/HyperOuieCloudIIIBazzite/releases/download/v1.0.3/HyperOuieCloudIIIBazzite-1.0.3-linux-x86_64.AppImage", "t": "5 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.3", "code": "https://github.com/TmzVQS/HyperOuieCloudIIIBazzite"}, "DoomLauncher": {"nom": "Doom Launcher", "texte": "Jouez à DOOM sous Linux : choisissez l'épisode et les mods dans une fenêtre simple.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/DoomLauncher/releases/download/v1.0.2/DOOM_Launcher-x86_64.AppImage", "t": "< 1 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.2", "code": "https://github.com/TmzVQS/DoomLauncher"}, "ClairObscur": {"nom": "Clair Obscur", "texte": "Passe l'ordinateur en mode clair ou sombre aux heures que vous choisissez.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/ClairObscur/releases/download/v1.0.0/ClairObscur-1.0.0-linux-x86_64.AppImage", "t": "3 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.0", "code": "https://github.com/TmzVQS/ClairObscur"}, "BazziteAutoUpdater": {"nom": "Bazzite Auto Updater", "texte": "Met à jour, redémarre et éteint votre PC Bazzite tout seul, aux heures choisies.", "plats": ["linux"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/BazziteAutoUpdater"}}</script>
+<script type="application/json" id="donnees">{"DomoTech": {"nom": "DomoTech", "texte": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.", "plats": ["android", "mac", "windows", "linux"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.24/DomoTech-1.0.24.apk", "t": "4 Mo", "p": "android", "principal": true}, {"l": "Linux", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.24/DomoTech-x86_64.AppImage", "t": "10 Mo", "p": "linux", "principal": true}, {"l": "Mac", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.24/DomoTech-Mac.zip", "t": "7 Mo", "p": "mac", "principal": true}, {"l": "Windows", "u": "https://github.com/TmzVQS/DomoTech/releases/download/v1.0.24/DomoTech.exe", "t": "20 Mo", "p": "windows", "principal": true}], "site": "", "version": "1.0.24", "code": "https://github.com/TmzVQS/DomoTech"}, "MeloDyx": {"nom": "MéloDyx", "texte": "Écoutez la musique de YouTube sans publicité, même sans Internet : téléchargez vos titres et faites vos playlists.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/MeloDyx/releases/download/v1.5.18/MeloDyx-1.5.18-arm64-v8a.apk", "t": "74 Mo", "p": "android", "principal": true}, {"l": "Android, ancien téléphone", "u": "https://github.com/TmzVQS/MeloDyx/releases/download/v1.5.18/MeloDyx-1.5.18-armeabi-v7a.apk", "t": "68 Mo", "p": "android", "principal": false}, {"l": "Android, émulateur PC", "u": "https://github.com/TmzVQS/MeloDyx/releases/download/v1.5.18/MeloDyx-1.5.18-x86_64.apk", "t": "77 Mo", "p": "android", "principal": false}], "site": "", "version": "1.5.18", "code": "https://github.com/TmzVQS/MeloDyx"}, "Nutrifood": {"nom": "NutriFood", "texte": "Que cuisiner avec ce qu'il y a dans le frigo ? 4 600 recettes, un scanner pour savoir si un produit est bon pour la santé, et un journal de vos repas.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Nutrifood/releases/download/v1.1.25/Nutrifood-1.1.25.apk", "t": "66 Mo", "p": "android", "principal": true}], "site": "", "version": "1.1.25", "code": "https://github.com/TmzVQS/Nutrifood"}, "Pellicule": {"nom": "Pellicule", "texte": "Une galerie photo qui retrouve vos photos par ce qu'elles montrent (« plage », « chat »), par visage ou par lieu, sans rien envoyer sur Internet.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Pellicule/releases/download/v2.0.15/Pellicule-2.0.15.apk", "t": "207 Mo", "p": "android", "principal": true}], "site": "", "version": "2.0.15", "code": "https://github.com/TmzVQS/Pellicule"}, "Nuage": {"nom": "Nuage", "texte": "La météo de l'endroit où vous êtes, avec le radar de pluie. Sans publicité et sans être suivi.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Nuage/releases/download/v1.1.9/Nuage-1.1.9.apk", "t": "15 Mo", "p": "android", "principal": true}], "site": "", "version": "1.1.9", "code": "https://github.com/TmzVQS/Nuage"}, "Fichiers": {"nom": "Fichiers", "texte": "Retrouvez, rangez et faites le ménage dans les fichiers du téléphone, avec une corbeille et un coffre-fort protégé.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Fichiers/releases/download/v2.0.6/Fichiers-2.0.6.apk", "t": "58 Mo", "p": "android", "principal": true}], "site": "", "version": "2.0.6", "code": "https://github.com/TmzVQS/Fichiers"}, "Calendrimoi": {"nom": "Calendrimoi", "texte": "Un agenda qui marche sans Internet : écrivez « dentiste mardi 14h » et le rendez-vous est créé. Avec widgets et synchro Google, Proton ou Apple.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Calendrimoi/releases/download/v1.0.19/Calendrimoi-1.0.19.apk", "t": "5 Mo", "p": "android", "principal": true}], "site": "", "version": "1.0.19", "code": "https://github.com/TmzVQS/Calendrimoi"}, "Monivie": {"nom": "Moni-vie", "texte": "Toutes vos mesures de santé au même endroit (tension, poids, sommeil, pas…) et un rapport PDF à montrer au médecin.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Monivie/releases/download/v1.8.0/Moni-vie-1.8.0.apk", "t": "4 Mo", "p": "android", "principal": true}], "site": "", "version": "1.8.0", "code": "https://github.com/TmzVQS/Monivie"}, "Moni-sport": {"nom": "Moni-sport", "texte": "Enregistrez vos sorties au GPS (course, rando, vélo…), trouvez les itinéraires et lieux de sport autour de vous, suivez vos parcours. Sans compte.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Moni-sport/releases/download/v1.1.2/Moni-sport-1.1.2.apk", "t": "41 Mo", "p": "android", "principal": true}], "site": "https://github.com/TmzVQS/Moni-sport/releases/latest", "version": "1.1.2", "code": "https://github.com/TmzVQS/Moni-sport"}, "Medifiche": {"nom": "Médifiche", "texte": "Un pilulier qui rappelle l'heure des médicaments, un journal pour noter comment vous allez, et une fiche claire pour le médecin.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/Medifiche/releases/download/v1.0.5/Medifiche-1.0.5.apk", "t": "5 Mo", "p": "android", "principal": true}], "site": "", "version": "1.0.5", "code": "https://github.com/TmzVQS/Medifiche"}, "MesDroits": {"nom": "Mes Droits", "texte": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.", "plats": ["android"], "dl": [{"l": "Android", "u": "https://github.com/TmzVQS/MesDroits/releases/download/v1.0.0/MesDroits-1.0.0.apk", "t": "3 Mo", "p": "android", "principal": true}], "site": "", "version": "1.0.0", "code": "https://github.com/TmzVQS/MesDroits"}, "MeloDyx-Desktop": {"nom": "MéloDyx pour ordinateur", "texte": "MéloDyx sur ordinateur : écoutez et téléchargez votre musique, puis envoyez-la sur votre téléphone par le Wi-Fi de la maison.", "plats": ["mac", "windows", "linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/MeloDyx-Desktop/releases/download/v1.0.23/MeloDyx-x86_64.AppImage", "t": "12 Mo", "p": "linux", "principal": true}, {"l": "Windows", "u": "https://github.com/TmzVQS/MeloDyx-Desktop/releases/download/v1.0.23/MeloDyx.exe", "t": "23 Mo", "p": "windows", "principal": true}], "site": "", "version": "1.0.23", "code": "https://github.com/TmzVQS/MeloDyx-Desktop"}, "Carnet": {"nom": "Carnet", "texte": "Rangez sur l'ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.", "plats": ["mac", "windows", "linux"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Carnet/releases/download/v1.0.1/Carnet-Mac.zip", "t": "5 Mo", "p": "mac", "principal": true}, {"l": "Linux", "u": "https://github.com/TmzVQS/Carnet/releases/download/v1.0.1/Carnet-x86_64.AppImage", "t": "6 Mo", "p": "linux", "principal": true}, {"l": "Windows", "u": "https://github.com/TmzVQS/Carnet/releases/download/v1.0.1/Carnet.exe", "t": "13 Mo", "p": "windows", "principal": true}], "site": "", "version": "1.0.1", "code": "https://github.com/TmzVQS/Carnet"}, "Biblifilm": {"nom": "Biblifilm", "texte": "Vos films et séries bien rangés, avec affiches et résumés trouvés tout seuls. Un clic pour regarder.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Biblifilm/releases/download/v1.4.6/Biblifilm-1.4.6-macOS-arm64.zip", "t": "16 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.4.6", "code": "https://github.com/TmzVQS/Biblifilm"}, "MacWiFiSigner": {"nom": "Mac Wi-Fi Signer", "texte": "Pour les développeurs : garde vos propres applis iPhone installées en les renouvelant tout seul par le Wi-Fi.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/MacWiFiSigner/releases/download/v1.0.2/MacWiFiSigner-1.0.2-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.0.2", "code": "https://github.com/TmzVQS/MacWiFiSigner"}, "SaveSteam": {"nom": "SaveSteam", "texte": "Retrouvez et sauvegardez les parties de vos jeux Steam sous Linux.", "plats": ["linux"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/SaveSteam"}, "windows-sync-horloge": {"nom": "Horloge Windows", "texte": "Windows et Linux sur le même PC ? Remet Windows à l'heure juste à chaque démarrage.", "plats": ["windows"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/windows-sync-horloge"}, "TestEcran": {"nom": "Test Écran", "texte": "Testez votre écran dans le navigateur : pixels morts, couleurs, noirs, fluidité.", "plats": ["web"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/TestEcran"}, "NASBox": {"nom": "NASBox", "texte": "Transformez un Mac en serveur multimédia pour la maison (films, musique, sauvegardes) et gérez-le depuis un autre Mac.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/NASBox/releases/download/v2.2.0/NASBox-2.2.0-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "2.2.0", "code": "https://github.com/TmzVQS/NASBox"}, "SansGoogle": {"nom": "Sans Google", "texte": "Un guide pas à pas pour utiliser un téléphone Android sans Google : quelles applis prendre, quels réglages, comment sauvegarder.", "plats": ["web"], "dl": [], "site": "https://tmzvqs.github.io/SansGoogle/", "version": "", "code": "https://github.com/TmzVQS/SansGoogle"}, "Pli": {"nom": "Pli", "texte": "Ouvrez dans le navigateur un document médical protégé qu'un patient vous a envoyé. Rien n'est gardé sur un serveur.", "plats": ["web"], "dl": [], "site": "https://tmzvqs.github.io/Pli/", "version": "", "code": "https://github.com/TmzVQS/Pli"}, "Recomps": {"nom": "Recomps", "texte": "Pour les joueurs sur Mac : trouvez, téléchargez et tenez à jour les jeux Nintendo 64 adaptés pour ordinateur.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Recomps/releases/download/v1.3.6/Recomps-1.3.6-macOS-arm64.zip", "t": "1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.3.6", "code": "https://github.com/TmzVQS/Recomps"}, "MacSleep": {"nom": "MacSleep", "texte": "Choisissez quand le Mac se met en veille, s'éteint ou se rallume (par exemple : éteint à minuit, rallumé à 8 h).", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/MacSleep/releases/download/v1.1.3/MacSleep-1.1.3-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.1.3", "code": "https://github.com/TmzVQS/MacSleep"}, "Biblijeu": {"nom": "Biblijeu", "texte": "Tous vos jeux au même endroit avec leurs jaquettes : un clic pour jouer, et vos sauvegardes sont mises à l'abri.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/Biblijeu/releases/download/v1.3.8/Biblijeu-1.3.8-macOS-arm64.zip", "t": "2 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.3.8", "code": "https://github.com/TmzVQS/Biblijeu"}, "AtelierNX": {"nom": "Atelier NX", "texte": "Pour les bricoleurs : transforme des jeux Switch en applis Mac ou iPhone, sans taper de commandes.", "plats": ["mac"], "dl": [{"l": "Mac", "u": "https://github.com/TmzVQS/AtelierNX/releases/download/v1.2.3/AtelierNX-1.2.3-macOS-arm64.zip", "t": "< 1 Mo", "p": "mac", "principal": true}], "site": "", "version": "1.2.3", "code": "https://github.com/TmzVQS/AtelierNX"}, "SteamJaquettes": {"nom": "Steam Jaquettes", "texte": "Ajoute de belles jaquettes aux jeux que vous avez ajoutés vous-même à Steam.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/SteamJaquettes/releases/download/v1.0.3/SteamJaquettes-1.0.3-linux-x86_64.AppImage", "t": "5 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.3", "code": "https://github.com/TmzVQS/SteamJaquettes"}, "PowerCap": {"nom": "PowerCap", "texte": "Faites consommer moins (et chauffer moins) votre carte graphique NVIDIA, et voyez ce que consomme votre PC.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/PowerCap/releases/download/v1.0.8/PowerCap-1.0.8-linux-x86_64.AppImage", "t": "4 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.8", "code": "https://github.com/TmzVQS/PowerCap"}, "MinimalSteam": {"nom": "Minimal Steam", "texte": "Lancez vos jeux Steam et les autres depuis une bibliothèque simple, sans le magasin ni le reste de Steam.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/MinimalSteam/releases/download/v1.3.10/MinimalSteam-1.3.10-linux-x86_64.AppImage", "t": "6 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.3.10", "code": "https://github.com/TmzVQS/MinimalSteam"}, "HyperOuieCloudIIIBazzite": {"nom": "HyperOuïe", "texte": "Réglez le casque HyperX Cloud III sous Linux : égaliseur, son 3D, micro.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/HyperOuieCloudIIIBazzite/releases/download/v1.0.3/HyperOuieCloudIIIBazzite-1.0.3-linux-x86_64.AppImage", "t": "5 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.3", "code": "https://github.com/TmzVQS/HyperOuieCloudIIIBazzite"}, "DoomLauncher": {"nom": "Doom Launcher", "texte": "Jouez à DOOM sous Linux : choisissez l'épisode et les mods dans une fenêtre simple.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/DoomLauncher/releases/download/v1.0.2/DOOM_Launcher-x86_64.AppImage", "t": "< 1 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.2", "code": "https://github.com/TmzVQS/DoomLauncher"}, "ClairObscur": {"nom": "Clair Obscur", "texte": "Passe l'ordinateur en mode clair ou sombre aux heures que vous choisissez.", "plats": ["linux"], "dl": [{"l": "Linux", "u": "https://github.com/TmzVQS/ClairObscur/releases/download/v1.0.0/ClairObscur-1.0.0-linux-x86_64.AppImage", "t": "3 Mo", "p": "linux", "principal": true}], "site": "", "version": "1.0.0", "code": "https://github.com/TmzVQS/ClairObscur"}, "BazziteAutoUpdater": {"nom": "Bazzite Auto Updater", "texte": "Met à jour, redémarre et éteint votre PC Bazzite tout seul, aux heures choisies.", "plats": ["linux"], "dl": [], "site": "", "version": "", "code": "https://github.com/TmzVQS/BazziteAutoUpdater"}}</script>
 <script>
 (()=>{
 const D=JSON.parse(document.getElementById('donnees').textContent),$=s=>document.querySelector(s),
@@ -480,66 +481,10 @@ route();
 })();
 
 (()=>{
-/* ---------- Fond animé : vagues de lignes et lueur qui suivent la souris ou le doigt ----------
-   Sans souris (téléphone, ou souris immobile), la bosse des vagues se promène toute seule ; un toucher la fait naître là.
-   Léger : couleurs et lueur sont des calques déplacés par la carte graphique ; seules 14 lignes sont redessinées,
-   et tout s'arrête quand l'onglet est caché ou qu'une fiche est ouverte. */
-const cv=document.getElementById('vagues'),cx=cv.getContext('2d'),dlg=document.getElementById('panneau'),lueur=document.querySelector('#decor .lueur');
-const lent=matchMedia('(prefers-reduced-motion: reduce)').matches?.25:1,NB=14;
-let l=0,h=0,t=0,der=performance.now(),derMvt=-1e9;
-const s={x:0,y:0,cx:0,cy:0,force:0};
-function taille(){const dpr=Math.min(devicePixelRatio||1,1.5);l=innerWidth;h=innerHeight;cv.width=Math.round(l*dpr);cv.height=Math.round(h*dpr);cx.setTransform(dpr,0,0,dpr,0,0);s.cx=s.cx||l*.6;s.cy=s.cy||h*.4}
-taille();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(taille,150)});
-const suivre=e=>{s.x=e.clientX;s.y=e.clientY;derMvt=performance.now()};
-addEventListener('pointermove',suivre,{passive:true});
-// un clic ou un toucher lance une onde circulaire qui soulève les lignes en s'éloignant
-const ondes=[];
-addEventListener('pointerdown',e=>{suivre(e);ondes.push({x:e.clientX,y:e.clientY,t:0});if(ondes.length>4)ondes.shift()},{passive:true});
-function image(now){
-  requestAnimationFrame(image);
-  if(document.hidden||dlg&&dlg.open){der=now;return}
-  const dt=Math.min(50,now-der)/1000*lent;der=now;t+=dt;
-  // point suivi : la souris ou le doigt s'il a bougé il y a peu, sinon une promenade lente
-  const libre=now-derMvt>3000;
-  const px=libre?l*(.5+.34*Math.sin(t*.21)+.08*Math.sin(t*.67)):s.x,py=libre?h*(.45+.3*Math.sin(t*.29+1)):s.y;
-  s.cx+=(px-s.cx)*.06;s.cy+=(py-s.cy)*.06;s.force+=((libre?.65:1)-s.force)*.04;
-  lueur.style.transform=`translate3d(${s.cx|0}px,${s.cy|0}px,0)`;
-  const teinte=250+(s.cx/l)*80,pas=Math.max(14,l/80);
-  for(const o of ondes)o.t+=dt;
-  while(ondes.length&&ondes[0].t>2.2)ondes.shift();
-  cx.clearRect(0,0,l,h);cx.lineWidth=1.4;
-  const vit=Math.max(l,h)*.36; // vitesse de l'onde : plus lente sur petit écran
-  const eclat=ondes.reduce((m,o)=>Math.max(m,.18*(1-o.t/2.2)),0);
-  for(let i=0;i<NB;i++){
-    const base=h*(.08+.86*i/(NB-1)),amp=10+6*Math.sin(i*1.7);
-    const g=cx.createLinearGradient(0,0,l,0);
-    g.addColorStop(0,`hsl(${teinte-40} 90% 70% / 0)`);
-    g.addColorStop(.5,`hsl(${teinte+i*4} 90% 72% / ${.24+.1*Math.sin(t*.8+i)+eclat})`);
-    g.addColorStop(1,`hsl(${teinte+40} 90% 70% / 0)`);
-    cx.strokeStyle=g;cx.beginPath();
-    for(let x=-pas;x<=l+pas;x+=pas){
-      let y=base+amp*Math.sin(x*.006+t*.9+i*.55)+amp*.5*Math.sin(x*.013-t*.6+i);
-      const dx=x-s.cx,dy=base-s.cy,d2=dx*dx+dy*dy*2.2;
-      if(d2<160000)y+=s.force*60*Math.exp(-d2/26000)*Math.sin(dx*.03-t*4);
-      for(const o of ondes){const ox=x-o.x,oy=base-o.y,d=Math.sqrt(ox*ox+oy*oy),front=o.t*vit,e=d-front;
-        if(e>-90&&e<90){const k=(1-o.t/2.2);y+=k*k*34*Math.exp(-e*e/1800)*Math.sin(e*.07)*(oy<0?-1:1)}}
-      x===-pas?cx.moveTo(x,y):cx.lineTo(x,y);
-    }
-    cx.stroke();
-  }
-  // anneau lumineux qui accompagne chaque onde
-  for(const o of ondes){const k=1-o.t/2.2,r=o.t*vit;cx.lineWidth=2+6*k;cx.strokeStyle=`hsl(${teinte+20} 95% 75% / ${.32*k*k})`;
-    cx.beginPath();cx.arc(o.x,o.y,r,0,Math.PI*2);cx.stroke()}
-}
-requestAnimationFrame(image);
-
-// Cartes : apparition au défilement, et une lueur qui suit la souris
+/* ---------- Apparitions au défilement (le reste des animations est en CSS) ---------- */
 document.documentElement.classList.add('anim');
-const cartes=[...document.querySelectorAll('#liste .fiche, .etape, .choix')];
 const vigie=new IntersectionObserver(es=>{let i=0;for(const e of es)if(e.isIntersecting){e.target.style.setProperty('--r',i++%8);e.target.classList.add('vu');vigie.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
-for(const c of cartes){c.classList.add('a-voir');vigie.observe(c)}
-let survol=null,sx=0,sy=0,prevu=0;
-for(const f of document.querySelectorAll('#liste .fiche'))f.addEventListener('pointermove',e=>{survol=f;sx=e.clientX;sy=e.clientY;if(!prevu){prevu=requestAnimationFrame(()=>{prevu=0;const r=survol.getBoundingClientRect();survol.style.setProperty('--mx',sx-r.left+'px');survol.style.setProperty('--my',sy-r.top+'px')})}},{passive:true});
+for(const c of document.querySelectorAll('#liste .fiche, .etape, .choix')){c.classList.add('a-voir');vigie.observe(c)}
 })();
 </script>
 </body>

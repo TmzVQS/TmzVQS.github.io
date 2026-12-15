@@ -316,6 +316,19 @@ def fiche(d: dict, infos: dict) -> str:
             f'<div class="pied"><ul class="puces">{puces}</ul><span class="action"></span></div>\n</article>')
 
 
+def musiques() -> dict:
+    """Les musiques d'ambiance déposées dans musique/ : jour, soir et nuit (.m4a, .mp3, .ogg ou .opus).
+    Sans fichier, le bouton du son n'apparaît pas ; s'il en manque, le site prend celle du jour."""
+    trouve = {}
+    for moment in ("jour", "soir", "nuit"):
+        for ext in ("m4a", "mp3", "ogg", "opus"):
+            f = ICI / "musique" / f"{moment}.{ext}"
+            if f.exists():
+                trouve[moment] = f"musique/{f.name}?v={int(f.stat().st_mtime)}"
+                break
+    return trouve
+
+
 def main() -> None:
     tous = depots()
     rang = {n: i for i, n in enumerate(EN_PREMIER)}
@@ -346,6 +359,7 @@ def main() -> None:
             .replace("{{PROJETS}}", "\n".join(fiches))
             .replace("{{CHOIX}}", boutons)
             .replace("{{DONNEES}}", json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("{{MUSIQUE}}", json.dumps(musiques()))
             .replace("{{NB}}", str(len(tous)))
             .replace("{{DATE}}", datetime.now(timezone.utc).strftime("%d/%m/%Y")))
     (ICI / "index.html").write_text(page, encoding="utf-8")

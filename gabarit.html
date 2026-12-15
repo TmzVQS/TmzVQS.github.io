@@ -107,7 +107,7 @@ h1{margin-top:.5rem;max-width:13ch;font-size:clamp(2.6rem,5.4vw,4.3rem);line-hei
 [data-theme=clair] .theme .soleil-i,[data-theme=soir] .theme .couchant-i,[data-theme=sombre] .theme .lune-i{display:block}
 /* ---------- Bipeur : la musique en cours, en écriture LCD ---------- */
 .pager{--lcd:#B9CC8E;--encre:#1D2A12;--lueur-lcd:none;position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border:0;border-radius:16px 16px 16px 6px;
-background:linear-gradient(#3B3552,#211D31);box-shadow:0 12px 26px -10px rgb(0 0 0/.55),inset 0 1px 0 rgb(255 255 255/.16);color:inherit;font:inherit;cursor:pointer;transition:transform .2s}
+background:linear-gradient(#3B3552,#211D31);box-shadow:0 12px 26px -10px rgb(0 0 0/.55),inset 0 1px 0 rgb(255 255 255/.16);color:inherit;font:inherit;cursor:pointer;transition:transform .3s ease}
 .pager[hidden]{display:none}
 .pager:hover{transform:translateY(-3px)}
 .pager:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
@@ -259,8 +259,8 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
 .choix[aria-pressed=true] .ico{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.7)}}
 @media (max-width:980px){.soleil{margin-left:60px;width:220px;height:220px;top:200px}.palmier.p2{display:none}.etapes{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.ciel{min-height:0;padding-bottom:160px}.soleil{left:auto;right:-60px;margin:0;top:90px;width:180px;height:180px;opacity:.85}.palmier.p1{display:none}
-.nav nav a:not([href^="https"]){display:none}.pager{left:10px;bottom:10px;padding:8px}.pager .ecran{width:150px;font-size:18px}.pager .ligne2{font-size:16px}.indice{bottom:146px;font-size:1.3rem}.lune{right:12%;top:80px;width:64px;height:64px}.hero>.intro{font-size:1.02rem}
+@media (max-width:640px){.ciel{min-height:0;padding-bottom:205px}.soleil{left:auto;right:-60px;margin:0;top:90px;width:180px;height:180px;opacity:.85}.palmier.p1{display:none}
+.nav nav a:not([href^="https"]){display:none}.pager{left:10px;bottom:10px;padding:8px}.pager .ecran{width:150px;font-size:18px}.pager .ligne2{font-size:16px}.indice{bottom:150px;font-size:1.3rem}footer{padding-bottom:7rem}.pager.cache{transform:translateY(140%)}.lune{right:4%;top:148px;width:54px;height:54px}.ciel[data-phase=soir] .soleil{transform:translateY(370px)}.hero>.intro{font-size:1.02rem}
 .choix-grille{gap:.6rem}.choix{padding:.55rem .85rem}.choix .ico{display:none}
 .etapes{grid-template-columns:1fr}.aide{padding:2rem 1.2rem 1.4rem}.entete,.md{padding-inline:1.1rem}
 .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.fiche{padding:8px;min-width:0}.fiche::after{display:none}.visuel{height:120px}.corps{padding:.6rem .2rem .2rem}.corps h3{font-size:1.1rem}.corps p{-webkit-line-clamp:2;font-size:.86rem}
@@ -447,6 +447,10 @@ function majPager(m){if(!pager||!infos(m))return;const i=infos(m),t=credit(i);
   pager.querySelector('.moment-lcd').textContent=m;
   pager.setAttribute('aria-label',(actif?'Couper la musique : ':'Écouter la musique : ')+(i.artiste?i.artiste+', ':'')+i.titre);tic()}
 if(Object.keys(MUS).length&&pager){pager.hidden=false;
+  // sur téléphone, le bipeur s'efface quand on descend dans la page et revient dès qu'on remonte
+  const petit=matchMedia('(max-width:640px)');let dy=scrollY,att=0;
+  addEventListener('scroll',()=>{if(att)return;att=requestAnimationFrame(()=>{att=0;const y=scrollY;
+    if(petit.matches&&Math.abs(y-dy)>6){pager.classList.toggle('cache',y>dy&&y>200&&y<document.documentElement.scrollHeight-innerHeight-40);dy=y}})},{passive:true});
   pager.addEventListener('click',()=>{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();
     actif=!actif;pager.setAttribute('aria-pressed',actif);jouer(moment);majPager(moment);
     clearInterval(horloge);if(actif)horloge=setInterval(tic,500)})}

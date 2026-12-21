@@ -8,8 +8,8 @@
 <p align="center" dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/MacWiFiSigner/blob/main/docs/capture.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/MacWiFiSigner/main/docs/capture.png" width="640" alt="Fenêtre de Mac Wi-Fi Signer" style="max-width: 100%;"></a></p>
 <p dir="auto">Avec un <strong>compte Apple gratuit</strong>, une appli que tu installes toi-même sur ton iPhone (depuis Xcode) ne
 fonctionne que <strong>7 jours</strong>. Mac Wi-Fi Signer s'en occupe à ta place, comme AltStore, mais pour <strong>tes</strong>
-applis et avec <strong>ton</strong> Xcode : au 6e jour, dès que l'iPhone est sur le même Wi-Fi que le Mac, l'appli est
-reconstruite, signée de nouveau et réinstallée. Les données de l'appli sur l'iPhone sont gardées.</p>
+applis et avec <strong>ton</strong> Xcode : tous les 3 jours (réglable), dès que l'iPhone est sur le même Wi-Fi que le Mac,
+l'appli est signée de nouveau pour 7 jours et réinstallée. Les données de l'appli sur l'iPhone sont gardées.</p>
 <markdown-accessiblity-table><table>
 <thead>
 <tr>
@@ -24,7 +24,7 @@ reconstruite, signée de nouveau et réinstallée. Les données de l'appli sur l
 </tr>
 <tr>
 <td>📦 <strong>Fichiers .ipa</strong></td>
-<td>Re-signe un <code>.ipa</code> avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). Identifiant de bundle modifiable, extensions retirées.</td>
+<td>Re-signe un <code>.ipa</code> avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). L'assistant lui donne un identifiant à toi ; extensions retirées.</td>
 </tr>
 <tr>
 <td>📶 <strong>Par le Wi-Fi</strong></td>
@@ -36,7 +36,7 @@ reconstruite, signée de nouveau et réinstallée. Les données de l'appli sur l
 </tr>
 <tr>
 <td>⏰ <strong>Automatique</strong></td>
-<td>Un agent launchd vérifie toutes les 30 min et à l'ouverture de session. Réglable : re-signer quand il reste moins de 6 h à 6 jours (24 h par défaut).</td>
+<td>Un agent launchd vérifie toutes les 30 min et à l'ouverture de session. Réglable : re-signer tous les 1 à 6 jours (3 par défaut).</td>
 </tr>
 <tr>
 <td>📱 <strong>Plusieurs appareils, plusieurs Mac</strong></td>
@@ -61,16 +61,19 @@ Ouvrir quand même</strong>.</li>
 </ol>
 <p dir="auto">Ensuite elle se met à jour toute seule (menu Mac Wi-Fi Signer → Rechercher les mises à jour…).</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Premiers pas</h2></div>
+<p dir="auto">Ouvre l'appli : l'<strong>assistant</strong> montre quoi faire, et chaque étape passe au vert toute seule.</p>
 <ol dir="auto">
-<li><strong>Xcode</strong> installé, avec ton identifiant Apple dans <strong>Xcode › Réglages › Comptes</strong> (un compte gratuit suffit).</li>
-<li><strong>Branche l'iPhone une fois</strong> par câble : « Se fier à cet ordinateur », puis sur l'iPhone <strong>Réglages ›
-Confidentialité et sécurité › Mode développeur</strong>.</li>
-<li>Dans <strong>Xcode › Window › Devices and Simulators</strong>, choisis l'iPhone et coche <strong>Connect via network</strong>. Tu peux
-débrancher.</li>
-<li>Dans Mac Wi-Fi Signer : <strong>Ajouter un projet Xcode…</strong> (ou un .ipa), puis <strong>Signer maintenant</strong> pour la
-première installation.</li>
-<li>Active <strong>Signer automatiquement</strong>. C'est tout.</li>
+<li><strong>Xcode</strong> : un bouton l'ouvre dans l'App Store s'il manque.</li>
+<li><strong>Ton compte Apple</strong> : connecte-le dans Xcode (un compte gratuit suffit). C'est la seule chose à saisir.</li>
+<li><strong>Ton iPhone</strong> : branche-le une fois, touche « Se fier à cet ordinateur » et active le mode développeur.</li>
+<li><strong>L'appli</strong> : glisse le <code>.ipa</code> reçu dans la fenêtre, ou double-clique dessus.</li>
 </ol>
+<p dir="auto">Le reste est automatique : identifiant, signature, installation, puis renouvellement par le Wi-Fi. Au premier
+lancement, si l'iPhone refuse d'ouvrir l'appli : <strong>Réglages › Général › VPN et gestion de l'appareil › Faire
+confiance</strong>.</p>
+<p dir="auto">Pour ton propre projet Xcode : onglet <strong>Applis › Ajouter un projet Xcode…</strong>.</p>
+<p dir="auto"><strong>Tous les combien ?</strong> Signer est gratuit et chaque signature repart pour 7 jours. Tous les 3 jours laisse de la marge
+si le Mac est éteint ; tous les jours marche aussi, mais l'appli se ferme à chaque réinstallation.</p>
 <blockquote>
 <p dir="auto">Limites d'Apple pour un compte gratuit : 3 applis installées à la fois par appareil, 10 identifiants
 d'applis par semaine. Un compte payant (99 €/an) signe pour un an : l'appli marche aussi, elle aura juste

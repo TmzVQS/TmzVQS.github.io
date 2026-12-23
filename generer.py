@@ -84,7 +84,15 @@ PLATEFORMES = {  # clé : (libellé, mots dans les sujets ou la description)
     "mac": ("Mac", ["macos", "mac ", "(mac)", "mac,", "mac/"]),
     "windows": ("Windows", ["windows"]),
     "linux": ("Linux", ["linux", "bazzite", "appimage"]),
+    "ios": ("iPhone et iPad", []),   # seulement par BRANCHES_IOS : « iPhone » dans un texte ne suffit pas
     "web": ("Navigateur", ["navigateur", "web-app", "github-pages"]),
+}
+# Applis iPhone/iPad : le .ipa non signé est sur une branche à part (le code iOS reste privé).
+# dépôt : (libellé, branche, fichier)
+BRANCHES_IOS = {
+    "Biblifilm": ("iPad", "ipadOS", "Biblifilm-iPad.ipa"),
+    "MeloDyx": ("iPhone", "iOS", "MeloDyx-iOS.ipa"),
+    "Monivie": ("iPhone", "iOS", "Monivie-iOS.ipa"),
 }
 
 REQUETE = """
@@ -204,10 +212,23 @@ def capture(d: dict) -> tuple[str, int, int] | None:
 
 
 # ---------- Téléchargements ----------
+def fichier_ios(d: dict) -> list[tuple[str, str, int, bool]]:
+    """Le .ipa de la branche iOS du dépôt, s'il y en a un."""
+    if d["name"] not in BRANCHES_IOS:
+        return []
+    lib, branche, nom = BRANCHES_IOS[d["name"]]
+    try:
+        info = api(f"https://api.github.com/repos/{COMPTE}/{d['name']}/contents/{nom}?ref={branche}")
+    except Exception as e:  # branche absente : on n'affiche rien plutôt que de casser la page
+        print(f"{d['name']} : pas de {nom} sur {branche} ({e})")
+        return []
+    return [(lib, f"https://github.com/{COMPTE}/{d['name']}/raw/{branche}/{nom}", info["size"], True)]
+
+
 def fichiers(d: dict) -> list[tuple[str, str, int, bool]]:
     """(libellé, adresse, taille, principal) pour chaque fichier utile de la dernière version."""
     if not d["latestRelease"]:
-        return []
+        return fichier_ios(d)
     res = []
     for a in d["latestRelease"]["releaseAssets"]["nodes"]:
         n = a["name"].lower()
@@ -224,10 +245,11 @@ def fichiers(d: dict) -> list[tuple[str, str, int, bool]]:
             res.append(("Windows", a["downloadUrl"], a["size"], True))
         elif n.endswith((".dmg", ".pkg")) or (n.endswith(".zip") and ("mac" in n)):
             res.append(("Mac", a["downloadUrl"], a["size"], True))
-    return res
+    return res + fichier_ios(d)
 
 
-PLAT_DE_FICHIER = {"Android": "android", "Linux": "linux", "Windows": "windows", "Mac": "mac"}
+PLAT_DE_FICHIER = {"Android": "android", "Linux": "linux", "Windows": "windows", "Mac": "mac",
+                   "iPhone": "ios", "iPad": "ios"}
 LECTURE = ICI / "lecture"
 
 
@@ -293,6 +315,7 @@ ICONES = {
     "mac": '<svg viewBox="0 0 24 24"><path d="M16.4 2.5c.1 1.2-.3 2.3-1 3.1-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.3 1-3 .8-.8 1.9-1.4 2.8-1.4zM20.2 16.6c-.5 1.1-.8 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3-2.6-4-2.8-8.5-1.2-11 1.1-1.7 2.9-2.8 4.6-2.8 1.7 0 2.8.9 4.2.9 1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.2 8.7z"/></svg>',
     "windows": '<svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.7 4.2 21 3v8.5h-9.3zM3 12.7h7.5v7.1L3 18.6zM11.7 12.7H21V21l-9.3-1.3z"/></svg>',
     "linux": '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C9.5 2 8 4 8 6.8c0 1.5-.6 2.6-1.6 4C5.2 12.5 4 14.6 4 17c0 2.8 3.4 5 8 5s8-2.2 8-5c0-2.4-1.2-4.5-2.4-6.2-1-1.4-1.6-2.5-1.6-4C16 4 14.5 2 12 2zM12 11.2c-1.9 0-3.2 2.2-3.2 4.9s1.3 4.5 3.2 4.5 3.2-1.8 3.2-4.5-1.3-4.9-3.2-4.9zM10.4 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM13.6 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM10.9 8.9h2.2L12 10.3z"/></svg>',
+    "ios": '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 2h8a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 16 22H8a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 8 2zm0 2v14.5h8V4h-2.2l-.4.8h-2.8l-.4-.8zM12 19.4a.9.9 0 1 0 0 1.8.9.9 0 1 0 0-1.8z"/></svg>',
     "web": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>',
 }
 

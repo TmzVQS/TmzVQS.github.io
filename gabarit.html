@@ -16,7 +16,7 @@
 @font-face{font-family:VT323;src:url(polices/vt323.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Yellowtail;src:url(polices/yellowtail.woff2) format("woff2");font-display:swap}
 :root{--fond:#FFF6EF;--carte:#fff;--texte:#2B2340;--doux:#5A5170;--pale:#6E6684;--bord:#EADFE3;--lien:#0B6E78;--rose:#FF3D8B;--rose-f:#C2185B;--turquoise:#34C3C9;--turquoise-c:#8BE3E6;--peche:#FFC98A;--nuit:#2B2340;
---android:#34C3C9;--mac:#FF8DB8;--windows:#8EB1FF;--linux:#FFB45C;--web:#C9A0FF;--tout:#2B2340;--ombre:#2B2340;--aide:#2B2340;--bouton:#0B6E78;--puce:rgb(255 255 255/.55);--recherche-icone:%232B2340;
+--android:#34C3C9;--mac:#FF8DB8;--windows:#8EB1FF;--linux:#FFB45C;--ios:#7FE0A8;--web:#C9A0FF;--tout:#2B2340;--ombre:#2B2340;--aide:#2B2340;--bouton:#0B6E78;--puce:rgb(255 255 255/.55);--recherche-icone:%232B2340;
 --titre:Righteous,"Nunito Sans",system-ui,sans-serif;--script:Yellowtail,cursive;color-scheme:light}
 /* Mode sombre : ambiance néon */
 [data-theme=sombre]{--fond:#140F24;--carte:#1E1736;--texte:#F3EAFE;--doux:#C9BCE0;--pale:#A99CC2;--bord:#3A2E5C;--lien:#5EE6EE;--rose-f:#FF7FB0;--tout:#FFF6EF;--ombre:#FF3D8B;--aide:#0D0919;--lueur:#FF3D8B;color-scheme:dark}
@@ -36,7 +36,7 @@ a{color:var(--lien)}a:hover{color:var(--rose-f)}
 .c{width:min(1200px,100% - 2rem);margin-inline:auto}
 h1,h2,h3{line-height:1.1;margin:0;font-family:var(--titre);font-weight:400}
 svg{display:block}
-.p-android{--c:var(--android)}.p-mac{--c:var(--mac)}.p-windows{--c:var(--windows)}.p-linux{--c:var(--linux)}.p-web{--c:var(--web)}.p-tout{--c:var(--tout)}
+.p-android{--c:var(--android)}.p-mac{--c:var(--mac)}.p-windows{--c:var(--windows)}.p-linux{--c:var(--linux)}.p-ios{--c:var(--ios)}.p-web{--c:var(--web)}.p-tout{--c:var(--tout)}
 
 /* ---------- Haut : coucher de soleil, palmiers, vagues ---------- */
 .ciel{--texte:#2B2340;--doux:#5A5170;--carte:#fff;--ombre:#2B2340;--puce:rgb(255 255 255/.55);--h1-ombre:4px 4px 0 #34C3C9,8px 8px 0 #FF3D8B;--palme:#2B2340;--palme-trait:transparent;--mer:#34C3C9;--sable:#FFC98A;--reflet:#8BE3E6;
@@ -194,7 +194,7 @@ font:11px/1.15 var(--titre);color:var(--rose-f);transform:rotate(4deg);transitio
 .aide h2{font-size:2.1rem;margin-bottom:.4rem}
 .aide h2 em{font-family:var(--script);font-style:normal;color:#FF8DB8;font-size:1.3em}
 .aide>p{color:#E4DCEE;margin:0 0 1.4rem}
-.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem}
 .etape h3{font-size:1.2rem;margin-bottom:.5rem;color:var(--c)}
 .etape ol{margin:0;padding-left:1.1rem;color:#E4DCEE;font-size:.93rem}
 .etape li{margin:.25rem 0}
@@ -318,6 +318,10 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
         <li>Double-cliquez sur le .exe.</li><li>Fenêtre bleue « Windows a protégé votre ordinateur » : « Informations complémentaires » › « Exécuter quand même ».</li></ol></div>
       <div class="etape p-linux"><h3>Linux</h3><ol>
         <li>Clic droit sur le .AppImage › Propriétés.</li><li>Cochez « Autoriser l'exécution ».</li><li>Double-cliquez pour lancer.</li></ol></div>
+      <div class="etape p-ios"><h3>iPhone et iPad</h3><ol>
+        <li>Le .ipa n'est pas signé : il se signe avec <strong>votre</strong> compte Apple (un compte gratuit suffit), sur un Mac.</li>
+        <li>Activez le mode développeur sur l'appareil (Réglages › Confidentialité et sécurité).</li>
+        <li>Glissez le .ipa dans <strong>Mac Wi-Fi Signer</strong> : il l'installe et le renouvelle tout seul par le Wi-Fi (ou AltStore, Sideloadly…).</li></ol></div>
     </div>
   </section>
 </main>
@@ -349,7 +353,7 @@ const D=JSON.parse(document.getElementById('donnees').textContent),$=s=>document
 fiches=[...document.querySelectorAll('#liste .fiche')],choix=[...document.querySelectorAll('.choix')],
 rech=$('.recherche'),dlg=$('#panneau'),lu=new Map(),
 FL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
-LIB={tout:'Toutes les applis',android:'Pour Android',mac:'Pour Mac',windows:'Pour Windows',linux:'Pour Linux',web:'Dans le navigateur'},
+LIB={tout:'Toutes les applis',android:'Pour Android',mac:'Pour Mac',windows:'Pour Windows',linux:'Pour Linux',ios:'Pour iPhone et iPad',web:'Dans le navigateur'},
 esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let filtre='tout';
 
@@ -402,7 +406,7 @@ dlg.addEventListener('click',e=>{
   const a=e.target.closest('a[href="#aide"]');if(a){e.preventDefault();dlg.close();$('#aide').scrollIntoView({behavior:'smooth'})}});
 window.addEventListener('hashchange',route);
 
-const ua=navigator.userAgent,auto=/Android/i.test(ua)?'android':/iPhone|iPad/.test(ua)?'':/Windows/i.test(ua)?'windows':/Mac OS X/i.test(ua)?'mac':/Linux/i.test(ua)?'linux':'';
+const ua=navigator.userAgent,auto=/Android/i.test(ua)?'android':/iPhone|iPad/.test(ua)?'ios':/Windows/i.test(ua)?'windows':/Mac OS X/i.test(ua)?'mac':/Linux/i.test(ua)?'linux':'';
 const b=auto&&choix.find(x=>x.dataset.filtre===auto);if(b)b.click();else maj();
 route();
 })();

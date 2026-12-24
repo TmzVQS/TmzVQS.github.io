@@ -3,12 +3,13 @@
 
 Une seule page : CSS, données et filtre sont dedans, sans police ni script externe.
 Les captures (images/<dépôt>.webp, petites, chargées à la demande) sont prises dans le
-README ou le dossier docs/ de chaque dépôt la première fois, puis gardées.
+README ou le dossier docs/ de chaque dépôt, et relues à chaque passage : changer la première
+image du README change celle du site. Si GitHub ne répond pas, l'ancienne capture reste.
 Les boutons de téléchargement pointent directement sur les fichiers de la dernière version.
 
 Usage : python3 generer.py   (jeton : GITHUB_TOKEN, sinon `gh auth token` ; captures : cwebp)
-Cacher un dépôt : EXCLURE. Ordre : EN_PREMIER. Texte simple : SIMPLE. Changer une capture :
-remplacer images/<dépôt>.webp.
+Cacher un dépôt : EXCLURE. Ordre : EN_PREMIER. Texte simple : SIMPLE. Garder une
+capture choisie à la main (images/<dépôt>.webp) : CAPTURES_FIGEES.
 """
 from __future__ import annotations
 import html
@@ -19,6 +20,7 @@ import shutil
 import struct
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,6 +29,7 @@ COMPTE = "TmzVQS"
 ICI = Path(__file__).resolve().parent
 IMAGES = ICI / "images"
 EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium", "Depot"}  # Dépôt : remplacé par DomoTech
+CAPTURES_FIGEES = {"Calendrimoi"}  # celle du README est un bandeau, illisible en petit
 EN_PREMIER = ["DomoTech", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
               "Monivie", "Moni-sport", "Medifiche", "MesDroits", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
@@ -175,8 +178,11 @@ def candidates(d: dict) -> list[str]:
             if re.search(r"(icon|logo|badge|shields\.io)", src, re.I):
                 continue
             res.append(src if src.startswith("http") else brut + src.lstrip("./"))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:   # 404 : pas de README. Autre erreur : ne pas choisir une autre image par défaut
+            return []
     except Exception:
-        pass
+        return []
     try:
         arbre = api(f"https://api.github.com/repos/{COMPTE}/{d['name']}/git/trees/{branche}?recursive=1")
         chemins = [t["path"] for t in arbre["tree"] if re.search(r"\.(png|jpe?g|webp)$", t["path"], re.I)
@@ -197,16 +203,21 @@ def preparer(source: Path, cible: Path) -> None:
 
 def capture(d: dict) -> tuple[str, int, int] | None:
     cible = IMAGES / f"{d['name']}.webp"
-    if not cible.exists() and shutil.which("cwebp"):
-        for url in candidates(d)[:4]:
+    deja = cible.exists()
+    if shutil.which("cwebp") and not (deja and d["name"] in CAPTURES_FIGEES):
+        for url in candidates(d)[:1 if deja else 4]:   # déjà une capture : seulement la première image, sinon on la garde
             try:
                 with tempfile.TemporaryDirectory() as t:
                     f = Path(t) / "source"
                     f.write_bytes(urllib.request.urlopen(url, timeout=60).read())
                     IMAGES.mkdir(exist_ok=True)
-                    preparer(f, cible)
-                    break
-            except Exception:
+                    neuve = Path(t) / "neuve.webp"
+                    preparer(f, neuve)
+                    if min(dimensions(neuve)) > 0:
+                        shutil.copyfile(neuve, cible)
+                        break
+            except Exception as e:
+                print(f"{d['name']} : capture non relue ({e})")
                 continue
     if not cible.exists():
         return None

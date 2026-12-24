@@ -54,7 +54,7 @@ SIMPLE = {
     "Calendrimoi": "Un agenda qui marche sans Internet : écrivez « dentiste mardi 14h » et le rendez-vous est créé. Avec widgets et synchro Google, Proton ou Apple.",
     "Monivie": "Toutes vos mesures de santé au même endroit (tension, poids, sommeil, pas…) et un rapport PDF à montrer au médecin.",
     "Moni-sport": "Enregistrez vos sorties au GPS (course, rando, vélo…), trouvez les itinéraires et lieux de sport autour de vous, suivez vos parcours. Sans compte.",
-    "Medifiche": "Un pilulier qui rappelle l'heure des médicaments, un journal pour noter comment vous allez, et une fiche claire pour le médecin.",
+    "Medifiche": "Un pilulier qui rappelle l'heure des médicaments, vos prises de sang expliquées et comparées d'une année à l'autre, et une fiche claire pour le médecin.",
     "MesDroits": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.",
     "DomoTech": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.",
     "Carnet": "Rangez sur l'ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.",

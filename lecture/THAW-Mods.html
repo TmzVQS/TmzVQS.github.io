@@ -1,0 +1,74 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">THAW Mods</h1></div>
+<p dir="auto"><strong>Parcourir, installer et retirer les mods de <a target="_blank" rel="noopener" href="https://thpsgoat.com/mods/" rel="nofollow">thpsgoat.com</a> sous Linux, pour Tony Hawk's American Wasteland avec <a target="_blank" rel="noopener" href="https://rethawed.com/" rel="nofollow">reTHAWed</a>.</strong></p>
+<p dir="auto">Coche les mods qui te plaisent, clique sur « Tout installer » : l'app télécharge et range chaque fichier au bon endroit.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/THAW-Mods/blob/main/docs/parcourir.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/THAW-Mods/main/docs/parcourir.png" alt="THAW Mods : parcourir" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnalités</h2></div>
+<ul dir="auto">
+<li><strong>Tout le catalogue du site</strong> (environ 4 000 mods) : images, recherche, et catégories dans la colonne de gauche (skaters, cartes, musiques, vêtements, planches, tatouages…).</li>
+<li><strong>Liste de mods</strong> : coche autant de mods que tu veux, même dans plusieurs catégories. La liste est gardée si tu fermes l'app.</li>
+<li><strong>« Tout installer »</strong> télécharge et installe la liste sans poser de question. Le PC ne se met pas en veille pendant ce temps. Ce qui a besoin de toi reste dans la liste, avec un bouton « Régler… ».</li>
+<li><strong>Rangement automatique</strong> dans le bon dossier du jeu, d'après le contenu de l'archive (skater, carte, objet CAS, pack de musique, sauvegarde…).</li>
+<li><strong>Retrait propre</strong> : seuls les fichiers du mod sont supprimés. Si un mod remplaçait un de tes fichiers, l'original est remis en place.</li>
+<li><strong>Le jeu est trouvé tout seul</strong>, et le bouton « Jouer » le lance par Steam.</li>
+<li><strong>Mises à jour intégrées</strong> (voir plus bas).</li>
+</ul>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/THAW-Mods/blob/main/docs/ma-liste.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/THAW-Mods/main/docs/ma-liste.png" alt="THAW Mods : ma liste" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/THAW-Mods/blob/main/docs/fiche.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/THAW-Mods/main/docs/fiche.png" alt="THAW Mods : fiche d'un mod" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<ol dir="auto">
+<li>Installe Tony Hawk's American Wasteland avec reTHAWed, et lance le jeu une fois.</li>
+<li>Télécharge <code>THAW-Mods-x86_64.AppImage</code> depuis les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/THAW-Mods/releases/latest">Releases</a>.</li>
+<li>Rends-la exécutable (clic droit, Propriétés, « Exécutable », ou <code>chmod +x THAW-Mods-x86_64.AppImage</code>), puis lance-la.</li>
+</ol>
+<p dir="auto">Il faut un système assez récent : Python 3.11, GTK 4 et libadwaita 1.6 (présents sur Bazzite et les versions récentes de Fedora). <code>7z</code> sert pour les rares archives <code>.rar</code> et <code>.7z</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Trouver le jeu</h2></div>
+<p dir="auto">Au premier lancement, l'app cherche le jeu dans tes raccourcis Steam. Sinon, ou pour en changer, ouvre le menu puis <strong>« Dossier du jeu… »</strong> :</p>
+<ul dir="auto">
+<li><strong>Chercher le jeu sur mes disques</strong> : trouve <code>reTHAWed.exe</code> dans ton dossier personnel et sur les disques montés, en lecture seule ;</li>
+<li><strong>Choisir le dossier…</strong> ou <strong>Choisir le fichier .exe…</strong> à la main.</li>
+</ul>
+<p dir="auto">Pour le bouton « Jouer », ajoute <code>ReTHAWedLaunch.exe</code> à Steam comme jeu non Steam, avec Proton dans l'onglet Compatibilité.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Mods hébergés ailleurs</h2></div>
+<p dir="auto">Certains mods, surtout des musiques et des cartes, ne contiennent qu'un lien. Si les fichiers sont sur <strong>Google Drive</strong> (fichier ou dossier) ou <strong>MediaFire</strong>, l'app les télécharge et les installe toute seule, y compris depuis « Ma liste ».</p>
+<p dir="auto">Pour les autres hébergeurs (Mega, workupload…), l'app ouvre le lien ; une fois l'archive téléchargée, utilise <strong>« Installer depuis un fichier… »</strong> sur la fiche du mod.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Mises à jour</h2></div>
+<p dir="auto">Au lancement, l'app regarde s'il existe une version plus récente dans les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/THAW-Mods/releases">Releases</a> et propose de l'installer. L'AppImage est téléchargée, vérifiée (empreinte SHA-256 publiée par GitHub), remplacée, puis relancée. La recherche est aussi dans le menu.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que l'app écrit</h2></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Quoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;jeu&gt;/data/mod/UserMods/</code> et <code>&lt;jeu&gt;/save/</code></td>
+<td>Les fichiers des mods</td>
+</tr>
+<tr>
+<td><code>&lt;jeu&gt;/thaw-mods-linux.json</code></td>
+<td>La liste des mods installés</td>
+</tr>
+<tr>
+<td><code>&lt;jeu&gt;/thaw-mods-sauvegarde/</code></td>
+<td>Tes fichiers remplacés par un mod, avec ton accord</td>
+</tr>
+<tr>
+<td><code>~/.local/share/thaw-mods/</code></td>
+<td>Les réglages et ta liste</td>
+</tr>
+<tr>
+<td><code>~/.cache/thaw-mods/</code></td>
+<td>Les images du catalogue</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Les programmes contenus dans une archive (<code>.exe</code>, <code>.dll</code>, <code>.bat</code>…) ne sont jamais installés.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Construire</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="python3 -m unittest tests/test_core.py tests/test_update.py
+./build-appimage.sh        # dist/THAW-Mods-x86_64.AppImage"><pre>python3 -m unittest tests/test_core.py tests/test_update.py
+./build-appimage.sh        <span class="pl-c"><span class="pl-c">#</span> dist/THAW-Mods-x86_64.AppImage</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/THAW-Mods/blob/main/LICENSE">GPL-3.0</a>. App non officielle, sans lien avec Activision, Neversoft, l'équipe de reTHAWed ni thpsgoat.com. Les mods et leurs images appartiennent à leurs auteurs.</p>
+</article></div>

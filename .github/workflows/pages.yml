@@ -4,13 +4,14 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 4 * * *"   # chaque jour : nouveaux projets et nouvelles versions
+    - cron: "17 */6 * * *"   # toutes les 6 heures : nouveaux projets et nouvelles versions
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write   # pour l'étape « Garder la planification active »
 
 concurrency:
   group: pages
@@ -38,3 +39,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
       - id: deploiement
         uses: actions/deploy-pages@v4
+      # GitHub coupe les tâches planifiées après 60 jours sans commit : on la réactive à chaque passage.
+      - name: Garder la planification active
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/enable"

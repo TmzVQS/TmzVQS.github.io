@@ -37,6 +37,7 @@ NOMS = {
     "BazziteAutoUpdater": "Bazzite Auto Updater", "MesDroits": "Mes Droits",
     "MinimalSteam": "Minimal Steam", "SteamJaquettes": "Steam Jaquettes",
     "ClairObscur": "Clair Obscur", "AtelierNX": "Atelier NX", "DoomLauncher": "Doom Launcher",
+    "THAW-Mods": "THAW Mods", "Genesis-Linux": "Genesis pour Linux",
 }
 # Ce que fait l'appli, en mots de tous les jours. Sans entrée : la description GitHub.
 SIMPLE = {
@@ -70,6 +71,8 @@ SIMPLE = {
     "PowerCap": "Faites consommer moins (et chauffer moins) votre carte graphique NVIDIA, et voyez ce que consomme votre PC.",
     "HyperOuieCloudIIIBazzite": "Réglez le casque HyperX Cloud III sous Linux : égaliseur, son 3D, micro.",
     "DoomLauncher": "Jouez à DOOM sous Linux : choisissez l'épisode et les mods dans une fenêtre simple.",
+    "THAW-Mods": "Ajoutez des skaters, des cartes et des musiques à Tony Hawk's American Wasteland sous Linux : cochez, installez, tout se range tout seul.",
+    "Genesis-Linux": "Installez la collection de mods Star Wars Genesis pour Starfield sous Linux, guidé étape par étape. Version de test.",
     "BazziteAutoUpdater": "Met à jour, redémarre et éteint votre PC Bazzite tout seul, aux heures choisies.",
     "Podium": "Le classement en ligne de Moni-sport : seulement vos totaux du jour (km, dénivelé, sorties) sous un pseudo, jamais vos trajets.",
     "NASBox": "Transformez un Mac en serveur multimédia pour la maison (films, musique, sauvegardes) et gérez-le depuis un autre Mac.",

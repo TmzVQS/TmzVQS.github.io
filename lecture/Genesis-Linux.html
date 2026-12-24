@@ -1,0 +1,77 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Genesis pour Linux</h1></div>
+<p dir="auto"><strong>Installer la liste de mods <a target="_blank" rel="noopener" href="https://genesismodlist.com/" rel="nofollow">Star Wars Genesis</a> pour Starfield sous Linux, des téléchargements jusqu'au lancement.</strong></p>
+<blockquote>
+<p dir="auto"><strong>Version de test (bêta).</strong> Le parcours complet n'a pas encore été essayé de bout en bout avec la vraie liste (57 Go à télécharger, 83 Go installés). Signale un problème dans les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Genesis-Linux/issues">Issues</a>, avec le journal (menu, « Ouvrir le journal »).</p>
+</blockquote>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Genesis-Linux/blob/main/docs/verifications.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Genesis-Linux/main/docs/verifications.png" alt="Genesis pour Linux : vérifications" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fonctionnalités</h2></div>
+<ul dir="auto">
+<li><strong>Vérifications avant de commencer</strong> : version de Starfield, Shattered Space, langue, place libre, disque… avec l'explication de ce qu'il faut corriger.</li>
+<li><strong>Connexion à Nexus Mods dans l'app</strong> : ton mot de passe n'est vu que par la page de Nexus Mods.</li>
+<li><strong>Téléchargements enchaînés</strong> : l'app ouvre la page de chaque fichier, le range, le vérifie et passe au suivant. Tu peux arrêter et reprendre quand tu veux.</li>
+<li><strong>Installation</strong> par <a target="_blank" rel="noopener" href="https://github.com/Omni-guides/dev-jackify-engine">jackify-engine</a>, un portage Linux de Wabbajack.</li>
+<li><strong>Steam et Proton</strong> préparés par <a target="_blank" rel="noopener" href="https://github.com/Omni-guides/Jackify">Jackify</a>, puis réglages du jeu fournis par Genesis.</li>
+<li><strong>Mises à jour intégrées</strong> (voir plus bas).</li>
+</ul>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Genesis-Linux/blob/main/docs/connexion.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Genesis-Linux/main/docs/connexion.png" alt="Genesis pour Linux : connexion" style="max-width: 100%;"></a></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/TmzVQS/Genesis-Linux/blob/main/docs/telechargements.png"><img loading="lazy" src="https://raw.githubusercontent.com/TmzVQS/Genesis-Linux/main/docs/telechargements.png" alt="Genesis pour Linux : téléchargements" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Un clic par fichier avec un compte gratuit</h2></div>
+<p dir="auto">La liste compte 377 fichiers sur Nexus Mods. Avec un compte gratuit, Nexus Mods demande de cliquer sur <strong>« Slow download »</strong> pour chacun et interdit les robots : l'app ne clique donc pas à ta place. Elle prépare trois pages d'avance, place chacune sur le bouton et télécharge jusqu'à cinq fichiers en même temps : dès ton clic, la page suivante s'affiche. Avec un compte Premium, tout est automatique.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Avant de commencer</h2></div>
+<ol dir="auto">
+<li>Starfield sur Steam, dans la version demandée par Genesis, avec l'extension <strong>Shattered Space</strong>.</li>
+<li>Starfield en <strong>anglais</strong> (Propriétés, Langue), sinon les voix manquent.</li>
+<li>Starfield lancé une fois jusqu'au menu principal, puis quitté.</li>
+<li>Mises à jour de Starfield sur « Uniquement au lancement ».</li>
+<li>Environ <strong>155 Go libres</strong> sur le même disque que Starfield, un SSD.</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2></div>
+<ol dir="auto">
+<li>Télécharge <code>Genesis-Linux-x86_64.AppImage</code> depuis les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Genesis-Linux/releases/latest">Releases</a>.</li>
+<li>Rends-la exécutable (clic droit, Propriétés, « Exécutable », ou <code>chmod +x Genesis-Linux-x86_64.AppImage</code>), puis lance-la.</li>
+<li>Suis les quatre onglets :
+<ol dir="auto">
+<li><strong>Vérifications</strong> : clique sur « Se connecter… ». Une fois connecté, la page de la clé s'ouvre : copie ta « Personal API Key », l'app la reprend toute seule.</li>
+<li><strong>Téléchargements</strong> : « Commencer », puis un clic sur « Slow download » par fichier.</li>
+<li><strong>Installation</strong> : longue ; l'arrêter ne fait rien perdre.</li>
+<li><strong>Steam et jeu</strong> : « Configurer » (<strong>Steam redémarre</strong>, après confirmation), puis « Jouer à Genesis ».</li>
+</ol>
+</li>
+</ol>
+<p dir="auto">Il faut un système assez récent : Python 3.11, GTK 4, libadwaita 1.6 et WebKitGTK 6.0 (présents sur Bazzite).</p>
+<p dir="auto">Si la connexion échoue dans l'app, coche <strong>« Utiliser mon navigateur habituel »</strong> à l'étape 2 : l'app reprend les fichiers dans ton dossier de téléchargements.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Clé Nexus Mods</h2></div>
+<p dir="auto">La clé personnelle est gardée dans le trousseau du système (KWallet, GNOME Keyring) et n'est envoyée qu'à Nexus Mods. L'app n'est pas encore enregistrée auprès de Nexus Mods, qui accepte les clés personnelles pour les applications en phase de test.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Mises à jour</h2></div>
+<p dir="auto">Au lancement, l'app regarde s'il existe une version plus récente dans les <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Genesis-Linux/releases">Releases</a> et propose de l'installer. L'AppImage est téléchargée, vérifiée (empreinte SHA-256 publiée par GitHub), remplacée, puis relancée. La recherche est aussi dans le menu. La liste de mods Genesis, elle, est relue à chaque lancement.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ce que l'app écrit</h2></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Quoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dossiers choisis à l'étape 1</td>
+<td>Genesis et les archives téléchargées</td>
+</tr>
+<tr>
+<td><code>~/.local/share/genesis-installer/</code></td>
+<td>Réglages, journal, moteur, session Nexus Mods</td>
+</tr>
+<tr>
+<td>Préfixe Proton de Genesis</td>
+<td>Réglages du jeu (<code>StarfieldPrefs.ini</code>, <code>StarfieldCustom.ini</code>)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Jackify et jackify-engine ne sont pas inclus : leurs versions officielles sont téléchargées depuis GitHub et vérifiées par leur empreinte.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Construire</h2></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="python3 -m unittest tests/test_core.py tests/test_update.py
+./build-appimage.sh        # dist/Genesis-Linux-x86_64.AppImage"><pre>python3 -m unittest tests/test_core.py tests/test_update.py
+./build-appimage.sh        <span class="pl-c"><span class="pl-c">#</span> dist/Genesis-Linux-x86_64.AppImage</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Genesis-Linux/blob/main/LICENSE">GPL-3.0</a>. App non officielle, sans lien avec Bethesda, Lucasfilm, Nexus Mods, Wabbajack, Jackify ni l'auteur de Star Wars Genesis. L'AppImage contient xxHash (BSD 2 clauses).</p>
+</article></div>

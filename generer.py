@@ -47,7 +47,7 @@ SIMPLE = {
     "Depot": "Le plus simple pour commencer sur Android : Dépôt installe toutes les applis de cette page et les met à jour tout seul.",
     "MeloDyx": "Écoutez la musique de YouTube sans publicité, même sans Internet : téléchargez vos titres et faites vos playlists.",
     "MeloDyx-Desktop": "MéloDyx sur ordinateur : écoutez et téléchargez votre musique, puis envoyez-la sur votre téléphone par le Wi-Fi de la maison.",
-    "Nutrifood": "Que cuisiner avec ce qu'il y a dans le frigo ? 4 600 recettes, un scanner pour savoir si un produit est bon pour la santé, et un journal de vos repas.",
+    "Nutrifood": "Que cuisiner avec ce qu'il y a dans le frigo ? 6 500 recettes, un scanner pour savoir si un produit est bon pour la santé, et un journal de vos repas.",
     "Pellicule": "Une galerie photo qui retrouve vos photos par ce qu'elles montrent (« plage », « chat »), par visage ou par lieu, sans rien envoyer sur Internet.",
     "Nuage": "La météo de l'endroit où vous êtes, avec le radar de pluie. Sans publicité et sans être suivi.",
     "Fichiers": "Retrouvez, rangez et faites le ménage dans les fichiers du téléphone, avec une corbeille et un coffre-fort protégé.",

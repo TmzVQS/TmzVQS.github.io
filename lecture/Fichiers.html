@@ -36,7 +36,11 @@
 </tr>
 <tr>
 <td>📑 <strong>Recherche dans le contenu</strong></td>
-<td>Facultative, éteinte au départ : tape « facture EDF » et le document sort, même s'il s'appelle <code>IMG_2031.jpg</code>. PDF, scans, photos et captures (même penchés), docx, odt, xlsx, txt, csv, html…, avec le passage trouvé. Tout est lu sur le téléphone, appli ouverte, fermée (avec une notification discrète, au choix) ou en charge ; dossiers au choix, pause, index effaçable.</td>
+<td>Facultative, éteinte au départ : tape « facture EDF » et le document sort, même s'il s'appelle <code>IMG_2031.jpg</code>. PDF, scans, photos et captures (même penchés), docx, odt, xlsx, txt, csv, html…, avec le passage trouvé. Tout est lu sur le téléphone, appli ouverte, fermée (avec une notification discrète, au choix ; coupée par Android, l'analyse repart seule) ou en charge ; dossiers au choix, pause, index effaçable.</td>
+</tr>
+<tr>
+<td>🏖️ <strong>Retrouver une photo</strong></td>
+<td>Facultatif : tape « plage », « chien » ou « voiture rouge » et les photos qui en montrent sortent, même sans aucun texte ni nom parlant. Reconnaissance faite sur le téléphone, avec un modèle de 90 Mo téléchargé une seule fois quand tu allumes l'option : il continue si tu quittes l'appli, avec une notification, et reprend où il en était après une coupure.</td>
 </tr>
 <tr>
 <td>✋ <strong>Sélection</strong></td>
@@ -127,9 +131,9 @@
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🔒 Vie privée</h2></div>
 <ul dir="auto">
 <li><strong>Aucune donnée envoyée, aucun compte, aucune publicité, aucun pistage.</strong></li>
-<li>Internet sert uniquement à vérifier et télécharger les mises à jour de Fichiers (releases GitHub de ce dépôt). Tu peux désactiver la vérification, ou couper l'accès réseau de l'appli dans les réglages de GrapheneOS : tout le reste fonctionne.</li>
+<li>Internet sert à vérifier et télécharger les mises à jour de Fichiers (releases GitHub de ce dépôt) et, seulement si tu allumes « Reconnaître les photos », à télécharger une fois son modèle (GitHub aussi). Aucune photo n'est envoyée. Tu peux désactiver la vérification, ou couper l'accès réseau de l'appli dans les réglages de GrapheneOS : tout le reste fonctionne.</li>
 <li>Fichiers demande « Accès à tous les fichiers » : c'est ce qui lui permet d'être un vrai gestionnaire de fichiers. Comme pour toute appli, Android lui interdit <code>Android/data</code> et <code>Android/obb</code>.</li>
-<li>Recherche dans le contenu (si tu l'allumes) : le texte lu reste dans la mémoire privée de Fichiers, hors des sauvegardes. Le coffre-fort, la corbeille, les fichiers cachés et les dossiers <code>.nomedia</code> ne sont jamais lus ; un fichier supprimé ou mis au coffre en sort aussitôt.</li>
+<li>Recherche dans le contenu (si tu l'allumes) : le texte lu et ce que montrent les photos restent dans la mémoire privée de Fichiers, hors des sauvegardes. Le coffre-fort, la corbeille, les fichiers cachés et les dossiers <code>.nomedia</code> ne sont jamais lus ; un fichier supprimé ou mis au coffre en sort aussitôt.</li>
 <li>Coffre-fort : une clé maîtresse aléatoire chiffre tout ; elle est protégée par ton code (PBKDF2, 210 000 itérations) et, en option, par une clé du coffre matériel d'Android liée à ton empreinte. Après 5 codes faux, l'attente augmente. <strong>Sans le code, personne (pas même toi) ne peut récupérer le contenu</strong>, et désinstaller Fichiers efface le coffre.</li>
 </ul>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📥 Installer</h2></div>
@@ -140,5 +144,5 @@
 ./gradlew testDebugUnitTest    <span class="pl-c"><span class="pl-c">#</span> tests (copies, conflits, corbeille, archives, chiffrement, doublons…)</span></pre></div>
 <p dir="auto">JDK 21, Android SDK 37. Publication : <code>scripts/release.sh &lt;version&gt; "notes"</code> (APK signé localement).</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
-<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Fichiers/blob/main/LICENSE">GPL-3.0</a>. Bibliothèques : Apache Commons Compress, XZ for Java, junrar, Coil, OkHttp, AndroidX, Tesseract (Apache 2.0, par Tesseract4Android) et ses données françaises « tessdata_fast » (Apache 2.0), Leptonica (BSD).</p>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Fichiers/blob/main/LICENSE">GPL-3.0</a>. Bibliothèques : Apache Commons Compress, XZ for Java, junrar, Coil, OkHttp, AndroidX, Tesseract (Apache 2.0, par Tesseract4Android) et ses données françaises « tessdata_fast » (Apache 2.0), Leptonica (BSD), ONNX Runtime (MIT). Reconnaissance des photos : modèle MobileCLIP S0, avec sa <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Fichiers/blob/main/licenses/MobileCLIP-LICENSE.txt">licence</a>.</p>
 </article></div>

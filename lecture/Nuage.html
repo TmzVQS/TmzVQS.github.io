@@ -69,7 +69,7 @@
 </tr>
 <tr>
 <td>🖼️ <strong>Fond d'écran animé</strong></td>
-<td>Au choix : <strong>le temps qu'il fait</strong> là où tu es (soleil qui suit sa course, pluie selon son intensité, neige, brume, orage, lune dans sa vraie phase la nuit), <strong>la Terre</strong> éclairée comme en ce moment (lumières des villes côté nuit, ta position en vert, vue rapprochée sur l'écran verrouillé qui s'éloigne au déverrouillage) ou <strong>la Lune</strong> dans sa phase du jour. Il réutilise les prévisions et la position de Nuage : aucune requête en plus, rien n'est dessiné quand il est caché, le ciel s'anime 5 secondes puis se fige (ou en continu, ou fixe), figé en économie de batterie. Images de la Terre et de la Lune : NASA (domaine public).</td>
+<td>Au choix : <strong>le temps qu'il fait</strong> là où tu es (soleil qui suit sa course, pluie selon son intensité, neige, brume, orage, lune dans sa vraie phase la nuit), <strong>la Terre</strong> éclairée comme en ce moment (lumières des villes côté nuit, ta position en vert, vue rapprochée sur l'écran verrouillé qui s'éloigne au déverrouillage) ou <strong>la Lune</strong> dans sa phase du jour. Il réutilise les prévisions et la position de Nuage : aucune requête en plus, rien n'est dessiné quand il est caché, le ciel s'anime 3 ou 5 secondes puis se fige (ou en continu, ou fixe), figé en économie de batterie. Images de la Terre et de la Lune : NASA (domaine public).</td>
 </tr>
 <tr>
 <td>🧩 <strong>Widgets</strong></td>
@@ -81,7 +81,11 @@
 </tr>
 <tr>
 <td>⚙️ <strong>Réglages rangés</strong></td>
-<td>Par thème : position et actualisation, unités, notifications, fond d'écran, widgets, mises à jour, à propos.</td>
+<td>Par thème : position et actualisation, notifications, unités, apparence, fond d'écran, widgets, mises à jour, à propos.</td>
+</tr>
+<tr>
+<td>🌗 <strong>Clair ou sombre</strong></td>
+<td>Comme le téléphone, ou toujours clair, ou toujours sombre (Réglages › Apparence). La page météo garde les couleurs de son ciel.</td>
 </tr>
 <tr>
 <td>📏 <strong>Unités</strong></td>
@@ -120,7 +124,7 @@
 </ul>
 <p dir="auto">Les vigilances couvrent la France département par département. Pour les autres pays, elles suivent le découpage de chaque service national et ne se rattachent pas toujours à un lieu. Le flux allemand, trop lourd (~10 Mo), n'est pas téléchargé.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📥 Installer</h2></div>
-<p dir="auto">Télécharge <code>Nuage-x.y.z.apk</code> dans la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Nuage/releases/latest">dernière version</a> et ouvre-le sur le téléphone. Ensuite, Nuage se met à jour tout seul (Réglages › Mises à jour de Nuage).</p>
+<p dir="auto">Télécharge <code>Nuage-x.y.z.apk</code> dans la <a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Nuage/releases/latest">dernière version</a> et ouvre-le sur le téléphone. Ensuite, Nuage se met à jour tout seul (Réglages › Mises à jour).</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🛠️ Compiler</h2></div>
 <div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./gradlew assembleDebug"><pre>./gradlew assembleDebug</pre></div>
 <p dir="auto">JDK 21, Android SDK 37. Publication : <code>scripts/release.sh &lt;version&gt; "notes"</code> (APK signé localement).</p>

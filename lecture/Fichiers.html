@@ -35,8 +35,12 @@
 <td>Dans tout le téléphone, instantanée grâce à l'index d'Android, complétée par un parcours du stockage (dossiers, fichiers cachés). Filtres par type.</td>
 </tr>
 <tr>
+<td>📑 <strong>Recherche dans le contenu</strong></td>
+<td>Facultative, éteinte au départ : tape « facture EDF » et le document sort, même s'il s'appelle <code>IMG_2031.jpg</code>. PDF, scans, photos et captures (même penchés), docx, odt, xlsx, txt, csv, html…, avec le passage trouvé. Tout est lu sur le téléphone, appli ouverte, fermée (avec une notification discrète, au choix) ou en charge ; dossiers au choix, pause, index effaçable.</td>
+</tr>
+<tr>
 <td>✋ <strong>Sélection</strong></td>
-<td>Appui long, puis partager, copier, déplacer, supprimer, renommer (un ou plusieurs d'un coup, avec aperçu), compresser, extraire, ouvrir avec…, favoris, raccourci sur l'écran d'accueil, propriétés (taille, contenu, empreinte SHA-256).</td>
+<td>Appui long, puis partager, copier, déplacer, supprimer en bas de l'écran ; dans « ••• » : renommer (un ou plusieurs d'un coup, avec aperçu), compresser, extraire, ouvrir avec…, favoris, raccourci sur l'écran d'accueil, propriétés (taille, contenu, empreinte SHA-256).</td>
 </tr>
 <tr>
 <td>📋 <strong>Copier, déplacer</strong></td>
@@ -61,6 +65,10 @@
 <tr>
 <td>📄 <strong>PDF</strong></td>
 <td>Lecteur intégré : pages les unes sous les autres, numéro de page, pincer ou double-toucher pour zoomer. Pour un PDF protégé par mot de passe, « Ouvrir avec » une autre appli.</td>
+</tr>
+<tr>
+<td>🌗 <strong>Apparence</strong></td>
+<td>Claire, sombre ou comme le téléphone (Réglages › Apparence). Sur tablette ou pliant ouvert, les onglets passent à gauche.</td>
 </tr>
 <tr>
 <td>📎 <strong>Joindre un fichier</strong></td>
@@ -121,6 +129,7 @@
 <li><strong>Aucune donnée envoyée, aucun compte, aucune publicité, aucun pistage.</strong></li>
 <li>Internet sert uniquement à vérifier et télécharger les mises à jour de Fichiers (releases GitHub de ce dépôt). Tu peux désactiver la vérification, ou couper l'accès réseau de l'appli dans les réglages de GrapheneOS : tout le reste fonctionne.</li>
 <li>Fichiers demande « Accès à tous les fichiers » : c'est ce qui lui permet d'être un vrai gestionnaire de fichiers. Comme pour toute appli, Android lui interdit <code>Android/data</code> et <code>Android/obb</code>.</li>
+<li>Recherche dans le contenu (si tu l'allumes) : le texte lu reste dans la mémoire privée de Fichiers, hors des sauvegardes. Le coffre-fort, la corbeille, les fichiers cachés et les dossiers <code>.nomedia</code> ne sont jamais lus ; un fichier supprimé ou mis au coffre en sort aussitôt.</li>
 <li>Coffre-fort : une clé maîtresse aléatoire chiffre tout ; elle est protégée par ton code (PBKDF2, 210 000 itérations) et, en option, par une clé du coffre matériel d'Android liée à ton empreinte. Après 5 codes faux, l'attente augmente. <strong>Sans le code, personne (pas même toi) ne peut récupérer le contenu</strong>, et désinstaller Fichiers efface le coffre.</li>
 </ul>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📥 Installer</h2></div>
@@ -131,5 +140,5 @@
 ./gradlew testDebugUnitTest    <span class="pl-c"><span class="pl-c">#</span> tests (copies, conflits, corbeille, archives, chiffrement, doublons…)</span></pre></div>
 <p dir="auto">JDK 21, Android SDK 37. Publication : <code>scripts/release.sh &lt;version&gt; "notes"</code> (APK signé localement).</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2></div>
-<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Fichiers/blob/main/LICENSE">GPL-3.0</a>. Bibliothèques : Apache Commons Compress, XZ for Java, junrar, Coil, OkHttp, AndroidX.</p>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/TmzVQS/Fichiers/blob/main/LICENSE">GPL-3.0</a>. Bibliothèques : Apache Commons Compress, XZ for Java, junrar, Coil, OkHttp, AndroidX, Tesseract (Apache 2.0, par Tesseract4Android) et ses données françaises « tessdata_fast » (Apache 2.0), Leptonica (BSD).</p>
 </article></div>

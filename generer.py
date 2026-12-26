@@ -97,7 +97,7 @@ PLATEFORMES = {  # clé : (libellé, mots dans les sujets ou la description)
 # dépôt : (libellé, branche, fichier)
 BRANCHES_IOS = {
     "Biblifilm": ("iPad", "ipadOS", "Biblifilm-iPad.ipa"),
-    "MeloDyx": ("iPhone", "iOS", "MeloDyx-iOS.ipa"),
+    "MeloDyx": ("iPhone et iPad", "iOS", "MeloDyx-iOS.ipa"),   # un seul fichier pour les deux
     "Monivie": ("iPhone", "iOS", "Monivie-iOS.ipa"),
 }
 
@@ -263,7 +263,7 @@ def fichiers(d: dict) -> list[tuple[str, str, int, bool]]:
 
 
 PLAT_DE_FICHIER = {"Android": "android", "Linux": "linux", "Windows": "windows", "Mac": "mac",
-                   "iPhone": "ios", "iPad": "ios"}
+                   "iPhone": "ios", "iPad": "ios", "iPhone et iPad": "ios"}
 LECTURE = ICI / "lecture"
 
 

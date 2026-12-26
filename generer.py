@@ -90,15 +90,15 @@ PLATEFORMES = {  # clé : (libellé, mots dans les sujets ou la description)
     "mac": ("Mac", ["macos", "mac ", "(mac)", "mac,", "mac/"]),
     "windows": ("Windows", ["windows"]),
     "linux": ("Linux", ["linux", "bazzite", "appimage"]),
-    "ios": ("iPhone et iPad", []),   # seulement par BRANCHES_IOS : « iPhone » dans un texte ne suffit pas
+    "ios": ("iPhone et iPad", []),   # seulement par IPA : « iPhone » dans un texte ne suffit pas
     "web": ("Navigateur", ["navigateur", "web-app", "github-pages"]),
 }
-# Applis iPhone/iPad : le .ipa non signé est sur une branche à part (le code iOS reste privé).
-# dépôt : (libellé, branche, fichier)
-BRANCHES_IOS = {
-    "Biblifilm": ("iPad", "ipadOS", "Biblifilm-iPad.ipa"),
-    "MeloDyx": ("iPhone et iPad", "iOS", "MeloDyx-iOS.ipa"),   # un seul fichier pour les deux
-    "Monivie": ("iPhone", "iOS", "Monivie-iOS.ipa"),
+# Applis iPhone/iPad : le .ipa non signé est dans la dernière version, le code sur la branche iOS ou ipadOS.
+# dépôt : (libellé, fichier)
+IPA = {
+    "Biblifilm": ("iPad", "Biblifilm-iPad.ipa"),
+    "MeloDyx": ("iPhone et iPad", "MeloDyx-iOS.ipa"),   # un seul fichier pour les deux
+    "Monivie": ("iPhone", "Monivie-iOS.ipa"),
 }
 
 REQUETE = """
@@ -227,22 +227,18 @@ def capture(d: dict) -> tuple[str, int, int] | None:
 
 # ---------- Téléchargements ----------
 def fichier_ios(d: dict) -> list[tuple[str, str, int, bool]]:
-    """Le .ipa de la branche iOS du dépôt, s'il y en a un."""
-    if d["name"] not in BRANCHES_IOS:
+    """Le .ipa de la dernière version du dépôt, s'il y en a un."""
+    if d["name"] not in IPA or not d["latestRelease"]:
         return []
-    lib, branche, nom = BRANCHES_IOS[d["name"]]
-    try:
-        info = api(f"https://api.github.com/repos/{COMPTE}/{d['name']}/contents/{nom}?ref={branche}")
-    except Exception as e:  # branche absente : on n'affiche rien plutôt que de casser la page
-        print(f"{d['name']} : pas de {nom} sur {branche} ({e})")
-        return []
-    return [(lib, f"https://github.com/{COMPTE}/{d['name']}/raw/{branche}/{nom}", info["size"], True)]
+    lib, nom = IPA[d["name"]]
+    return [(lib, a["downloadUrl"], a["size"], True)
+            for a in d["latestRelease"]["releaseAssets"]["nodes"] if a["name"] == nom]
 
 
 def fichiers(d: dict) -> list[tuple[str, str, int, bool]]:
     """(libellé, adresse, taille, principal) pour chaque fichier utile de la dernière version."""
     if not d["latestRelease"]:
-        return fichier_ios(d)
+        return []
     res = []
     for a in d["latestRelease"]["releaseAssets"]["nodes"]:
         n = a["name"].lower()

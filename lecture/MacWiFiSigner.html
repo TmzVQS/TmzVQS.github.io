@@ -24,7 +24,11 @@ l'appli est signée de nouveau pour 7 jours et réinstallée. Les données de l'
 </tr>
 <tr>
 <td>📦 <strong>Fichiers .ipa</strong></td>
-<td>Re-signe un <code>.ipa</code> avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). L'assistant lui donne un identifiant à toi ; extensions retirées.</td>
+<td>Re-signe un <code>.ipa</code> avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). L'assistant lui donne un identifiant à toi ; extensions retirées. Si l'appli est déjà suivie depuis son projet Xcode, c'est le projet qui est installé : jamais deux fois la même appli.</td>
+</tr>
+<tr>
+<td>🔄 <strong>Suivi GitHub</strong></td>
+<td>Colle le lien GitHub d'une appli (dépôt public) : son dernier <code>.ipa</code> est installé, puis chaque nouvelle version arrive toute seule (vérifié toutes les 30 min, ou avec le bouton ↻).</td>
 </tr>
 <tr>
 <td>📶 <strong>Par le Wi-Fi</strong></td>
@@ -66,12 +70,39 @@ Ouvrir quand même</strong>.</li>
 <li><strong>Xcode</strong> : un bouton l'ouvre dans l'App Store s'il manque.</li>
 <li><strong>Ton compte Apple</strong> : connecte-le dans Xcode (un compte gratuit suffit). C'est la seule chose à saisir.</li>
 <li><strong>Ton iPhone</strong> : branche-le une fois, touche « Se fier à cet ordinateur » et active le mode développeur.</li>
-<li><strong>L'appli</strong> : glisse le <code>.ipa</code> reçu dans la fenêtre, ou double-clique dessus.</li>
+<li><strong>L'appli</strong> : colle son lien GitHub, ou glisse le <code>.ipa</code> reçu dans la fenêtre.</li>
 </ol>
 <p dir="auto">Le reste est automatique : identifiant, signature, installation, puis renouvellement par le Wi-Fi. Au premier
 lancement, si l'iPhone refuse d'ouvrir l'appli : <strong>Réglages › Général › VPN et gestion de l'appareil › Faire
 confiance</strong>.</p>
-<p dir="auto">Pour ton propre projet Xcode : onglet <strong>Applis › Ajouter un projet Xcode…</strong>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Ajouter une appli</h2></div>
+<p dir="auto">Page <strong>Applis</strong>, bouton <strong>+</strong> en haut à droite. Tout est aussi expliqué dans la page <strong>Aide</strong>.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Tu as…</th>
+<th>Ce que tu fais</th>
+<th>Mises à jour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔗 <strong>Un lien GitHub</strong> (le plus simple)</td>
+<td>Colle l'adresse de la page (<code>github.com/auteur/appli</code>). L'auteur doit y publier un <code>.ipa</code>.</td>
+<td>Toutes seules</td>
+</tr>
+<tr>
+<td>📦 <strong>Un fichier <code>.ipa</code></strong></td>
+<td>Choisis le fichier.</td>
+<td>Non, sauf si tu colles son lien GitHub dans <strong>Modifier</strong></td>
+</tr>
+<tr>
+<td>🔨 <strong>Un projet Xcode</strong></td>
+<td>Choisis le <code>.xcodeproj</code> dans son dossier.</td>
+<td>Toutes seules si le dossier a été récupéré avec <code>git clone</code> (pas en <code>.zip</code>)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
 <p dir="auto"><strong>Tous les combien ?</strong> Signer est gratuit et chaque signature repart pour 7 jours. Tous les 3 jours laisse de la marge
 si le Mac est éteint ; tous les jours marche aussi, mais l'appli se ferme à chaque réinstallation.</p>
 <blockquote>

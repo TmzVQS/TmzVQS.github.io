@@ -30,7 +30,7 @@ ICI = Path(__file__).resolve().parent
 IMAGES = ICI / "images"
 EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium", "Depot"}  # Dépôt : remplacé par DomoTech
 CAPTURES_FIGEES = {"Calendrimoi"}  # celle du README est un bandeau, illisible en petit
-EN_PREMIER = ["DomoTech", "DomoTech-Swift", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
+EN_PREMIER = ["DomoTech", "DomoTech-Swift", "Logis", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
               "Monivie", "Moni-sport", "Medifiche", "MesDroits", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
     "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie", "Moni-sport": "Moni-sport",
@@ -57,7 +57,8 @@ SIMPLE = {
     "Medifiche": "Un pilulier qui rappelle l'heure des médicaments, vos prises de sang expliquées et comparées d'une année à l'autre, et une fiche claire pour le médecin.",
     "MesDroits": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.",
     "DomoTech": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.",
-    "DomoTech-Swift": "Pour Mac et iPhone : votre santé, votre sport, vos repas et votre calendrier dans une belle appli Mac, avec les données de l'iPhone et de l'Apple Watch, sans passer par Internet.",
+    "DomoTech-Swift": "Pour Mac et iPhone : votre santé, votre sport, vos repas et vos prises de sang expliqués simplement dans une belle appli Mac, avec les données de l'iPhone et de l'Apple Watch, sans cloud.",
+    "Logis": "La maison connectée sur iPhone, iPad et Mac : lampes, robot aspirateur, chauffage, scénarios et consommation, avec un serveur qui reste chez vous.",
     "Carnet": "Rangez sur l'ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.",
     "SansGoogle": "Un guide pas à pas pour utiliser un téléphone Android sans Google : quelles applis prendre, quels réglages, comment sauvegarder.",
     "Pli": "Ouvrez dans le navigateur un document médical protégé qu'un patient vous a envoyé. Rien n'est gardé sur un serveur.",
@@ -83,7 +84,7 @@ SIMPLE = {
     "windows-sync-horloge": "Windows et Linux sur le même PC ? Remet Windows à l'heure juste à chaque démarrage.",
 }
 # Plateformes imposées quand la détection se trompe.
-FORCEES = {"DomoTech-Swift": ["mac"], "MeloDyx-Desktop": ["mac", "windows", "linux"], "Recomps": ["mac"], "SansGoogle": ["web"],
+FORCEES = {"DomoTech-Swift": ["mac"], "Logis": ["mac"], "MeloDyx-Desktop": ["mac", "windows", "linux"], "Recomps": ["mac"], "SansGoogle": ["web"],
            "windows-sync-horloge": ["windows"], "Biblifilm": ["mac"], "Biblijeu": ["mac"],
            "ClairObscur": ["linux"], "AtelierNX": ["mac"], "SaveSteam": ["linux"], "Pli": ["web"]}
 PLATEFORMES = {  # clé : (libellé, mots dans les sujets ou la description)
@@ -100,6 +101,7 @@ IPA = {
     "Biblifilm": ("iPad", "Biblifilm-iPad.ipa"),
     "MeloDyx": ("iPhone et iPad", "MeloDyx-iOS.ipa"),   # un seul fichier pour les deux
     "Monivie": ("iPhone", "Monivie-iOS.ipa"),
+    "Logis": ("iPhone et iPad", "Logis.ipa"),
 }
 
 REQUETE = """
@@ -254,7 +256,7 @@ def fichiers(d: dict) -> list[tuple[str, str, int, bool]]:
             res.append(("Linux", a["downloadUrl"], a["size"], True))
         elif n.endswith((".exe", ".msi")):
             res.append(("Windows", a["downloadUrl"], a["size"], True))
-        elif n.endswith((".dmg", ".pkg")) or (n.endswith(".zip") and ("mac" in n)):
+        elif n.endswith((".dmg", ".pkg")) or (n.endswith(".zip") and ("mac" in n or n == d["name"].lower() + ".zip" and FORCEES.get(d["name"]) == ["mac"])):
             res.append(("Mac", a["downloadUrl"], a["size"], True))
     return res + fichier_ios(d)
 

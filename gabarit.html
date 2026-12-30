@@ -186,6 +186,8 @@ font:11px/1.15 var(--titre);color:var(--rose-f);transform:rotate(4deg);transitio
 .mini svg{width:15px;height:15px}
 .mini small{font-family:"Nunito Sans",sans-serif;font-weight:700;opacity:.8}
 .voir{font-family:var(--titre);font-size:.92rem;color:var(--lien)}
+.action{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;margin-left:auto}
+.aussi{font-size:.8rem;text-align:right}.aussi a{color:var(--lien);display:inline-block;padding:.15rem 0}
 .rien{color:var(--doux);text-align:center;padding:2rem 0;font-family:var(--script);font-size:1.8rem}
 
 /* ---------- Aide ---------- */
@@ -264,7 +266,7 @@ dialog[open]{animation:entree .3s cubic-bezier(.2,.8,.2,1)}
 .choix-grille{gap:.6rem}.choix{padding:.55rem .85rem}.choix .ico{display:none}
 .etapes{grid-template-columns:1fr}.aide{padding:2rem 1.2rem 1.4rem}.entete,.md{padding-inline:1.1rem}
 .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.fiche{padding:8px;min-width:0}.fiche::after{display:none}.visuel{height:120px}.corps{padding:.6rem .2rem .2rem}.corps h3{font-size:1.1rem}.corps p{-webkit-line-clamp:2;font-size:.86rem}
-.pied{flex-direction:column;align-items:stretch;padding:.5rem .2rem .2rem}.pied .action{display:block}.mini{width:100%;justify-content:center;padding:.5rem .4rem;font-size:.82rem;gap:.3rem;transform:none}.mini small{display:none}.voir{display:block;text-align:center}}
+.pied{flex-direction:column;align-items:stretch;padding:.5rem .2rem .2rem}.pied .action{align-items:stretch;margin-left:0}.aussi{text-align:center}.mini{width:100%;justify-content:center;padding:.5rem .4rem;font-size:.82rem;gap:.3rem;transform:none}.mini small{display:none}.voir{display:block;text-align:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -358,13 +360,16 @@ esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&
 let filtre='tout';
 
 const fichiersPour=(p,f)=>p.dl.filter(x=>x.principal&&(f==='tout'||x.p===f));
+// Un filtre ne doit pas cacher qu'une appli existe aussi ailleurs : sur Mac, on cherche souvent la version iPhone.
+const autresPour=(p,x)=>{const a=p.dl.filter(y=>y.principal&&y!==x);
+  return a.length?`<span class="aussi">Aussi : ${a.map(y=>`<a class="mini-lien" href="${esc(y.u)}" download>${esc(y.l)}</a>`).join(', ')}</span>`:''};
 function maj(){
   const q=rech.value.trim().toLowerCase();let n=0;
   for(const el of fiches){
     const p=D[el.dataset.nom],ok=(filtre==='tout'||p.plats.includes(filtre))&&(!q||el.dataset.q.includes(q));
     el.hidden=!ok;n+=ok;
     const a=el.querySelector('.action'),f=fichiersPour(p,filtre);
-    if(f.length===1)a.innerHTML=`<a class="mini p-${f[0].p}" href="${esc(f[0].u)}" download>${FL}Télécharger <small>${f[0].t}</small></a>`;
+    if(f.length===1)a.innerHTML=`<a class="mini p-${f[0].p}" href="${esc(f[0].u)}" download>${FL}Télécharger <small>${f[0].t}</small></a>`+autresPour(p,f[0]);
     else if(p.site&&(filtre==='tout'||filtre==='web'))a.innerHTML=`<a class="mini p-web" href="${esc(p.site)}" target="_blank" rel="noopener">Ouvrir</a>`;
     else a.innerHTML=`<span class="voir">${f.length>1?f.length+' versions':'Voir'} →</span>`;
   }
@@ -372,7 +377,7 @@ function maj(){
 }
 choix.forEach(b=>b.onclick=()=>{filtre=b.dataset.filtre;choix.forEach(x=>x.setAttribute('aria-pressed',x===b));maj()});
 rech.oninput=maj;
-fiches.forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.mini'))return;e.preventDefault();location.hash='#/'+el.dataset.nom}));
+fiches.forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('.mini,.mini-lien'))return;e.preventDefault();location.hash='#/'+el.dataset.nom}));
 
 function ouvrir(nom){
   const p=D[nom];if(!p)return;

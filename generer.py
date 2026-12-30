@@ -30,7 +30,7 @@ ICI = Path(__file__).resolve().parent
 IMAGES = ICI / "images"
 EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium", "Depot"}  # Dépôt : remplacé par DomoTech
 CAPTURES_FIGEES = {"Calendrimoi"}  # celle du README est un bandeau, illisible en petit
-EN_PREMIER = ["DomoTech", "DomoTech-Swift", "Logis", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
+EN_PREMIER = ["DomoTech", "DomoTech-Swift", "HestiaVestia", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
               "Monivie", "Moni-sport", "Medifiche", "MesDroits", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
     "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie", "Moni-sport": "Moni-sport",
@@ -52,19 +52,19 @@ SIMPLE = {
     "Nuage": "La météo de l'endroit où vous êtes, avec le radar de pluie. Sans publicité et sans être suivi.",
     "Fichiers": "Retrouvez, rangez et faites le ménage dans les fichiers du téléphone, avec une corbeille et un coffre-fort protégé.",
     "Calendrimoi": "Un agenda qui marche sans Internet : écrivez « dentiste mardi 14h » et le rendez-vous est créé. Avec widgets et synchro Google, Proton ou Apple.",
-    "Monivie": "Toutes vos mesures de santé au même endroit (tension, poids, sommeil, pas…) et un rapport PDF à montrer au médecin.",
+    "Monivie": "Votre santé expliquée simplement, sur Android, iPhone et iPad : sommeil, cœur, tension, poids, prises de sang, et un rapport PDF à montrer au médecin (Android).",
     "Moni-sport": "Enregistrez vos sorties au GPS (course, rando, vélo…), trouvez les itinéraires et lieux de sport autour de vous, suivez vos parcours. Sans compte.",
     "Medifiche": "Un pilulier qui rappelle l'heure des médicaments, vos prises de sang expliquées et comparées d'une année à l'autre, et une fiche claire pour le médecin.",
     "MesDroits": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.",
     "DomoTech": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.",
     "DomoTech-Swift": "Pour Mac et iPhone : votre santé, votre sport, vos repas et vos prises de sang expliqués simplement dans une belle appli Mac, avec les données de l'iPhone et de l'Apple Watch, sans cloud.",
-    "Logis": "La maison connectée sur iPhone, iPad et Mac : lampes, robot aspirateur, chauffage, scénarios et consommation, avec un serveur qui reste chez vous.",
+    "HestiaVestia": "La maison connectée sur iPhone, iPad et Mac : lampes, robot aspirateur, chauffage, scénarios et consommation, avec un serveur qui reste chez vous.",
     "Carnet": "Rangez sur l'ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.",
     "SansGoogle": "Un guide pas à pas pour utiliser un téléphone Android sans Google : quelles applis prendre, quels réglages, comment sauvegarder.",
     "Pli": "Ouvrez dans le navigateur un document médical protégé qu'un patient vous a envoyé. Rien n'est gardé sur un serveur.",
     "TestEcran": "Testez votre écran dans le navigateur : pixels morts, couleurs, noirs, fluidité.",
     "MacSleep": "Choisissez quand le Mac se met en veille, s'éteint ou se rallume (par exemple : éteint à minuit, rallumé à 8 h).",
-    "Biblifilm": "Vos films et séries bien rangés, avec affiches et résumés trouvés tout seuls. Un clic pour regarder.",
+    "Biblifilm": "Vos films et séries bien rangés sur Mac, iPad et iPhone, avec affiches et résumés trouvés tout seuls. À la maison ou dehors, un clic pour regarder.",
     "Biblijeu": "Tous vos jeux au même endroit avec leurs jaquettes : un clic pour jouer, et vos sauvegardes sont mises à l'abri.",
     "Recomps": "Pour les joueurs sur Mac : trouvez, téléchargez et tenez à jour les jeux Nintendo 64 adaptés pour ordinateur.",
     "AtelierNX": "Pour les bricoleurs : transforme des jeux Switch en applis Mac ou iPhone, sans taper de commandes.",
@@ -84,7 +84,7 @@ SIMPLE = {
     "windows-sync-horloge": "Windows et Linux sur le même PC ? Remet Windows à l'heure juste à chaque démarrage.",
 }
 # Plateformes imposées quand la détection se trompe.
-FORCEES = {"DomoTech-Swift": ["mac"], "Logis": ["mac"], "MeloDyx-Desktop": ["mac", "windows", "linux"], "Recomps": ["mac"], "SansGoogle": ["web"],
+FORCEES = {"DomoTech-Swift": ["mac"], "HestiaVestia": ["mac"], "MeloDyx-Desktop": ["mac", "windows", "linux"], "Recomps": ["mac"], "SansGoogle": ["web"],
            "windows-sync-horloge": ["windows"], "Biblifilm": ["mac"], "Biblijeu": ["mac"],
            "ClairObscur": ["linux"], "AtelierNX": ["mac"], "SaveSteam": ["linux"], "Pli": ["web"]}
 PLATEFORMES = {  # clé : (libellé, mots dans les sujets ou la description)
@@ -98,10 +98,10 @@ PLATEFORMES = {  # clé : (libellé, mots dans les sujets ou la description)
 # Applis iPhone/iPad : le .ipa non signé est dans la dernière version, le code sur la branche iOS ou ipadOS.
 # dépôt : (libellé, fichier)
 IPA = {
-    "Biblifilm": ("iPad", "Biblifilm-iPad.ipa"),
+    "Biblifilm": ("iPhone et iPad", "Biblifilm-iPad.ipa"),
     "MeloDyx": ("iPhone et iPad", "MeloDyx-iOS.ipa"),   # un seul fichier pour les deux
-    "Monivie": ("iPhone", "Monivie-iOS.ipa"),
-    "Logis": ("iPhone et iPad", "Logis.ipa"),
+    "Monivie": ("iPhone et iPad", "Monivie-iOS.ipa"),
+    "HestiaVestia": ("iPhone et iPad", "HestiaVestia.ipa"),
 }
 
 REQUETE = """

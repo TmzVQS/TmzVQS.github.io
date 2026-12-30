@@ -38,7 +38,7 @@ NOMS = {
     "HyperOuieCloudIIIBazzite": "HyperOuïe", "windows-sync-horloge": "Horloge Windows",
     "MacWiFiSigner": "Mac Wi-Fi Signer", "SansGoogle": "Sans Google", "TestEcran": "Test Écran",
     "BazziteAutoUpdater": "Bazzite Auto Updater", "MesDroits": "Mes Droits",
-    "MinimalSteam": "Minimal Steam", "SteamJaquettes": "Steam Jaquettes",
+    "MinimalSteam": "Minimal Steam", "SteamJaquettes": "Steam Jaquettes pour Linux", "SteamJaquettes-Mac": "Steam Jaquettes pour Mac",
     "ClairObscur": "Clair Obscur", "AtelierNX": "Atelier NX", "DoomLauncher": "Doom Launcher",
     "THAW-Mods": "THAW Mods", "Genesis-Linux": "Genesis pour Linux",
 }
@@ -72,6 +72,7 @@ SIMPLE = {
     "ClairObscur": "Passe l'ordinateur en mode clair ou sombre aux heures que vous choisissez.",
     "MinimalSteam": "Lancez vos jeux Steam et les autres depuis une bibliothèque simple, sans le magasin ni le reste de Steam.",
     "SteamJaquettes": "Ajoute de belles jaquettes aux jeux que vous avez ajoutés vous-même à Steam.",
+    "SteamJaquettes-Mac": "Ajoutez vos jeux à Steam sur Mac en quelques clics : leurs jaquettes, fonds et logos arrivent tout seuls, et vous changez ceux que vous voulez.",
     "SaveSteam": "Retrouvez et sauvegardez les parties de vos jeux Steam sous Linux.",
     "PowerCap": "Faites consommer moins (et chauffer moins) votre carte graphique NVIDIA, et voyez ce que consomme votre PC.",
     "HyperOuieCloudIIIBazzite": "Réglez le casque HyperX Cloud III sous Linux : égaliseur, son 3D, micro.",
@@ -85,7 +86,7 @@ SIMPLE = {
 }
 # Plateformes imposées quand la détection se trompe.
 FORCEES = {"DomoTech-Swift": ["mac"], "HestiaVestia": ["mac"], "MeloDyx-Desktop": ["mac", "windows", "linux"], "Recomps": ["mac"], "SansGoogle": ["web"],
-           "windows-sync-horloge": ["windows"], "Biblifilm": ["mac"], "Biblijeu": ["mac"],
+           "windows-sync-horloge": ["windows"], "Biblifilm": ["mac"], "Biblijeu": ["mac"], "SteamJaquettes-Mac": ["mac"],
            "ClairObscur": ["linux"], "AtelierNX": ["mac"], "SaveSteam": ["linux"], "Pli": ["web"]}
 PLATEFORMES = {  # clé : (libellé, mots dans les sujets ou la description)
     "android": ("Android", ["android"]),

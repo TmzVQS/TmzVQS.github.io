@@ -387,7 +387,7 @@ def main() -> None:
             "plats": plateformes(d, dl),
             "dl": [{"l": l, "u": u, "t": taille(s), "p": PLAT_DE_FICHIER.get(l.split(",")[0], ""), "principal": pr}
                    for l, u, s, pr in dl],
-            "site": d["homepageUrl"] or "",
+            "site": (d["homepageUrl"] or "") if "web" in (plateformes(d, dl)) else "",  # bouton « Ouvrir dans le navigateur »
             "version": d["latestRelease"]["tagName"].lstrip("v") if d["latestRelease"] and dl else "",
             "code": d["url"],
         }

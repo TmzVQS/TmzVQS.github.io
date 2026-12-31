@@ -31,7 +31,7 @@ IMAGES = ICI / "images"
 EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium", "Depot"}  # Dépôt : remplacé par DomoTech
 CAPTURES_FIGEES = {"Calendrimoi"}  # celle du README est un bandeau, illisible en petit
 EN_PREMIER = ["DomoTech", "DomoTech-Swift", "HestiaVestia", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
-              "Monivie", "Moni-sport", "Medifiche", "MesDroits", "MeloDyx-Desktop", "Carnet"]
+              "Monivie", "Moni-sport", "Medifiche", "MesDroits", "Empile", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
     "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie", "Moni-sport": "Moni-sport",
     "Medifiche": "Médifiche", "Podium": "Moni-sport Podium", "Nutrifood": "NutriFood", "Depot": "Dépôt",
@@ -56,6 +56,7 @@ SIMPLE = {
     "Moni-sport": "Enregistrez vos sorties au GPS (course, rando, vélo…), trouvez les itinéraires et lieux de sport autour de vous, suivez vos parcours. Sans compte.",
     "Medifiche": "Un pilulier qui rappelle l'heure des médicaments, vos prises de sang expliquées et comparées d'une année à l'autre, et une fiche claire pour le médecin.",
     "MesDroits": "Demandez à une entreprise ce qu'elle sait de vous, ou qu'elle efface vos données : la lettre est prête et l'appli suit les délais.",
+    "Empile": "Un écran d'accueil Android avec des piles de widgets à faire défiler du doigt, un habillage de verre, et les couleurs, icônes et grilles que vous voulez.",
     "DomoTech": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.",
     "DomoTech-Swift": "Pour Mac et iPhone : votre santé, votre sport, vos repas et vos prises de sang expliqués simplement dans une belle appli Mac, avec les données de l'iPhone et de l'Apple Watch, sans cloud.",
     "HestiaVestia": "La maison connectée sur iPhone, iPad et Mac : lampes, robot aspirateur, chauffage, scénarios et consommation, avec un serveur qui reste chez vous.",

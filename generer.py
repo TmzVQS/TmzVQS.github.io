@@ -30,10 +30,10 @@ ICI = Path(__file__).resolve().parent
 IMAGES = ICI / "images"
 EXCLURE: set[str] = {"TmzVQS.github.io", "TmzVQS", "Podium", "Depot"}  # Dépôt : remplacé par DomoTech
 CAPTURES_FIGEES = {"Calendrimoi"}  # celle du README est un bandeau, illisible en petit
-EN_PREMIER = ["DomoTech", "DomoTech-Swift", "HestiaVestia", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
+EN_PREMIER = ["DomoTech", "DomoTech-Swift", "HestiaVestia", "HestiaVestia-Android", "MeloDyx", "Nutrifood", "Pellicule", "Nuage", "Fichiers", "Calendrimoi",
               "Monivie", "Moni-sport", "Medifiche", "MesDroits", "Empile", "MeloDyx-Desktop", "Carnet"]
 NOMS = {
-    "MeloDyx": "MéloDyx", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie", "Moni-sport": "Moni-sport",
+    "MeloDyx": "MéloDyx", "HestiaVestia-Android": "HestiaVestia pour Android", "MeloDyx-Desktop": "MéloDyx pour ordinateur", "Monivie": "Moni-vie", "Moni-sport": "Moni-sport",
     "Medifiche": "Médifiche", "Podium": "Moni-sport Podium", "Nutrifood": "NutriFood", "Depot": "Dépôt",
     "HyperOuieCloudIIIBazzite": "HyperOuïe", "windows-sync-horloge": "Horloge Windows",
     "MacWiFiSigner": "Mac Wi-Fi Signer", "SansGoogle": "Sans Google", "TestEcran": "Test Écran",
@@ -60,6 +60,7 @@ SIMPLE = {
     "DomoTech": "Le plus simple pour commencer sur Android : DomoTech installe et met à jour toutes les applis de cette page, et sauvegarde vos photos et données sur l'ordinateur par le Wi-Fi.",
     "DomoTech-Swift": "Pour Mac et iPhone : votre santé, votre sport, vos repas et vos prises de sang expliqués simplement dans une belle appli Mac, avec les données de l'iPhone et de l'Apple Watch, sans cloud.",
     "HestiaVestia": "La maison connectée sur iPhone, iPad et Mac : lampes, robot aspirateur, chauffage, scénarios et consommation, avec un serveur qui reste chez vous.",
+    "HestiaVestia-Android": "La maison connectée sur téléphone et tablette Android : lampes, robot aspirateur, scénarios et consommation, avec widgets et boutons rapides. Le serveur reste chez vous.",
     "Carnet": "Rangez sur l'ordinateur, par personne et en sécurité, les relevés de santé envoyés par NutriFood, Moni-vie et Médifiche.",
     "SansGoogle": "Un guide pas à pas pour utiliser un téléphone Android sans Google : quelles applis prendre, quels réglages, comment sauvegarder.",
     "Pli": "Ouvrez dans le navigateur un document médical protégé qu'un patient vous a envoyé. Rien n'est gardé sur un serveur.",
